@@ -12,10 +12,11 @@ export default function Partnership() {
       <img
         src={partnerImg}
         alt="Upward view of a glass skyscraper facade at dusk with converging geometric lines"
-        loading="lazy"
-        data-parallax="44"
-        data-scale="1.12"
-        className="absolute inset-0 -z-20 h-full w-full scale-[1.12] object-cover opacity-60 will-change-transform"
+        loading="eager"
+        decoding="async"
+        data-parallax="34"
+        data-scale="1.10"
+        className="absolute inset-0 -z-20 h-full w-full scale-[1.10] object-cover opacity-60 will-change-transform"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black via-black/55 to-black" aria-hidden />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.65)_100%)]" aria-hidden />

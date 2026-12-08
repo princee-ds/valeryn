@@ -35,13 +35,15 @@ export default function Hero() {
       className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-black"
     >
       {/* architectural background + directional gradient scrim */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden contain-paint">
         <img
           src={heroBg}
           alt=""
-          data-parallax="48"
-          data-scale="1.12"
-          className="h-full w-full scale-[1.12] object-cover object-[center_32%] opacity-[0.68] will-change-transform"
+          loading="eager"
+          decoding="async"
+          data-parallax="36"
+          data-scale="1.10"
+          className="h-full w-full scale-[1.10] object-cover object-[center_32%] opacity-[0.68] will-change-transform"
         />
         <div
           className="absolute inset-0"
@@ -153,11 +155,16 @@ export default function Hero() {
                 <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-champagne/70" />
               </div>
               <div className="absolute inset-[-22%] rounded-full border border-champagne/[0.06]" />
-              <div ref={markRef} className="h-full w-full transition-transform duration-[1200ms] ease-out">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-6 -z-10 rounded-full opacity-[0.18]"
+                style={{ background: "radial-gradient(closest-side, #e8d6bd, transparent 72%)" }}
+              />
+              <div ref={markRef} className="h-full w-full will-change-transform transition-transform duration-[1200ms] ease-out">
                 <Mark
                   animated
                   delay={0.5}
-                  className="h-full w-full text-champagne drop-shadow-[0_0_60px_rgba(232,214,189,0.15)]"
+                  className="h-full w-full text-champagne"
                   title="VALERYN emblem — a geometric bird in flight within a circle"
                 />
               </div>

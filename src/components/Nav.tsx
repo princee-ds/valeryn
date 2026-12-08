@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
 import { setScrollLocked, useActiveSection, useScrollState } from "../hooks";
 import { cn } from "../utils/cn";
@@ -15,7 +15,8 @@ export const NAV_ITEMS = [
 const SECTION_IDS = ["home", "about", "services", "insights", "approach", "partnership", "contact"];
 
 export default function Nav() {
-  const { scrolled, progress } = useScrollState();
+  const progressRef = useRef<HTMLDivElement>(null);
+  const { scrolled } = useScrollState(progressRef);
   const active = useActiveSection(SECTION_IDS);
   const [open, setOpen] = useState(false);
 
@@ -34,7 +35,7 @@ export default function Nav() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-700 ease-[var(--ease-lux)]",
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-700 ease-[var(--ease-lux)]",
         scrolled || open
           ? "bg-black/80 backdrop-blur-xl border-b border-line"
           : "bg-transparent border-b border-transparent",
@@ -42,7 +43,7 @@ export default function Nav() {
     >
       <div
         className={cn(
-          "mx-auto flex max-w-[1500px] items-center justify-between px-6 sm:px-10 lg:px-14 transition-all duration-700 ease-[var(--ease-lux)]",
+          "mx-auto flex max-w-[1500px] items-center justify-between px-6 sm:px-10 lg:px-14 transition-[height] duration-700 ease-[var(--ease-lux)]",
           scrolled ? "h-[68px]" : "h-[88px]",
         )}
       >
@@ -93,8 +94,9 @@ export default function Nav() {
 
       {/* scroll progress hairline */}
       <div
-        className="absolute bottom-[-1px] left-0 h-px origin-left bg-champagne/70"
-        style={{ transform: `scaleX(${progress})`, width: "100%" }}
+        ref={progressRef}
+        className="absolute bottom-[-1px] left-0 h-px w-full origin-left bg-champagne/70 will-change-transform"
+        style={{ transform: "scaleX(0)" }}
         aria-hidden
       />
 

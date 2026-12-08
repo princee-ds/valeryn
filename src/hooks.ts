@@ -1,9 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type RefObject } from "react";
 import Lenis from "lenis";
+
+type ParallaxEntry = {
+  el: HTMLElement;
+  container: HTMLElement;
+  top: number;
+  height: number;
+  range: number;
+  scale: number;
+};
 
 let lenisInstance: Lenis | null = null;
 const lockSources = new Set<string>();
-const scrollSubscribers = new Set<(scrollY: number) => void>();
+const scrollCallbacks = new Set<(scrollY: number, progress: number) => void>();
 
 export function setScrollLocked(source: string, locked: boolean) {
   if (locked) {
@@ -19,30 +28,54 @@ export function setScrollLocked(source: string, locked: boolean) {
   }
 }
 
-/** Initializes global Lenis smooth scrolling, anchor navigation, and background parallax. */
+/**
+ * Combines Lenis weighted inertia smooth scroll (Option A) with cached,
+ * zero-reflow scroll-linked background parallax (Option B).
+ */
 export function useLenis() {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
+    const parallaxNodes = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
+    let entries: ParallaxEntry[] = [];
+    let viewportHeight = window.innerHeight || 1;
+    let currentScroll = window.scrollY;
 
-    const updateParallax = () => {
-      if (reduced || parallaxEls.length === 0) return;
-      const vh = window.innerHeight || 1;
-      for (const el of parallaxEls) {
-        const container = el.closest("section") ?? el.parentElement;
-        if (!container) continue;
-        const rect = container.getBoundingClientRect();
-        if (rect.bottom < -120 || rect.top > vh + 120) continue;
-        const centerProgress = (rect.top + rect.height / 2 - vh / 2) / ((vh + rect.height) / 2);
-        const range = Number(el.dataset.parallax || 40);
-        const scale = Number(el.dataset.scale || 1.12);
-        const y = -centerProgress * range;
-        el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${scale})`;
+    const measure = () => {
+      viewportHeight = window.innerHeight || 1;
+      const scrollY = lenisInstance ? lenisInstance.scroll : window.scrollY;
+      entries = parallaxNodes
+        .map((el) => {
+          const container = (el.closest("section") ?? el.parentElement) as HTMLElement | null;
+          if (!container) return null;
+          const rect = container.getBoundingClientRect();
+          return {
+            el,
+            container,
+            top: rect.top + scrollY,
+            height: rect.height,
+            range: Number(el.dataset.parallax || 34),
+            scale: Number(el.dataset.scale || 1.1),
+          };
+        })
+        .filter((item): item is ParallaxEntry => item !== null);
+    };
+
+    const applyParallax = (scrollY: number) => {
+      if (reduced || entries.length === 0) return;
+      for (const item of entries) {
+        const relTop = item.top - scrollY;
+        const relBottom = relTop + item.height;
+        if (relBottom < -140 || relTop > viewportHeight + 140) continue;
+        const centerProgress =
+          (relTop + item.height / 2 - viewportHeight / 2) / ((viewportHeight + item.height) / 2);
+        const y = -centerProgress * item.range;
+        item.el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${item.scale})`;
       }
     };
 
     const lenis = new Lenis({
-      duration: 1.25,
+      lerp: 0.08,
+      wheelMultiplier: 0.95,
       smoothWheel: true,
       autoRaf: true,
       anchors: { offset: -72, force: true },
@@ -52,17 +85,31 @@ export function useLenis() {
     lenisInstance = lenis;
     if (lockSources.size > 0) lenis.stop();
 
-    updateParallax();
+    measure();
+    applyParallax(currentScroll);
+
+    const ro = new ResizeObserver(() => {
+      measure();
+      applyParallax(lenis.scroll);
+    });
+    ro.observe(document.documentElement);
+
     const off = lenis.on("scroll", (instance) => {
-      scrollSubscribers.forEach((cb) => cb(instance.scroll));
-      updateParallax();
+      currentScroll = instance.scroll;
+      applyParallax(currentScroll);
+      scrollCallbacks.forEach((cb) => cb(currentScroll, instance.progress));
     });
 
-    window.addEventListener("resize", updateParallax, { passive: true });
+    const onResize = () => {
+      measure();
+      applyParallax(lenis.scroll);
+    };
+    window.addEventListener("resize", onResize, { passive: true });
 
     return () => {
       off();
-      window.removeEventListener("resize", updateParallax);
+      ro.disconnect();
+      window.removeEventListener("resize", onResize);
       lenis.destroy();
       if (lenisInstance === lenis) lenisInstance = null;
     };
@@ -89,39 +136,44 @@ export function useRevealObserver() {
   }, []);
 }
 
-export function useScrollState() {
+/**
+ * Tracks header scrolled boolean with zero React re-renders during scroll,
+ * updating the progress hairline bar directly via DOM ref.
+ */
+export function useScrollState(progressRef?: RefObject<HTMLDivElement | null>) {
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    let raf = 0;
-    const update = (scrollY?: number) => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const y = scrollY ?? window.scrollY;
-        const h = document.documentElement.scrollHeight - window.innerHeight;
-        setScrolled(y > 24);
-        setProgress(h > 0 ? Math.min(1, Math.max(0, y / h)) : 0);
-      });
+    const sync = (scrollY: number, progress?: number) => {
+      const nextScrolled = scrollY > 24;
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+      if (progressRef?.current) {
+        const p =
+          progress ??
+          (() => {
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            return h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0;
+          })();
+        progressRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
+      }
     };
 
-    const onNative = () => update();
-    const onLenis = (y: number) => update(y);
+    const onLenis = (y: number, p: number) => sync(y, p);
+    const onNative = () => sync(window.scrollY);
 
-    update();
-    scrollSubscribers.add(onLenis);
+    sync(window.scrollY);
+    scrollCallbacks.add(onLenis);
     window.addEventListener("scroll", onNative, { passive: true });
-    window.addEventListener("resize", onNative);
+    window.addEventListener("resize", onNative, { passive: true });
 
     return () => {
-      scrollSubscribers.delete(onLenis);
+      scrollCallbacks.delete(onLenis);
       window.removeEventListener("scroll", onNative);
       window.removeEventListener("resize", onNative);
-      cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [progressRef]);
 
-  return { scrolled, progress };
+  return { scrolled };
 }
 
 export function useActiveSection(ids: string[]) {
