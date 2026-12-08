@@ -1,0 +1,24 @@
+import { cn } from "../utils/cn";
+
+export const Arrow = ({ className }: { className?: string }) => (
+  <svg className={cn("arrow", className)} width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden>
+    <path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" strokeWidth="1" />
+  </svg>
+);
+
+export function SectionLabel({ no, children, className }: { no: string; children: React.ReactNode; className?: string }) {
+  return (
+    <p className={cn("eyebrow flex items-center gap-4", className)}>
+      <span className="font-serif text-base italic tracking-normal text-champagne normal-case">{no}</span>
+      <span className="h-px w-10 bg-warm/70" />
+      {children}
+    </p>
+  );
+}
+
+export const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
+
+/** Tell the contact form which service the visitor was interested in. */
+export function announceInterest(topic: string) {
+  window.dispatchEvent(new CustomEvent("valeryn:interest", { detail: topic }));
+}
