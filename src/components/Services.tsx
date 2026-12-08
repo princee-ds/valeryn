@@ -82,9 +82,12 @@ export default function Services() {
                   src={s.img}
                   alt={s.alt}
                   loading="lazy"
-                  className="h-full w-full object-cover opacity-90 transition-all duration-[2200ms] ease-[var(--ease-lux)] group-hover:scale-[1.05] group-hover:opacity-100"
+                  className="h-full w-full object-cover opacity-75 transition-all duration-[2200ms] ease-[var(--ease-lux)] group-hover:scale-[1.05] group-hover:opacity-85"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent" aria-hidden />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-black/30 to-black/45 transition-opacity duration-700"
+                  aria-hidden
+                />
                 <span className="font-display absolute left-6 top-4 text-6xl italic text-champagne/90 sm:text-7xl">{s.no}</span>
               </div>
 
