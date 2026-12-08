@@ -7,9 +7,10 @@ import Approach from "./components/Approach";
 import Partnership from "./components/Partnership";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import { useRevealObserver } from "./hooks";
+import { useLenis, useRevealObserver } from "./hooks";
 
 export default function App() {
+  useLenis();
   useRevealObserver();
   return (
     <>

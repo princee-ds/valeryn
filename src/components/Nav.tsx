@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
-import { useActiveSection, useScrollState } from "../hooks";
+import { setScrollLocked, useActiveSection, useScrollState } from "../hooks";
 import { cn } from "../utils/cn";
 
 export const NAV_ITEMS = [
@@ -21,11 +21,13 @@ export default function Nav() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    setScrollLocked("mobile-nav", open);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      setScrollLocked("mobile-nav", false);
     };
   }, [open]);
 
