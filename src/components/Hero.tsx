@@ -35,11 +35,13 @@ export default function Hero() {
       className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-black"
     >
       {/* architectural background + directional gradient scrim */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
         <img
           src={heroBg}
           alt=""
-          className="h-full w-full object-cover object-[center_32%] opacity-[0.68]"
+          data-parallax="48"
+          data-scale="1.12"
+          className="h-full w-full scale-[1.12] object-cover object-[center_32%] opacity-[0.68] will-change-transform"
         />
         <div
           className="absolute inset-0"

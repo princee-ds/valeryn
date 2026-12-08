@@ -19,9 +19,28 @@ export function setScrollLocked(source: string, locked: boolean) {
   }
 }
 
-/** Initializes global Lenis smooth scrolling and syncs anchor navigation. */
+/** Initializes global Lenis smooth scrolling, anchor navigation, and background parallax. */
 export function useLenis() {
   useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
+
+    const updateParallax = () => {
+      if (reduced || parallaxEls.length === 0) return;
+      const vh = window.innerHeight || 1;
+      for (const el of parallaxEls) {
+        const container = el.closest("section") ?? el.parentElement;
+        if (!container) continue;
+        const rect = container.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > vh + 120) continue;
+        const centerProgress = (rect.top + rect.height / 2 - vh / 2) / ((vh + rect.height) / 2);
+        const range = Number(el.dataset.parallax || 40);
+        const scale = Number(el.dataset.scale || 1.12);
+        const y = -centerProgress * range;
+        el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${scale})`;
+      }
+    };
+
     const lenis = new Lenis({
       duration: 1.25,
       smoothWheel: true,
@@ -33,12 +52,17 @@ export function useLenis() {
     lenisInstance = lenis;
     if (lockSources.size > 0) lenis.stop();
 
+    updateParallax();
     const off = lenis.on("scroll", (instance) => {
       scrollSubscribers.forEach((cb) => cb(instance.scroll));
+      updateParallax();
     });
+
+    window.addEventListener("resize", updateParallax, { passive: true });
 
     return () => {
       off();
+      window.removeEventListener("resize", updateParallax);
       lenis.destroy();
       if (lenisInstance === lenis) lenisInstance = null;
     };

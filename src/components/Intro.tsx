@@ -7,12 +7,14 @@ export default function Intro() {
   return (
     <section id="about" className="relative isolate overflow-hidden bg-black py-28 sm:py-36 lg:py-48" aria-labelledby="about-title">
       {/* atmospheric skyline backdrop + directional gradient scrim */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <img
           src={aboutBg}
           alt=""
           loading="lazy"
-          className="h-full w-full object-cover object-center opacity-[0.26]"
+          data-parallax="40"
+          data-scale="1.12"
+          className="h-full w-full scale-[1.12] object-cover object-center opacity-[0.26] will-change-transform"
         />
         <div
           className="absolute inset-0"
