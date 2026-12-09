@@ -73,7 +73,7 @@ export default function Footer() {
               <Logo size="lg" />
             </a>
             <p className="mt-8 text-[0.72rem] font-medium uppercase tracking-[0.42em] text-champagne">
-              Align <span className="mx-1.5 text-warm">&bull;</span> Execute <span className="mx-1.5 text-warm">&bull;</span> Scale
+              Precision <span className="mx-1.5 text-warm">&bull;</span> Partnership <span className="mx-1.5 text-warm">&bull;</span> Progress
             </p>
             <p className="mt-8 max-w-sm text-sm leading-[1.9] text-muted">
               VALERYN is a delivery partner built for US CPA firms — bringing experienced professionals and structured
@@ -137,7 +137,7 @@ export default function Footer() {
         <div className="mt-14 flex flex-col gap-5 border-t border-line py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} VALERYN. All rights reserved.</p>
           <p className="hidden text-[0.62rem] uppercase tracking-[0.35em] text-warm/80 md:block">
-            Precision &bull; Partnership &bull; Performance
+            Align &bull; Execute &bull; Scale
           </p>
           <div className="flex gap-8">
             <button type="button" onClick={() => setPolicy("privacy")} className="transition-colors hover:text-champagne">

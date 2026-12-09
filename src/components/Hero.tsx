@@ -180,14 +180,14 @@ export default function Hero() {
           style={{ "--d": "1.3s" } as React.CSSProperties}
         >
           <p className="text-[0.72rem] font-medium uppercase tracking-[0.42em] text-champagne">
-            Align <span className="mx-2 text-warm">&bull;</span> Execute <span className="mx-2 text-warm">&bull;</span> Scale
+            Precision <span className="mx-2 text-warm">&bull;</span> Partnership <span className="mx-2 text-warm">&bull;</span> Progress
           </p>
           <div className="flex items-center gap-6 text-[0.65rem] uppercase tracking-[0.3em] text-muted">
-            <span>Precision</span>
+            <span>Align</span>
             <span className="h-px w-6 bg-line" />
-            <span>Partnership</span>
+            <span>Execute</span>
             <span className="h-px w-6 bg-line" />
-            <span>Performance</span>
+            <span>Scale</span>
           </div>
           <a href="#about" aria-label="Scroll to introduction" className="hidden items-center gap-4 text-[0.65rem] uppercase tracking-[0.3em] text-muted transition-colors hover:text-champagne md:flex">
             Scroll

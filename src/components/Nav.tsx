@@ -132,7 +132,7 @@ export default function Nav() {
           <a href="#contact" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="btn-primary justify-center">
             Let&rsquo;s Talk
           </a>
-          <p className="eyebrow text-center">Align &bull; Execute &bull; Scale</p>
+          <p className="eyebrow text-center">Precision &bull; Partnership &bull; Progress</p>
         </div>
       </div>
     </header>
