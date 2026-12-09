@@ -135,8 +135,8 @@ export default function Contact() {
           <ol className="reveal mt-14 max-w-md border-t border-line" style={d(0.45)}>
             {NEXT.map((t, i) => (
               <li key={t} className="flex gap-6 border-b border-line py-5">
-                <span className="font-serif text-lg italic text-champagne">0{i + 1}</span>
-                <span className="text-sm leading-relaxed text-ivory/80">{t}</span>
+                <span className="font-serif text-xl italic text-champagne">0{i + 1}</span>
+                <span className="text-[0.98rem] leading-relaxed text-ivory/85">{t}</span>
               </li>
             ))}
           </ol>
@@ -188,10 +188,10 @@ export default function Contact() {
               >
                 {/* folio header */}
                 <div className="mb-8 flex items-center justify-between border-b border-champagne/15 pb-4">
-                  <span className="font-serif text-base italic tracking-wide text-champagne/90">
+                  <span className="font-serif text-lg italic tracking-wide text-champagne sm:text-xl">
                     Folio V &mdash; Partner Correspondence
                   </span>
-                  <Mark className="h-5 w-5 text-champagne/70" />
+                  <Mark className="h-5 w-5 text-champagne/75" />
                 </div>
 
                 {/* crisp 2-column symmetric ledger grid */}
@@ -199,7 +199,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="f-name"
-                      className="block text-[0.65rem] font-medium uppercase tracking-[0.24em] text-warm/85"
+                      className="block text-xs font-medium uppercase tracking-[0.2em] text-champagne/85"
                     >
                       01 &middot; Full Name
                     </label>
@@ -218,7 +218,7 @@ export default function Contact() {
                       />
                     </div>
                     {errors.name && (
-                      <p className="mt-2 text-xs text-[#d9a48f]" role="alert">
+                      <p className="mt-2 text-sm text-[#d9a48f]" role="alert">
                         {errors.name}
                       </p>
                     )}
@@ -227,7 +227,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="f-company"
-                      className="block text-[0.65rem] font-medium uppercase tracking-[0.24em] text-warm/85"
+                      className="block text-xs font-medium uppercase tracking-[0.2em] text-champagne/85"
                     >
                       02 &middot; Firm Name
                     </label>
@@ -246,7 +246,7 @@ export default function Contact() {
                       />
                     </div>
                     {errors.company && (
-                      <p className="mt-2 text-xs text-[#d9a48f]" role="alert">
+                      <p className="mt-2 text-sm text-[#d9a48f]" role="alert">
                         {errors.company}
                       </p>
                     )}
@@ -255,7 +255,7 @@ export default function Contact() {
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="f-email"
-                      className="block text-[0.65rem] font-medium uppercase tracking-[0.24em] text-warm/85"
+                      className="block text-xs font-medium uppercase tracking-[0.2em] text-champagne/85"
                     >
                       03 &middot; Business Email
                     </label>
@@ -274,7 +274,7 @@ export default function Contact() {
                       />
                     </div>
                     {errors.email && (
-                      <p className="mt-2 text-xs text-[#d9a48f]" role="alert">
+                      <p className="mt-2 text-sm text-[#d9a48f]" role="alert">
                         {errors.email}
                       </p>
                     )}
@@ -282,7 +282,7 @@ export default function Contact() {
 
                   {/* understated old-money serif scope selector */}
                   <div className="sm:col-span-2">
-                    <span className="block text-[0.65rem] font-medium uppercase tracking-[0.24em] text-warm/85">
+                    <span className="block text-xs font-medium uppercase tracking-[0.2em] text-champagne/85">
                       04 &middot; Practice Focus
                     </span>
                     <div className="mt-3 flex flex-wrap gap-x-7 gap-y-2 border-b border-champagne/15 pb-3">
@@ -294,8 +294,8 @@ export default function Contact() {
                             type="button"
                             onClick={() => setTopic(item)}
                             className={cn(
-                              "relative pb-1 font-serif text-lg italic transition-colors duration-400 focus-visible:outline-none sm:text-xl",
-                              active ? "text-champagne" : "text-muted/75 hover:text-ivory",
+                              "relative pb-1 font-serif text-xl italic transition-colors duration-400 focus-visible:outline-none sm:text-[1.45rem]",
+                              active ? "text-champagne" : "text-ivory/65 hover:text-ivory",
                             )}
                           >
                             {item}
@@ -315,9 +315,9 @@ export default function Contact() {
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="f-message"
-                      className="block text-[0.65rem] font-medium uppercase tracking-[0.24em] text-warm/85"
+                      className="block text-xs font-medium uppercase tracking-[0.2em] text-champagne/85"
                     >
-                      05 &middot; Brief Note <span className="normal-case tracking-normal text-muted">(optional)</span>
+                      05 &middot; Brief Note <span className="normal-case tracking-normal text-ivory/60">(optional)</span>
                     </label>
                     <div className="folio-field mt-1">
                       <textarea
@@ -343,7 +343,7 @@ export default function Contact() {
                     {status === "sending" ? "Sending\u2026" : "Schedule a Conversation"}
                     {status !== "sending" && <Arrow />}
                   </button>
-                  <p className="font-serif text-sm italic text-muted">
+                  <p className="font-serif text-base italic text-ivory/70">
                     With strict confidentiality.
                   </p>
                 </div>

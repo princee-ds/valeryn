@@ -43,6 +43,15 @@ body {
   outline-offset: 4px;
 }
 
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible {
+  outline: none;
+}
+
 @layer components {
 /* ---------- Typography helpers ---------- */
 .font-display {
@@ -349,12 +358,12 @@ body {
   width: 100%;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid rgba(232, 214, 189, 0.2);
-  padding: 0.55rem 0 0.7rem;
+  border-bottom: 1px solid rgba(232, 214, 189, 0.24);
+  padding: 0.65rem 0 0.75rem;
   color: var(--color-ivory);
   font-family: var(--font-sans);
-  font-size: 0.98rem;
-  line-height: 1.5;
+  font-size: 1.08rem;
+  line-height: 1.55;
   outline: none;
   border-radius: 0;
   transition: border-color 0.45s var(--ease-lux), color 0.45s var(--ease-lux);
@@ -363,8 +372,8 @@ body {
   outline: none;
 }
 .folio-input::placeholder {
-  color: rgba(165, 161, 155, 0.5);
-  font-style: italic;
+  color: rgba(232, 214, 189, 0.44);
+  font-style: normal;
 }
 .folio-input[data-invalid="true"] {
   border-bottom-color: #d9a48f;
