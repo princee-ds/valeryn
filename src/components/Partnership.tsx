@@ -6,24 +6,41 @@ export default function Partnership() {
   return (
     <section
       id="partnership"
-      className="grain relative isolate flex min-h-[90vh] items-center overflow-hidden bg-black py-32 sm:py-40"
+      className="grain relative isolate flex min-h-[85vh] items-center overflow-hidden bg-black pt-24 pb-32 sm:pt-28 sm:pb-40"
       aria-labelledby="partnership-title"
     >
-      <img
-        src={partnerImg}
-        alt="Upward view of a glass skyscraper facade at dusk with converging geometric lines"
-        loading="eager"
-        decoding="async"
-        data-parallax="34"
-        data-scale="1.10"
-        className="absolute inset-0 -z-20 h-full w-full scale-[1.10] object-cover opacity-60 will-change-transform"
-      />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black via-black/55 to-black" aria-hidden />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.65)_100%)]" aria-hidden />
+      {/* feathered mask ensures zero hard clip along top/bottom section seams */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-20 overflow-hidden contain-paint"
+        style={{
+          maskImage: "linear-gradient(to bottom, transparent 0%, black 24%, black 78%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, black 24%, black 78%, transparent 100%)",
+        }}
+      >
+        <img
+          src={partnerImg}
+          alt="Upward view of a glass skyscraper facade at dusk with converging geometric lines"
+          loading="eager"
+          decoding="async"
+          data-parallax="34"
+          data-scale="1.10"
+          className="h-full w-full scale-[1.10] object-cover opacity-[0.58] will-change-transform"
+        />
+        <Mark
+          decorative
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[112%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 text-champagne opacity-[0.045]"
+        />
+      </div>
 
-      <Mark
-        decorative
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[120%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 text-champagne opacity-[0.045]"
+      <div
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.68) 100%), linear-gradient(180deg, #000000 0%, rgba(0,0,0,0.48) 46%, #000000 100%)",
+        }}
+        aria-hidden
       />
 
       <div className="io mx-auto w-full max-w-[1200px] px-6 text-center sm:px-10">

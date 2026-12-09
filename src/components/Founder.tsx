@@ -9,9 +9,17 @@ export default function Founder() {
   return (
     <section
       id="leadership"
-      className="relative overflow-hidden border-t border-line bg-black py-24 sm:py-28 lg:py-32"
+      className="relative isolate overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
+      style={{
+        background: "linear-gradient(180deg, #111111 0%, #070707 38%, #000000 100%)",
+      }}
       aria-labelledby="founder-title"
     >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[520px] w-[780px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.06]"
+        style={{ background: "radial-gradient(closest-side, #e8d6bd, transparent 72%)" }}
+      />
       <div className="mx-auto max-w-[1500px] px-6 sm:px-10 lg:px-14">
         <div className="io mb-12 flex flex-wrap items-center justify-between gap-4">
           <p className="eyebrow reveal inline-flex items-center gap-4">
@@ -23,7 +31,7 @@ export default function Founder() {
           </span>
         </div>
 
-        <div className="reveal relative border border-line bg-charcoal/55 p-7 sm:p-11 lg:p-14" style={d(0.1)}>
+        <div className="reveal relative border border-line bg-charcoal/45 p-7 backdrop-blur-sm sm:p-11 lg:p-14" style={d(0.1)}>
           <span className="pointer-events-none absolute -left-px -top-px h-7 w-7 border-l border-t border-champagne/70" aria-hidden />
           <span className="pointer-events-none absolute -bottom-px -right-px h-7 w-7 border-b border-r border-champagne/70" aria-hidden />
 
