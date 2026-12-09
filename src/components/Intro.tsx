@@ -1,11 +1,43 @@
-import introImg from "../assets/intro.jpg";
+import { useState } from "react";
 import aboutBg from "../assets/about-nyc.jpg";
 import { Mark } from "./Logo";
 import { SectionLabel, d } from "./ui";
+import { cn } from "../utils/cn";
+
+const PILLARS = [
+  {
+    no: "01",
+    title: "Structure",
+    heightClass: "h-[72%]",
+    beamDelay: "0s",
+    caption: "Defined scope, standardized indexing, and clean binder architecture.",
+  },
+  {
+    no: "02",
+    title: "Clarity",
+    heightClass: "h-[88%]",
+    beamDelay: "1.4s",
+    caption: "Transparent review trails, clear tickmarks, and open-item visibility.",
+  },
+  {
+    no: "03",
+    title: "Consistency",
+    heightClass: "h-[78%]",
+    beamDelay: "2.8s",
+    caption: "Uniform execution aligned to your templates, engagement after engagement.",
+  },
+];
 
 export default function Intro() {
+  const [activePillar, setActivePillar] = useState(1);
+  const current = PILLARS[activePillar];
+
   return (
-    <section id="about" className="relative isolate overflow-hidden bg-black py-28 sm:py-36 lg:py-48" aria-labelledby="about-title">
+    <section
+      id="about"
+      className="relative isolate overflow-hidden bg-black py-28 sm:py-36 lg:py-48"
+      aria-labelledby="about-title"
+    >
       {/* atmospheric skyline backdrop + directional gradient scrim */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden contain-paint">
         <img
@@ -47,21 +79,120 @@ export default function Intro() {
         </div>
 
         <div className="mt-16 grid gap-14 lg:mt-24 lg:grid-cols-12 lg:gap-10">
-          {/* image composition */}
+          {/* Option A: Kinetic Architectural Pillars */}
           <div className="lg:col-span-5">
             <div className="reveal relative mx-auto max-w-md lg:mx-0 lg:max-w-none">
-              <div className="absolute -left-4 -top-4 h-full w-full border border-champagne/25 sm:-left-6 sm:-top-6" aria-hidden />
-              <div className="relative aspect-[4/5] overflow-hidden bg-charcoal">
-                <img
-                  src={introImg}
-                  alt="A dimly lit corridor of tall stone columns with warm light, evoking structure and precision"
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-[2500ms] ease-[var(--ease-lux)] hover:scale-[1.04]"
+              <div
+                className="absolute -left-4 -top-4 h-full w-full border border-champagne/25 sm:-left-6 sm:-top-6"
+                aria-hidden
+              />
+              <div className="io relative flex aspect-[4/5] flex-col justify-between overflow-hidden border border-line bg-charcoal/85 p-6 backdrop-blur-sm sm:p-8">
+                {/* subtle coordinate background grid */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 opacity-20"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to right, rgba(232,214,189,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(232,214,189,0.12) 1px, transparent 1px)",
+                    backgroundSize: "56px 56px",
+                  }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" aria-hidden />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6">
-                  <p className="text-[0.62rem] uppercase tracking-[0.35em] text-champagne">Structure &bull; Clarity &bull; Consistency</p>
-                  <Mark className="h-9 w-9 text-champagne/80" />
+
+                {/* top subtle architectural header */}
+                <div className="relative z-10 flex items-center justify-between border-b border-line pb-4">
+                  <span className="text-[0.62rem] uppercase tracking-[0.32em] text-warm">
+                    Core Architecture
+                  </span>
+                  <span className="font-serif text-sm italic text-champagne">
+                    {current.no} / 03
+                  </span>
+                </div>
+
+                {/* 3 kinetic pillars + datum alignment rails */}
+                <div className="relative z-10 my-auto flex h-[62%] items-end justify-center gap-5 px-2 sm:gap-7 sm:px-4">
+                  {/* horizontal datum tie lines */}
+                  {[28, 56, 82].map((pct, idx) => (
+                    <div
+                      key={pct}
+                      aria-hidden
+                      className="draw-x pointer-events-none absolute left-0 right-0 h-px bg-champagne/15"
+                      style={{ bottom: `${pct}%`, ...d(0.2 + idx * 0.14) }}
+                    />
+                  ))}
+
+                  {PILLARS.map((pillar, idx) => {
+                    const isSelected = activePillar === idx;
+                    return (
+                      <button
+                        key={pillar.no}
+                        type="button"
+                        onMouseEnter={() => setActivePillar(idx)}
+                        onFocus={() => setActivePillar(idx)}
+                        onClick={() => setActivePillar(idx)}
+                        aria-pressed={isSelected}
+                        className={cn(
+                          "group relative flex w-1/3 flex-col justify-between overflow-hidden border p-3.5 text-left transition-all duration-700 ease-[var(--ease-lux)] sm:p-4",
+                          pillar.heightClass,
+                          isSelected
+                            ? "border-champagne/65 bg-gradient-to-t from-champagne/[0.12] via-black/75 to-black/85"
+                            : "border-line bg-black/70 hover:border-champagne/40",
+                        )}
+                      >
+                        {/* vertical precision spine + traveling champagne pulse */}
+                        <span
+                          aria-hidden
+                          className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 overflow-hidden bg-champagne/10"
+                        >
+                          <span
+                            className="block h-16 w-full bg-gradient-to-b from-transparent via-champagne to-transparent"
+                            style={{
+                              animation: `pillar-beam 4.6s cubic-bezier(0.45,0,0.55,1) ${pillar.beamDelay} infinite`,
+                            }}
+                          />
+                        </span>
+
+                        {/* alignment node */}
+                        <span className="relative z-10 flex items-center justify-between">
+                          <span
+                            className={cn(
+                              "font-serif text-sm italic transition-colors duration-500",
+                              isSelected ? "text-champagne" : "text-warm/70",
+                            )}
+                          >
+                            {pillar.no}
+                          </span>
+                          <span
+                            className={cn(
+                              "h-1.5 w-1.5 rounded-full transition-all duration-500",
+                              isSelected ? "scale-125 bg-champagne" : "bg-champagne/30",
+                            )}
+                          />
+                        </span>
+
+                        <span
+                          className={cn(
+                            "relative z-10 font-display text-lg tracking-tight transition-colors duration-500 sm:text-xl",
+                            isSelected ? "text-ivory" : "text-ivory/65",
+                          )}
+                        >
+                          {pillar.title}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* active pillar explanation + VALERYN mark */}
+                <div className="relative z-10 flex items-end justify-between gap-4 border-t border-line pt-4">
+                  <div>
+                    <p className="text-[0.62rem] uppercase tracking-[0.35em] text-champagne">
+                      Structure &bull; Clarity &bull; Consistency
+                    </p>
+                    <p className="mt-2 min-h-[2.4rem] text-xs leading-relaxed text-muted">
+                      {current.caption}
+                    </p>
+                  </div>
+                  <Mark className="h-8 w-8 shrink-0 text-champagne/80" />
                 </div>
               </div>
             </div>

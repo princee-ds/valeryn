@@ -4,6 +4,7 @@ import Intro from "./components/Intro";
 import Services from "./components/Services";
 import Why from "./components/Why";
 import Approach from "./components/Approach";
+import Founder from "./components/Founder";
 import Partnership from "./components/Partnership";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -27,6 +28,7 @@ export default function App() {
         <Services />
         <Why />
         <Approach />
+        <Founder />
         <Partnership />
         <Contact />
       </main>
