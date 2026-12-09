@@ -299,88 +299,81 @@ body {
   transform: scaleX(1);
 }
 
-/* ---------- Form ---------- */
-.field {
+/* ---------- Old-Money Correspondence Folio ---------- */
+.folio-page {
   position: relative;
+  background: linear-gradient(115deg, #070706 0%, #0d0c0a 28%, #0a0908 100%);
+  box-shadow:
+    inset 26px 0 48px -22px rgba(0, 0, 0, 0.95),
+    0 30px 70px -30px rgba(0, 0, 0, 0.9);
 }
-.field::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--color-champagne);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.6s var(--ease-lux);
-  pointer-events: none;
-}
-.field:focus-within::after {
-  transform: scaleX(1);
-}
-.field input,
-.field textarea {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid rgba(232, 214, 189, 0.22);
-  padding: 1.65rem 1.75rem 0.8rem 0;
-  color: var(--color-ivory);
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  outline: none;
-  border-radius: 0;
-  transition: border-color 0.5s var(--ease-lux);
-}
-.field textarea {
-  resize: none;
-}
-.field label {
-  position: absolute;
-  left: 0;
-  top: 1.55rem;
-  font-size: 0.95rem;
-  color: var(--color-muted);
-  pointer-events: none;
-  transform-origin: left top;
-  transition: transform 0.5s var(--ease-lux), color 0.5s var(--ease-lux);
-}
-.field input:focus + label,
-.field input:not(:placeholder-shown) + label,
-.field textarea:focus + label,
-.field textarea:not(:placeholder-shown) + label {
-  transform: translateY(-1.35rem) scale(0.75);
-  color: var(--color-champagne);
-  letter-spacing: 0.08em;
-}
-.field[data-invalid="true"] input,
-.field[data-invalid="true"] textarea {
-  border-color: #d9a48f;
-}
-.field[data-invalid="true"]::after {
-  background: #d9a48f;
-}
-
-.contact-card {
-  position: relative;
-}
-.contact-card::before {
+.folio-page::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.55s var(--ease-lux);
+  transition: opacity 0.6s var(--ease-lux);
   background: radial-gradient(
-    480px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(232, 214, 189, 0.09),
+    440px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(232, 214, 189, 0.065),
     transparent 65%
   );
 }
-.contact-card:hover::before,
-.contact-card:focus-within::before {
+.folio-page:hover::before,
+.folio-page:focus-within::before {
   opacity: 1;
+}
+
+.folio-input {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(232, 214, 189, 0.28);
+  padding: 0.15rem 0.25rem 0.25rem;
+  color: var(--color-ivory);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.32rem;
+  line-height: 1.4;
+  outline: none;
+  border-radius: 0;
+  transition: border-color 0.45s var(--ease-lux), color 0.45s var(--ease-lux);
+}
+.folio-input::placeholder {
+  color: rgba(200, 174, 138, 0.42);
+  font-style: italic;
+}
+.folio-input:focus {
+  border-bottom-color: var(--color-champagne);
+  color: var(--color-champagne);
+}
+.folio-input[data-invalid="true"] {
+  border-bottom-color: #d9a48f;
+}
+
+.folio-ruled {
+  width: 100%;
+  background: transparent;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(2.25rem - 1px),
+    rgba(232, 214, 189, 0.14) calc(2.25rem - 1px),
+    rgba(232, 214, 189, 0.14) 2.25rem
+  );
+  border: 0;
+  padding: 0;
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 2.25rem;
+  resize: none;
+  outline: none;
+  border-radius: 0;
+}
+.folio-ruled::placeholder {
+  color: rgba(165, 161, 155, 0.55);
+  font-style: italic;
 }
 
 @keyframes check-draw {
