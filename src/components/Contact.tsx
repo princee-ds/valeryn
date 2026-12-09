@@ -191,7 +191,7 @@ export default function Contact() {
                   <span className="font-serif text-lg italic tracking-wide text-champagne sm:text-xl">
                     Folio V &mdash; Partner Correspondence
                   </span>
-                  <Mark className="h-5 w-5 text-champagne/75" />
+                  <Mark className="h-9 w-9 text-champagne/85 sm:h-11 sm:w-11" />
                 </div>
 
                 {/* crisp 2-column symmetric ledger grid */}
