@@ -6,11 +6,11 @@ export const Arrow = ({ className }: { className?: string }) => (
   </svg>
 );
 
-export function SectionLabel({ no, children, className }: { no: string; children: React.ReactNode; className?: string }) {
+export function SectionLabel({ no, children, className, tone = "dark" }: { no: string; children: React.ReactNode; className?: string; tone?: "dark" | "light" }) {
   return (
-    <p className={cn("eyebrow flex items-center gap-3 sm:gap-4", className)}>
-      <span className="font-serif shrink-0 text-base italic tracking-normal text-champagne normal-case">{no}</span>
-      <span className="h-px w-8 shrink-0 bg-warm/70 sm:w-10" />
+    <p className={cn("eyebrow flex items-center gap-3 sm:gap-4", tone === "light" && "text-[#76634b]", className)}>
+      <span className={cn("font-serif shrink-0 text-base italic tracking-normal normal-case", tone === "light" ? "text-[#94744f]" : "text-champagne")}>{no}</span>
+      <span className={cn("h-px w-8 shrink-0 sm:w-10", tone === "light" ? "bg-[#b59a72]" : "bg-warm/70")} />
       {children}
     </p>
   );

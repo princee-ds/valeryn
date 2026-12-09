@@ -9,6 +9,11 @@
   --color-ivory: #f5f0e8;
   --color-muted: #a5a19b;
   --color-line: rgba(232, 214, 189, 0.16);
+  --color-paper: #eee9df;
+  --color-paper-strong: #f7f3eb;
+  --color-paper-ink: #24211c;
+  --color-paper-muted: #625d54;
+  --color-bronze: #94744f;
 
   --font-serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
   --font-sans: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -573,4 +578,16 @@ select:focus-visible {
   80% { opacity: 0.9; }
   100% { transform: translateY(-120%); opacity: 0; }
 }
+}
+
+
+/* ---------- Warm editorial surfaces ---------- */
+.link-line-paper {
+  color: var(--color-bronze);
+}
+.link-line-paper::after {
+  background: var(--color-bronze);
+}
+.link-line-paper:hover {
+  color: #5f4930;
 }
