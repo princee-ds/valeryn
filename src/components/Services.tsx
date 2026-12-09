@@ -1,6 +1,6 @@
 import auditImg from "../assets/audit.jpg";
 import reviewImg from "../assets/review.jpg";
-import taxImg from "../assets/intro.jpg";
+import taxImg from "../assets/tax.jpg";
 import { Arrow, SectionLabel, announceInterest, d } from "./ui";
 
 const SERVICES = [
@@ -51,7 +51,7 @@ const SERVICES = [
     no: "03",
     title: "US Tax",
     img: taxImg,
-    alt: "Tall architectural limestone columns framing a quiet, moody executive corridor",
+    alt: "A brushed brass calculator, fountain pen, tabbed cream workpapers, and black leather dossier under a brass desk lamp",
     summary:
       "Dedicated federal tax preparation support structured around your firm\u2019s workpaper binders, tax platforms, and review points.",
     scope:

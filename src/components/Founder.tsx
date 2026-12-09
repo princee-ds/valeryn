@@ -42,11 +42,21 @@ export default function Founder() {
                     alt="Parth Kubavat, CA — Founder and CEO of VALERYN"
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover object-top brightness-[0.94] contrast-[1.04]"
+                    className="h-full w-full object-cover object-top brightness-[0.84] contrast-[1.08] saturate-[0.82]"
                   />
+                  {/* Warm obsidian tone wash so white studio backdrop softens into the dark card */}
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_22px_rgba(0,0,0,0.45)]"
+                    className="pointer-events-none absolute inset-0 rounded-full bg-[#1a1714]/25 mix-blend-multiply"
+                  />
+                  {/* Deep radial edge vignette + dark upper/lower atmospheric fade */}
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 50% 42%, rgba(17,17,17,0.04) 34%, rgba(12,11,10,0.46) 72%, rgba(0,0,0,0.86) 100%), linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(232,214,189,0.04) 50%, rgba(0,0,0,0.42) 100%)",
+                    }}
                   />
                 </div>
                 <span
