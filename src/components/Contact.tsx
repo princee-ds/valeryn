@@ -7,19 +7,15 @@ import { cn } from "../utils/cn";
 type Values = { name: string; email: string; company: string; message: string };
 type Errors = Partial<Record<keyof Values, string>>;
 
-const FREE_MAIL = /@(gmail|yahoo|hotmail|outlook|live|aol|icloud|msn|proton|protonmail)\./i;
-
 const TOPICS = ["Audit & Assurance", "Review Services", "Dedicated Capacity"] as const;
 
 function validate(v: Values): Errors {
   const e: Errors = {};
   if (v.name.trim().length < 2) e.name = "Please enter your full name.";
   if (v.company.trim().length < 2) e.company = "Please enter your firm name.";
-  if (!v.email.trim()) e.email = "Please enter your business email.";
+  if (!v.email.trim()) e.email = "Please enter your email address.";
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim()))
-    e.email = "Please enter a valid work email address.";
-  else if (FREE_MAIL.test(v.email.trim()))
-    e.email = "Please use your business email address.";
+    e.email = "Please enter a valid email address.";
   return e;
 }
 
@@ -257,7 +253,7 @@ export default function Contact() {
                       htmlFor="f-email"
                       className="block text-xs font-medium uppercase tracking-[0.2em] text-champagne/85"
                     >
-                      03 &middot; Business Email
+                      03 &middot; Email Address
                     </label>
                     <div className="folio-field mt-1">
                       <input
@@ -265,7 +261,7 @@ export default function Contact() {
                         name="email"
                         type="email"
                         autoComplete="email"
-                        placeholder="name@firm.com"
+                        placeholder="you@company.com"
                         value={values.email}
                         onChange={(e) => set("email", e.target.value)}
                         data-invalid={!!errors.email}
