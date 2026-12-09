@@ -9,19 +9,17 @@ const SERVICES = [
     title: "Audit & Assurance",
     img: auditImg,
     alt: "A fountain pen resting on cream paper beside a black leather ledger",
-    summary:
-      "End-to-end audit support helping your engagement teams keep fieldwork progressing cleanly and workpapers organized for review.",
-    scope:
-      "Executed within your firm\u2019s audit methodology, templates, software, and documentation standards.",
+    summary: "End-to-end audit support across planning, fieldwork, documentation, and completion.",
+    scope: "Executed within your firm's audit methodology, templates, software, and documentation standards.",
     capabilities: [
-      "End-to-end audit support",
-      "Planning & PBC coordination",
+      "Planning & PBC",
       "Prior-year roll-forward",
       "Materiality & risk assessment",
       "Sample selection & analytical procedures",
-      "Substantive testing & supporting schedules",
+      "Substantive testing",
       "US GAAP financial statements",
-      "Disclosure support & completion workpapers",
+      "Disclosure support",
+      "Completion workpapers",
     ],
     cta: "Discuss Audit & Assurance",
     topic: "Audit & Assurance",
@@ -31,18 +29,16 @@ const SERVICES = [
     title: "Review & Compilation",
     img: reviewImg,
     alt: "A desk lamp and magnifying glass over paper beside a laptop in a dark, refined workspace",
-    summary:
-      "Structured engagement and preparation support across review and compilation workflows, returning clean documentation ready for firm sign-off.",
-    scope:
-      "Prepared against your templates, checklists, and review expectations from planning through completion.",
+    summary: "Engagement and preparation support across review and compilation workflows.",
+    scope: "Prepared against your firm's templates, checklists, and review expectations from planning through completion.",
     capabilities: [
-      "Engagement planning support",
+      "Engagement planning",
       "Prior-year roll-forward",
       "Analytical procedures",
-      "Workpaper & documentation support",
+      "Documentation",
       "Financial statement preparation",
-      "Supporting schedules & tie-outs",
-      "Completion & wrap-up support",
+      "Supporting schedules",
+      "Completion support",
     ],
     cta: "Discuss Review & Compilation",
     topic: "Review & Compilation",
@@ -52,17 +48,14 @@ const SERVICES = [
     title: "US Tax",
     img: taxImg,
     alt: "A brushed brass calculator, fountain pen, tabbed cream workpapers, and black leather dossier under a brass desk lamp",
-    summary:
-      "Dedicated federal tax preparation support structured around your firm\u2019s workpaper binders, tax platforms, and review points.",
-    scope:
-      "Federal return preparation support across individual, partnership, corporate, and tax-exempt filings.",
+    summary: "Federal tax preparation support structured around your firm's workpapers and review points.",
+    scope: "Support across individual, partnership, corporate, nonprofit, and tax-exempt filings.",
     capabilities: [
-      "Federal tax preparation support",
-      "Form 1040 — Individual returns",
-      "Form 1065 — Partnership returns",
-      "Form 1120 — C-Corporation returns",
-      "Form 1120-S — S-Corporation returns",
-      "Form 990 — Nonprofit & tax-exempt support",
+      "Form 1040 — Individual",
+      "Form 1065 — Partnership",
+      "Form 1120 — C-Corporation",
+      "Form 1120-S — S-Corporation",
+      "Form 990 — Nonprofit and tax-exempt",
     ],
     cta: "Discuss US Tax",
     topic: "US Tax",
@@ -71,87 +64,77 @@ const SERVICES = [
 
 export default function Services() {
   return (
-    <section id="services" className="relative bg-charcoal py-20 sm:py-28 lg:py-36 xl:py-44" aria-labelledby="services-title">
+    <section id="services" className="relative bg-paper-strong py-20 text-paper-ink sm:py-28 lg:py-36 xl:py-44" aria-labelledby="services-title">
       <div className="mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
         <div className="io grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end">
           <div className="min-w-0 lg:col-span-8">
-            <SectionLabel no="02" className="reveal">
+            <SectionLabel no="02" tone="light" className="reveal">
               Service Capabilities
             </SectionLabel>
-            <h2 id="services-title" className="font-display mt-7 text-[clamp(2.15rem,7.8vw,3.6rem)] text-ivory sm:mt-10 sm:text-[clamp(2.7rem,6vw,5.8rem)]">
+            <h2 id="services-title" className="font-display mt-7 text-[clamp(2.35rem,7.5vw,3.9rem)] text-[#24211c] sm:mt-10 sm:text-[clamp(3rem,6vw,5.6rem)]">
               <span className="mask-line" style={d(0.1)}>
                 <span>Expertise That Extends</span>
               </span>
               <span className="mask-line" style={d(0.22)}>
-                <span>
-                  <em className="champagne-text">Your Capacity.</em>
-                </span>
+                <span><em className="text-[#94744f]">Your Capacity.</em></span>
               </span>
             </h2>
           </div>
-          <p className="reveal max-w-sm text-base leading-relaxed text-muted lg:col-span-3 lg:col-start-10 lg:justify-self-end" style={d(0.3)}>
-            Three focused practice lines, delivered with the discipline your engagements demand.
+          <p className="reveal max-w-sm text-base leading-[1.8] text-paper-muted lg:col-span-3 lg:col-start-10 lg:justify-self-end" style={d(0.3)}>
+            Three focused practice lines for U.S. CPA firms, with defined engagement support shaped around your workflow.
           </p>
         </div>
 
-        <div className="mt-12 border-t border-line sm:mt-16 lg:mt-24">
+        <div className="mt-12 border-t border-[#d0c7ba] sm:mt-16 lg:mt-20">
           {SERVICES.map((s, i) => (
             <article
               key={s.title}
-              className="group reveal grid gap-8 border-b border-line py-10 sm:py-14 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-16"
+              className="group reveal grid gap-7 border-b border-[#d0c7ba] py-9 sm:gap-10 sm:py-12 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-14"
               style={d(i * 0.08)}
             >
               <div className="min-w-0 lg:col-span-5">
-                <div className="relative aspect-[16/10] overflow-hidden bg-black">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#24211c]">
                   <img
                     src={s.img}
                     alt={s.alt}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover object-center opacity-75 transition-all duration-[2200ms] ease-[var(--ease-lux)] group-hover:scale-[1.04] group-hover:opacity-85"
+                    className="h-full w-full object-cover object-center opacity-85 transition-transform duration-[1600ms] ease-[var(--ease-lux)] group-hover:scale-[1.035]"
                   />
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-black/30 to-black/45 transition-opacity duration-700"
-                    aria-hidden
-                  />
-                  <span className="font-display absolute left-4 top-3 text-5xl italic text-champagne/90 sm:left-6 sm:top-4 sm:text-7xl">
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
+                  <span className="font-display absolute left-4 top-3 text-5xl italic text-[#f3e9d9] sm:left-6 sm:top-4 sm:text-7xl">
                     {s.no}
                   </span>
                 </div>
               </div>
 
               <div className="min-w-0 lg:col-span-7">
-                <div className="flex flex-col gap-4 border-b border-line pb-6 sm:pb-7">
-                  <h3 className="font-display text-3xl text-ivory sm:text-4xl xl:text-5xl">{s.title}</h3>
-                  <p className="max-w-2xl text-base leading-[1.8] text-ivory/85 sm:text-[1.05rem] sm:leading-[1.85]">
+                <div className="flex flex-col gap-3 border-b border-[#d0c7ba] pb-5 sm:pb-6">
+                  <h3 className="font-display text-3xl text-[#24211c] sm:text-4xl xl:text-5xl">{s.title}</h3>
+                  <p className="max-w-2xl text-base leading-[1.8] text-[#454138] sm:text-[1.05rem] sm:leading-[1.85]">
                     {s.summary}
                   </p>
-                  <p className="max-w-2xl text-sm leading-[1.75] text-muted">{s.scope}</p>
+                  <p className="max-w-2xl text-sm leading-[1.75] text-paper-muted">{s.scope}</p>
                 </div>
 
-                <div className="mt-6">
-                  <h4 className="eyebrow">Scope of Support</h4>
-                  <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
-                    {s.capabilities.map((c, k) => (
+                <div className="mt-5">
+                  <h4 className="eyebrow text-[#806b50]">Scope of Support</h4>
+                  <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
+                    {s.capabilities.map((capability, index) => (
                       <li
-                        key={c}
-                        className="group/item flex items-baseline gap-3.5 border-b border-line/80 py-3 text-sm text-ivory/90 transition-all duration-500 lg:hover:translate-x-1 lg:hover:text-champagne"
+                        key={capability}
+                        className="group/item flex items-baseline gap-3 border-b border-[#d8d0c4] py-2.5 text-sm text-[#454138] transition-colors duration-300"
                       >
-                        <span className="font-serif shrink-0 text-xs italic text-warm">0{k + 1}</span>
-                        <span>{c}</span>
+                        <span className="font-serif shrink-0 text-xs italic text-[#94744f]">0{index + 1}</span>
+                        <span>{capability}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-7 sm:mt-8">
-                  <a
-                    href="#contact"
-                    onClick={() => announceInterest(s.topic)}
-                    className="link-line"
-                  >
-                    {s.cta}
-                    <Arrow />
+                <div className="mt-6 sm:mt-7">
+                  <a href="#contact" onClick={() => announceInterest(s.topic)} className="link-line link-line-paper">
+                    {s.cta} <Arrow />
                   </a>
                 </div>
               </div>

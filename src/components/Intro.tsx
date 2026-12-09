@@ -1,255 +1,101 @@
-import { useState } from "react";
-import aboutBg from "../assets/about-nyc.jpg";
-import { Mark } from "./Logo";
-import { SectionLabel, d } from "./ui";
-import { cn } from "../utils/cn";
+import { Arrow, SectionLabel, d } from "./ui";
 
-const PILLARS = [
-  {
-    no: "01",
-    title: "Structure",
-    widthClass: "w-[82%] sm:w-1/3",
-    heightClass: "sm:h-[72%]",
-    beamDelay: "0s",
-    caption: "Defined scope, standardized indexing, and clean binder architecture.",
-  },
-  {
-    no: "02",
-    title: "Clarity",
-    widthClass: "w-full sm:w-1/3",
-    heightClass: "sm:h-[88%]",
-    beamDelay: "1.4s",
-    caption: "Transparent review trails, clear tickmarks, and open-item visibility.",
-  },
-  {
-    no: "03",
-    title: "Consistency",
-    widthClass: "w-[90%] sm:w-1/3",
-    heightClass: "sm:h-[78%]",
-    beamDelay: "2.8s",
-    caption: "Uniform execution aligned to your templates, engagement after engagement.",
-  },
+const FIRM_RETAINS = [
+  "Client relationships",
+  "Professional judgment",
+  "Final review and sign-off",
 ];
 
-const INTEGRATION_PILLARS = [
-  { label: "Methodology", detail: "Performed to your technical approach and audit or tax programs." },
-  { label: "Software & Systems", detail: "Executed directly inside your firm’s existing technology stack." },
-  { label: "Templates", detail: "Structured to match your standardized binders and schedules." },
-  { label: "Instructions", detail: "Guided by your engagement scope, checklists, and conventions." },
-  { label: "Review Process", detail: "Documented and routed cleanly for partner and manager review." },
+const VALERYN_SUPPORTS = [
+  "Defined engagement work",
+  "Preparation and documentation",
+  "Work routed through agreed review structures",
+];
+
+const WORKING_ALIGNMENT = [
+  { label: "Methodology", detail: "Follow your firm's agreed methodology and engagement instructions." },
+  { label: "Software & systems", detail: "Work within the systems and platforms your firm already uses." },
+  { label: "Templates", detail: "Use your firm's formats, schedules, and documentation templates." },
+  { label: "Review process", detail: "Prepare and route work through agreed review points." },
 ];
 
 export default function Intro() {
-  const [activePillar, setActivePillar] = useState(1);
-  const current = PILLARS[activePillar];
-
   return (
     <section
       id="about"
-      className="relative isolate overflow-hidden bg-black py-20 sm:py-28 lg:py-36 xl:py-48"
+      className="relative overflow-hidden bg-paper py-20 text-paper-ink sm:py-28 lg:py-36 xl:py-44"
       aria-labelledby="about-title"
     >
-      {/* atmospheric skyline backdrop + directional gradient scrim */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden contain-paint">
-        <img
-          src={aboutBg}
-          alt=""
-          loading="eager"
-          decoding="async"
-          data-parallax="32"
-          data-scale="1.10"
-          className="h-full w-full scale-[1.10] object-cover object-center opacity-[0.26] will-change-transform"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, #000000 0%, rgba(0,0,0,0.46) 48%, #000000 100%), linear-gradient(90deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.28) 55%, rgba(0,0,0,0.58) 100%)",
-          }}
-        />
+      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40">
+        <div className="absolute right-[-10rem] top-[-12rem] h-[28rem] w-[28rem] rounded-full border border-[#b9a88e]/35" />
+        <div className="absolute right-[-5rem] top-[-7rem] h-[18rem] w-[18rem] rounded-full border border-[#b9a88e]/25" />
       </div>
 
-      <div className="mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
+      <div className="relative mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
         <div className="io">
-          <SectionLabel no="01" className="reveal">
-            About VALERYN
+          <SectionLabel no="01" tone="light" className="reveal">
+            The VALERYN Model
           </SectionLabel>
-          <h2
-            id="about-title"
-            className="font-display mt-7 max-w-5xl text-[clamp(2.15rem,7.8vw,3.6rem)] text-ivory sm:mt-10 sm:text-[clamp(2.7rem,6.2vw,6rem)]"
-          >
-            <span className="mask-line" style={d(0.1)}>
-              <span>Built Around the Way</span>
-            </span>
-            <span className="mask-line" style={d(0.22)}>
-              <span>
-                <em className="champagne-text">CPA Firms</em> Work.
-              </span>
-            </span>
-          </h2>
+          <div className="mt-7 grid gap-7 sm:mt-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <h2
+              id="about-title"
+              className="font-display max-w-4xl text-[clamp(2.35rem,7.5vw,3.9rem)] leading-[1.02] text-[#24211c] sm:text-[clamp(3.1rem,6.2vw,5.8rem)] lg:col-span-8"
+            >
+              Built Around the Way <em className="text-[#94744f]">CPA Firms</em> Work.
+            </h2>
+            <p className="reveal max-w-xl text-base leading-[1.85] text-paper-muted sm:text-lg lg:col-span-4 lg:justify-self-end" style={d(0.18)}>
+              VALERYN provides experienced professionals to support U.S. CPA firms across audit, review, compilation, and tax engagements — working within your firm's methodology, systems, and review process.
+            </p>
+          </div>
         </div>
 
-        <div className="mt-12 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-10 xl:mt-24">
-          {/* Option A: Kinetic Architectural Pillars */}
-          <div className="min-w-0 lg:col-span-5">
-            <div className="reveal relative mx-auto max-w-md lg:mx-0 lg:max-w-none">
-              <div
-                className="absolute -left-2.5 -top-2.5 h-full w-full border border-champagne/25 sm:-left-5 sm:-top-5 xl:-left-6 xl:-top-6"
-                aria-hidden
-              />
-              <div className="io relative flex flex-col justify-between overflow-hidden border border-line bg-charcoal/95 p-5 sm:aspect-[4/5] sm:p-7 lg:p-6 xl:p-8">
-                {/* subtle coordinate background grid */}
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 opacity-20"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, rgba(232,214,189,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(232,214,189,0.12) 1px, transparent 1px)",
-                    backgroundSize: "56px 56px",
-                  }}
-                />
+        <div className="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-2 lg:gap-6">
+          <article className="reveal border border-[#d7cfc2] bg-[#f8f5ef] p-6 sm:p-9 lg:p-10" style={d(0.12)}>
+            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-[#806b50]">Your CPA firm retains</p>
+            <h3 className="font-display mt-4 text-3xl text-[#24211c] sm:text-4xl">The relationship. The judgment. The sign-off.</h3>
+            <ul className="mt-8 space-y-0 border-t border-[#d9d0c3]">
+              {FIRM_RETAINS.map((item, index) => (
+                <li key={item} className="flex items-center gap-4 border-b border-[#d9d0c3] py-4 text-sm text-[#514c43] sm:text-base">
+                  <span className="font-serif text-sm italic text-[#94744f]">0{index + 1}</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
 
-                {/* top subtle architectural header */}
-                <div className="relative z-10 flex items-center justify-between border-b border-line pb-4">
-                  <span className="text-[0.6rem] uppercase tracking-[0.26em] text-warm sm:text-[0.62rem] sm:tracking-[0.32em]">
-                    Core Architecture
-                  </span>
-                  <span className="font-serif text-sm italic text-champagne">
-                    {current.no} / 03
-                  </span>
-                </div>
+          <article className="reveal relative overflow-hidden bg-[#191816] p-6 text-[#f5f0e8] sm:p-9 lg:p-10" style={d(0.22)}>
+            <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#e8d6bd]/15" />
+            <p className="relative text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-[#c8ae8a]">VALERYN supports</p>
+            <h3 className="relative font-display mt-4 text-3xl text-[#f5f0e8] sm:text-4xl">Defined work. Prepared within your workflow.</h3>
+            <ul className="relative mt-8 space-y-0 border-t border-[#e8d6bd]/20">
+              {VALERYN_SUPPORTS.map((item, index) => (
+                <li key={item} className="flex items-center gap-4 border-b border-[#e8d6bd]/20 py-4 text-sm text-[#d2cbc0] sm:text-base">
+                  <span className="font-serif text-sm italic text-[#c8ae8a]">0{index + 1}</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
 
-                {/* 3 kinetic pillars + datum alignment rails (horizontal strata on narrow mobile, vertical pillars on sm+) */}
-                <div className="relative z-10 my-6 flex flex-col gap-3 sm:my-auto sm:h-[62%] sm:flex-row sm:items-end sm:justify-center sm:gap-5 sm:px-1 lg:gap-3 lg:px-0 xl:gap-4 xl:px-2 2xl:gap-7 2xl:px-4">
-                  {/* horizontal datum tie lines */}
-                  {[28, 56, 82].map((pct, idx) => (
-                    <div
-                      key={pct}
-                      aria-hidden
-                      className="draw-x pointer-events-none absolute left-0 right-0 hidden h-px bg-champagne/15 sm:block"
-                      style={{ bottom: `${pct}%`, ...d(0.2 + idx * 0.14) }}
-                    />
-                  ))}
-
-                  {PILLARS.map((pillar, idx) => {
-                    const isSelected = activePillar === idx;
-                    return (
-                      <button
-                        key={pillar.no}
-                        type="button"
-                        onMouseEnter={() => setActivePillar(idx)}
-                        onFocus={() => setActivePillar(idx)}
-                        onClick={() => setActivePillar(idx)}
-                        aria-pressed={isSelected}
-                        className={cn(
-                          "group relative flex min-h-[56px] flex-row items-center justify-between overflow-hidden border px-4 py-3 text-left transition-all duration-700 ease-[var(--ease-lux)] sm:min-h-0 sm:flex-col sm:items-stretch sm:justify-between sm:p-3 lg:p-2.5 xl:p-3 2xl:p-4",
-                          pillar.widthClass,
-                          pillar.heightClass,
-                          isSelected
-                            ? "border-champagne/65 bg-gradient-to-t from-champagne/[0.12] via-black/75 to-black/85"
-                            : "border-line bg-black/70 hover:border-champagne/40",
-                        )}
-                      >
-                        {/* vertical precision spine + traveling champagne pulse (desktop/tablet vertical columns) */}
-                        <span
-                          aria-hidden
-                          className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px -translate-x-1/2 overflow-hidden bg-champagne/10 sm:block"
-                        >
-                          <span
-                            className="block h-16 w-full bg-gradient-to-b from-transparent via-champagne to-transparent"
-                            style={{
-                              animation: `pillar-beam 4.6s cubic-bezier(0.45,0,0.55,1) ${pillar.beamDelay} infinite`,
-                            }}
-                          />
-                        </span>
-
-                        {/* alignment node */}
-                        <span className="relative z-10 flex items-center gap-3 sm:w-full sm:justify-between sm:gap-0">
-                          <span
-                            className={cn(
-                              "font-serif text-sm italic transition-colors duration-500",
-                              isSelected ? "text-champagne" : "text-warm/70",
-                            )}
-                          >
-                            {pillar.no}
-                          </span>
-                          <span
-                            className={cn(
-                              "hidden h-1.5 w-1.5 rounded-full transition-all duration-500 sm:inline-block",
-                              isSelected ? "scale-125 bg-champagne" : "bg-champagne/30",
-                            )}
-                          />
-                        </span>
-
-                        <span
-                          className={cn(
-                            "relative z-10 font-display text-xl tracking-tight transition-colors duration-500 sm:text-[1.1rem] lg:text-[0.95rem] xl:text-[1.05rem] 2xl:text-xl",
-                            isSelected ? "text-ivory" : "text-ivory/65",
-                          )}
-                        >
-                          {pillar.title}
-                        </span>
-
-                        <span
-                          aria-hidden
-                          className={cn(
-                            "relative z-10 h-1.5 w-1.5 shrink-0 rounded-full transition-all duration-500 sm:hidden",
-                            isSelected ? "scale-125 bg-champagne" : "bg-champagne/30",
-                          )}
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* active pillar explanation + VALERYN mark */}
-                <div className="relative z-10 flex items-end justify-between gap-4 border-t border-line pt-4">
-                  <div className="min-w-0">
-                    <p className="text-[0.6rem] uppercase tracking-[0.2em] text-champagne sm:text-[0.62rem] sm:tracking-[0.32em] xl:tracking-[0.35em]">
-                      Structure &bull; Clarity &bull; Consistency
-                    </p>
-                    <p className="mt-2 min-h-[2.4rem] text-xs leading-relaxed text-muted">
-                      {current.caption}
-                    </p>
-                  </div>
-                  <Mark className="h-8 w-8 shrink-0 text-champagne/80" />
-                </div>
+        <div className="reveal mt-12 border-t border-[#cfc5b6] pt-7 sm:mt-16 sm:pt-9" style={d(0.2)}>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-[#806b50]">Aligned inside your existing firm environment</p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-paper-muted">The working model is built around your agreed processes — not a separate system your team has to learn.</p>
+            </div>
+            <a href="#approach" className="link-line link-line-paper mt-2 shrink-0">
+              See how we work <Arrow />
+            </a>
+          </div>
+          <dl className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {WORKING_ALIGNMENT.map((item, index) => (
+              <div key={item.label} className="border-t border-[#cfc5b6] pt-4">
+                <dt className="font-display text-2xl text-[#302b23]">{item.label}</dt>
+                <dd className="mt-2 text-sm leading-[1.75] text-paper-muted">{item.detail}</dd>
               </div>
-            </div>
-          </div>
-
-          {/* copy */}
-          <div className="flex min-w-0 flex-col justify-end lg:col-span-6 lg:col-start-7 lg:pb-6">
-            <div className="reveal" style={d(0.1)}>
-              <p className="font-display text-[1.45rem] leading-[1.35] text-ivory sm:text-2xl lg:text-[1.75rem] xl:text-[2rem]">
-                VALERYN operates as an{" "}
-                <em className="text-champagne">extended delivery partner</em> for U.S. CPA firms — executing
-                defined audit and tax work so partners and managers can focus on review, judgment, and
-                client relationships.
-              </p>
-            </div>
-            <div className="reveal mt-8 border-t border-line pt-7 sm:mt-10 sm:pt-8" style={d(0.2)}>
-              <p className="eyebrow mb-4">Aligned Inside Your Existing Firm Environment</p>
-              <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
-                {INTEGRATION_PILLARS.map((item) => (
-                  <div key={item.label} className="border-b border-line/70 pb-3 last:sm:col-span-2">
-                    <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
-                      {item.label}
-                    </dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-muted">{item.detail}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <div className="reveal mt-8 sm:mt-10" style={d(0.3)}>
-              <a href="#approach" className="link-line">
-                See how we work
-                <svg className="arrow" width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden>
-                  <path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
