@@ -38,6 +38,7 @@ export function setScrollLocked(source: string, locked: boolean) {
 export function useLenis() {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const parallaxMq = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
     const parallaxNodes = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
     let entries: ParallaxEntry[] = [];
     let viewportHeight = window.innerHeight || 1;
@@ -80,6 +81,15 @@ export function useLenis() {
 
     const applyParallax = (scrollY: number) => {
       if (reduced || entries.length === 0) return;
+      if (!parallaxMq.matches) {
+        for (const item of entries) {
+          if (!Number.isNaN(item.lastY)) {
+            item.lastY = Number.NaN;
+            item.el.style.transform = "";
+          }
+        }
+        return;
+      }
       for (const item of entries) {
         const relTop = item.top - scrollY;
         const relBottom = relTop + item.height;
@@ -98,7 +108,7 @@ export function useLenis() {
       wheelMultiplier: 0.95,
       smoothWheel: true,
       autoRaf: true,
-      anchors: { offset: -72, force: true },
+      anchors: { offset: window.innerWidth < 640 ? -64 : -72, force: true },
       respectReducedMotion: true,
     });
 
@@ -158,7 +168,7 @@ export function useRevealObserver() {
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.02, rootMargin: "0px 0px -3% 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();

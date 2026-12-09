@@ -7,7 +7,12 @@ import { cn } from "../utils/cn";
 type Values = { name: string; email: string; company: string; message: string };
 type Errors = Partial<Record<keyof Values, string>>;
 
-const TOPICS = ["Audit & Assurance", "Review Services", "Dedicated Capacity"] as const;
+const TOPICS = [
+  "Audit & Assurance",
+  "Review & Compilation",
+  "US Tax",
+  "Dedicated Capacity",
+] as const;
 
 function validate(v: Values): Errors {
   const e: Errors = {};
@@ -20,9 +25,9 @@ function validate(v: Values): Errors {
 }
 
 const NEXT = [
-  "Tell us a little about your firm and what you have in mind.",
-  "We review your note and reach out to arrange a conversation.",
-  "Together, we explore how VALERYN can support your delivery needs.",
+  "Share your practice focus, engagement timing, and capacity needs.",
+  "We review your note and reach out to arrange an introductory conversation.",
+  "Together, we align scope, systems, and workflow expectations.",
 ];
 
 export default function Contact() {
@@ -48,6 +53,7 @@ export default function Contact() {
   }, []);
 
   const onCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -124,7 +130,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="grain relative isolate overflow-hidden bg-black py-28 sm:py-36 lg:py-44"
+      className="grain relative isolate overflow-hidden bg-black py-20 sm:py-28 lg:py-36 xl:py-44"
       aria-labelledby="contact-title"
     >
       {/* executive handshake backdrop + deep obsidian vignette */}
@@ -151,52 +157,52 @@ export default function Contact() {
         aria-hidden
       />
 
-      <div className="mx-auto grid max-w-[1500px] gap-20 px-6 sm:px-10 lg:grid-cols-12 lg:gap-12 lg:px-14">
+      <div className="mx-auto grid max-w-[1500px] gap-12 px-5 sm:gap-16 sm:px-10 lg:grid-cols-12 lg:gap-10 xl:gap-12 xl:px-14">
         {/* left editorial intro */}
-        <div className="io lg:col-span-5">
-          <SectionLabel no="05" className="reveal">
+        <div className="io min-w-0 lg:col-span-5">
+          <SectionLabel no="07" className="reveal">
             Contact
           </SectionLabel>
-          <h2 id="contact-title" className="font-display mt-10 text-[clamp(2.8rem,5.6vw,5.4rem)] text-ivory">
+          <h2 id="contact-title" className="font-display mt-7 text-[clamp(2.25rem,7.8vw,3.6rem)] text-ivory sm:mt-10 sm:text-[clamp(2.8rem,5.6vw,5.4rem)]">
             <span className="mask-line" style={d(0.1)}>
               <span>Ready to</span>
             </span>
             <span className="mask-line" style={d(0.22)}>
               <span>
-                <em className="champagne-text">Extend</em> Your Team?
+                <em className="champagne-text">Add</em> Capacity?
               </span>
             </span>
           </h2>
-          <p className="reveal mt-9 max-w-md text-base leading-[1.9] text-muted sm:text-lg" style={d(0.35)}>
-            Let&rsquo;s explore how VALERYN can support your firm&rsquo;s delivery needs.
+          <p className="reveal mt-6 max-w-md text-base leading-[1.85] text-muted sm:mt-9 sm:text-lg sm:leading-[1.9]" style={d(0.35)}>
+            Discuss your service line, timing, and capacity requirements with our team.
           </p>
 
-          <ol className="reveal mt-14 max-w-md border-t border-line" style={d(0.45)}>
+          <ol className="reveal mt-10 max-w-md border-t border-line sm:mt-14" style={d(0.45)}>
             {NEXT.map((t, i) => (
-              <li key={t} className="flex gap-6 border-b border-line py-5">
-                <span className="font-serif text-xl italic text-champagne">0{i + 1}</span>
-                <span className="text-[0.98rem] leading-relaxed text-ivory/85">{t}</span>
+              <li key={t} className="flex gap-5 border-b border-line py-4 sm:gap-6 sm:py-5">
+                <span className="font-serif shrink-0 text-xl italic text-champagne">0{i + 1}</span>
+                <span className="text-[0.95rem] leading-relaxed text-ivory/85 sm:text-[0.98rem]">{t}</span>
               </li>
             ))}
           </ol>
         </div>
 
         {/* right: minimal dark old-money ledger folio */}
-        <div className="reveal lg:col-span-6 lg:col-start-7" style={d(0.2)}>
+        <div className="reveal min-w-0 lg:col-span-6 lg:col-start-7" style={d(0.2)}>
           <div
             ref={cardRef}
             onPointerMove={onCardPointerMove}
-            className="folio-page relative border border-champagne/25 p-8 sm:p-11 lg:p-12"
+            className="folio-page relative border border-champagne/25 p-5 pl-6 sm:p-10 sm:pl-11 lg:p-9 lg:pl-10 xl:p-12"
           >
             {/* subtle book binding spine rule + double margin frame */}
-            <div aria-hidden className="pointer-events-none absolute inset-y-0 left-3 w-px bg-champagne/10 sm:left-4" />
-            <div aria-hidden className="pointer-events-none absolute inset-[7px] border border-champagne/10" />
+            <div aria-hidden className="pointer-events-none absolute inset-y-0 left-2.5 w-px bg-champagne/10 sm:left-4" />
+            <div aria-hidden className="pointer-events-none absolute inset-[5px] border border-champagne/10 sm:inset-[7px]" />
 
             {status === "sent" ? (
               <div
                 role="status"
                 aria-live="polite"
-                className="relative z-10 flex min-h-[26rem] flex-col items-center justify-center px-4 text-center"
+                className="relative z-10 flex min-h-[22rem] flex-col items-center justify-center px-2 text-center sm:min-h-[26rem] sm:px-4"
                 style={{ animation: "fade-up 0.9s var(--ease-lux) both" }}
               >
                 <svg width="70" height="70" viewBox="0 0 74 74" fill="none" aria-hidden className="text-champagne">
@@ -207,14 +213,14 @@ export default function Contact() {
                 <p className="mt-8 font-serif text-xs uppercase tracking-[0.3em] text-warm">
                   Correspondence Logged {referenceId ? `\u00b7 ${referenceId}` : ""}
                 </p>
-                <h3 className="font-display mt-4 text-4xl text-ivory sm:text-5xl">
+                <h3 className="font-display mt-4 text-3xl text-ivory sm:text-5xl">
                   Thank you, <em className="text-champagne">{values.name.trim().split(" ")[0]}</em>.
                 </h3>
                 <p className="mt-5 max-w-sm text-base leading-[1.85] text-muted">
                   Your note regarding <span className="italic text-ivory">{topic}</span> from{" "}
                   <span className="text-ivory">{values.company.trim()}</span> has been received.
                 </p>
-                <button type="button" onClick={reset} className="link-line mt-10">
+                <button type="button" onClick={reset} className="link-line mt-8 sm:mt-10">
                   Write another note
                 </button>
               </div>
@@ -223,14 +229,14 @@ export default function Contact() {
                 onSubmit={submit}
                 noValidate
                 aria-label="Partner inquiry folio"
-                className="relative z-10 pl-3 sm:pl-4"
+                className="relative z-10 pl-2 sm:pl-4"
               >
                 {/* folio header */}
-                <div className="mb-8 flex items-center justify-between border-b border-champagne/15 pb-4">
-                  <span className="font-serif text-lg italic tracking-wide text-champagne sm:text-xl">
+                <div className="mb-6 flex items-center justify-between gap-3 border-b border-champagne/15 pb-4 sm:mb-8">
+                  <span className="font-serif text-base italic tracking-wide text-champagne sm:text-lg xl:text-xl">
                     Folio V &mdash; Partner Correspondence
                   </span>
-                  <Mark className="h-9 w-9 text-champagne/85 sm:h-11 sm:w-11" />
+                  <Mark className="h-8 w-8 shrink-0 text-champagne/85 sm:h-10 sm:w-10 xl:h-11 xl:w-11" />
                 </div>
 
                 {/* invisible anti-spam honeypot */}
@@ -341,7 +347,7 @@ export default function Contact() {
                     <span className="block text-xs font-medium uppercase tracking-[0.2em] text-champagne/85">
                       04 &middot; Practice Focus
                     </span>
-                    <div className="mt-3 flex flex-wrap gap-x-7 gap-y-2 border-b border-champagne/15 pb-3">
+                    <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 border-b border-champagne/15 pb-2 sm:mt-3 sm:gap-x-7 sm:pb-3">
                       {TOPICS.map((item) => {
                         const active = topic === item;
                         return (
@@ -350,7 +356,7 @@ export default function Contact() {
                             type="button"
                             onClick={() => setTopic(item)}
                             className={cn(
-                              "relative pb-1 font-serif text-xl italic transition-colors duration-400 focus-visible:outline-none sm:text-[1.45rem]",
+                              "relative inline-flex min-h-[44px] items-center py-1.5 font-serif text-lg italic transition-colors duration-400 focus-visible:outline-none sm:text-xl xl:text-[1.45rem]",
                               active ? "text-champagne" : "text-ivory/65 hover:text-ivory",
                             )}
                           >
@@ -358,7 +364,7 @@ export default function Contact() {
                             <span
                               aria-hidden
                               className={cn(
-                                "absolute bottom-0 left-0 right-0 h-px bg-champagne transition-transform duration-500 ease-[var(--ease-lux)] origin-left",
+                                "absolute bottom-1.5 left-0 right-0 h-px bg-champagne transition-transform duration-500 ease-[var(--ease-lux)] origin-left",
                                 active ? "scale-x-100" : "scale-x-0",
                               )}
                             />
@@ -396,13 +402,13 @@ export default function Contact() {
                 )}
 
                 {/* signature footer */}
-                <div className="mt-9 flex flex-col gap-5 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-8 flex flex-col gap-4 pt-2 sm:mt-9 sm:flex-row sm:items-center sm:justify-between sm:gap-5 lg:flex-col lg:items-start xl:flex-row xl:items-center xl:justify-between">
                   <button
                     type="submit"
                     disabled={status === "sending"}
                     className="btn-primary justify-center disabled:cursor-wait disabled:opacity-70"
                   >
-                    {status === "sending" ? "Sending\u2026" : "Schedule a Conversation"}
+                    {status === "sending" ? "Sending\u2026" : "Start a Conversation"}
                     {status !== "sending" && <Arrow />}
                   </button>
                   <p className="font-serif text-base italic text-ivory/70">

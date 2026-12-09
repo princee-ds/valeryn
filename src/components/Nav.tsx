@@ -5,14 +5,14 @@ import { cn } from "../utils/cn";
 
 export const NAV_ITEMS = [
   { label: "Home", href: "#home", id: "home" },
-  { label: "About", href: "#about", id: "about" },
+  { label: "Model", href: "#about", id: "about" },
   { label: "Services", href: "#services", id: "services" },
-  { label: "Our Approach", href: "#approach", id: "approach" },
-  { label: "Insights", href: "#insights", id: "insights" },
+  { label: "Experience", href: "#experience", id: "experience" },
+  { label: "Process", href: "#approach", id: "approach" },
   { label: "Contact", href: "#contact", id: "contact" },
 ];
 
-const SECTION_IDS = ["home", "about", "services", "insights", "approach", "partnership", "contact"];
+const SECTION_IDS = ["home", "about", "services", "experience", "approach", "contact"];
 
 export default function Nav() {
   const progressRef = useRef<HTMLDivElement>(null);
@@ -44,15 +44,19 @@ export default function Nav() {
       />
       <div
         className={cn(
-          "mx-auto flex max-w-[1500px] items-center justify-between px-6 sm:px-10 lg:px-14 transition-[height] duration-700 ease-[var(--ease-lux)]",
-          scrolled ? "h-[68px]" : "h-[88px]",
+          "mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-5 transition-[height] duration-700 ease-[var(--ease-lux)] sm:px-10 xl:px-14",
+          scrolled ? "h-[64px] sm:h-[68px]" : "h-[72px] sm:h-[88px]",
         )}
       >
-        <a href="#home" aria-label="VALERYN — home" className="relative z-50 shrink-0">
+        <a
+          href="#home"
+          aria-label="VALERYN — home"
+          className="relative z-50 inline-flex min-h-[44px] shrink-0 items-center"
+        >
           <Logo />
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-9 xl:gap-11 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-9 2xl:gap-11">
           {NAV_ITEMS.map((n) => (
             <a key={n.id} href={n.href} className="nav-link" data-active={active === n.id}>
               {n.label}
@@ -60,10 +64,10 @@ export default function Nav() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
           <a
             href="#contact"
-            className="hidden border border-champagne/50 px-6 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-champagne transition-all duration-500 hover:bg-champagne hover:text-black sm:inline-block"
+            className="hidden whitespace-nowrap border border-champagne/50 px-5 py-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-champagne transition-all duration-500 hover:bg-champagne hover:text-black sm:inline-flex sm:min-h-[44px] sm:items-center xl:px-6 xl:py-3 xl:text-[0.7rem] xl:tracking-[0.22em]"
           >
             Let&rsquo;s Talk
           </a>
@@ -105,7 +109,7 @@ export default function Nav() {
       <div
         id="mobile-menu"
         className={cn(
-          "fixed inset-0 z-40 flex flex-col justify-between bg-black px-6 pb-10 pt-28 transition-all duration-700 ease-[var(--ease-lux)] sm:px-10 lg:hidden",
+          "fixed inset-0 z-40 flex h-[100dvh] flex-col justify-between overflow-y-auto overscroll-contain bg-black px-5 pb-8 pt-20 transition-all duration-700 ease-[var(--ease-lux)] sm:px-10 sm:pb-10 sm:pt-28 lg:hidden",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
         aria-hidden={!open}
@@ -117,7 +121,7 @@ export default function Nav() {
               href={n.href}
               onClick={() => setOpen(false)}
               tabIndex={open ? 0 : -1}
-              className="font-display flex items-baseline gap-5 border-b border-line py-4 text-4xl text-ivory transition-all duration-700 hover:text-champagne sm:text-5xl"
+              className="font-display flex min-h-[48px] items-baseline gap-4 border-b border-line py-2.5 text-[clamp(1.65rem,7.2vw,2.5rem)] text-ivory transition-all duration-700 hover:text-champagne sm:gap-5 sm:py-4 sm:text-5xl"
               style={{
                 transform: open ? "none" : "translateY(20px)",
                 opacity: open ? 1 : 0,
@@ -129,7 +133,7 @@ export default function Nav() {
             </a>
           ))}
         </nav>
-        <div className="flex flex-col gap-6">
+        <div className="mt-6 flex flex-col gap-4 sm:gap-6">
           <a href="#contact" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="btn-primary justify-center">
             Let&rsquo;s Talk
           </a>
