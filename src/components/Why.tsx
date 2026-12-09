@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import whyBg from "../assets/why-facade.jpg";
 import { SectionLabel, d } from "./ui";
 import { cn } from "../utils/cn";
 
@@ -47,7 +48,27 @@ export default function Why() {
   }, []);
 
   return (
-    <section id="insights" className="relative overflow-hidden bg-black py-28 sm:py-36 lg:py-44" aria-labelledby="why-title">
+    <section id="insights" className="relative isolate overflow-x-clip bg-black py-28 sm:py-36 lg:py-44" aria-labelledby="why-title">
+      {/* crazy dark blended architectural glass backdrop + directional scrims */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden contain-paint">
+        <img
+          src={whyBg}
+          alt=""
+          loading="eager"
+          decoding="async"
+          data-parallax="36"
+          data-scale="1.10"
+          className="h-full w-full scale-[1.10] object-cover object-center opacity-[0.42] will-change-transform"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(closest-side at 24% 48%, rgba(232,214,189,0.10), transparent 72%), linear-gradient(90deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.58) 46%, rgba(0,0,0,0.88) 88%), linear-gradient(180deg, #000000 0%, rgba(0,0,0,0.42) 26%, rgba(0,0,0,0.48) 72%, #000000 100%)",
+          }}
+        />
+      </div>
+
       {/* giant faint arc */}
       <svg
         aria-hidden
