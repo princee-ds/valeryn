@@ -445,10 +445,4 @@ select:focus-visible {
   90% { opacity: 1; }
   100% { left: 100%; opacity: 0; }
 }
-@keyframes pillar-beam {
-  0% { transform: translateY(120%); opacity: 0; }
-  20% { opacity: 0.9; }
-  80% { opacity: 0.9; }
-  100% { transform: translateY(-120%); opacity: 0; }
-}
 }
