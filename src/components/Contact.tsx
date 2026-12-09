@@ -160,7 +160,7 @@ export default function Contact() {
       <div className="mx-auto grid max-w-[1500px] gap-12 px-5 sm:gap-16 sm:px-10 lg:grid-cols-12 lg:gap-10 xl:gap-12 xl:px-14">
         {/* left editorial intro */}
         <div className="io min-w-0 lg:col-span-5">
-          <SectionLabel no="07" className="reveal">
+          <SectionLabel no="06" className="reveal">
             Contact
           </SectionLabel>
           <h2 id="contact-title" className="font-display mt-7 text-[clamp(2.25rem,7.8vw,3.6rem)] text-ivory sm:mt-10 sm:text-[clamp(2.8rem,5.6vw,5.4rem)]">

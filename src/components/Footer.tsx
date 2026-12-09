@@ -9,7 +9,7 @@ const NAV = [
   { label: "Services", href: "#services" },
   { label: "Experience", href: "#experience" },
   { label: "How We Work", href: "#approach" },
-  { label: "Control", href: "#control" },
+  { label: "Partnership", href: "#partnership" },
   { label: "Contact", href: "#contact" },
 ];
 
