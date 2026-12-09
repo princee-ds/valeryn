@@ -33,14 +33,15 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-700 ease-[var(--ease-lux)]",
-        scrolled || open
-          ? "bg-black/80 backdrop-blur-xl border-b border-line"
-          : "bg-transparent border-b border-transparent",
-      )}
-    >
+    <header className="fixed inset-x-0 top-0 z-50">
+      {/* GPU-isolated backdrop bar so scrolling past 24px fades smoothly without backdrop-blur pop */}
+      <div
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-0 -z-10 border-b border-line bg-black/82 backdrop-blur-md transition-opacity duration-700 ease-[var(--ease-lux)] will-change-[opacity]",
+          scrolled || open ? "opacity-100" : "opacity-0",
+        )}
+      />
       <div
         className={cn(
           "mx-auto flex max-w-[1500px] items-center justify-between px-6 sm:px-10 lg:px-14 transition-[height] duration-700 ease-[var(--ease-lux)]",

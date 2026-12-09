@@ -8,9 +8,12 @@ type ParallaxEntry = {
   height: number;
   range: number;
   scale: number;
+  lastY: number;
 };
 
 let lenisInstance: Lenis | null = null;
+let cachedMaxScroll = 0;
+let lastLenisTick = 0;
 const lockSources = new Set<string>();
 const scrollCallbacks = new Set<(scrollY: number, progress: number) => void>();
 
@@ -29,8 +32,8 @@ export function setScrollLocked(source: string, locked: boolean) {
 }
 
 /**
- * Combines Lenis weighted inertia smooth scroll (Option A) with cached,
- * zero-reflow scroll-linked background parallax (Option B).
+ * Combines Lenis weighted inertia smooth scroll with cached,
+ * zero-reflow scroll-linked background parallax and upfront image decode.
  */
 export function useLenis() {
   useEffect(() => {
@@ -39,9 +42,23 @@ export function useLenis() {
     let entries: ParallaxEntry[] = [];
     let viewportHeight = window.innerHeight || 1;
     let currentScroll = window.scrollY;
+    let measureRaf = 0;
+
+    // Quietly decode background images on idle so scrolling past Hero never stalls on first texture upload
+    const decodeEagerImages = () => {
+      document.querySelectorAll<HTMLImageElement>('img[loading="eager"]').forEach((img) => {
+        if (!img.complete) return;
+        img.decode?.().catch(() => {});
+      });
+    };
+    const idleTimer =
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(decodeEagerImages, { timeout: 1200 })
+        : window.setTimeout(decodeEagerImages, 200);
 
     const measure = () => {
       viewportHeight = window.innerHeight || 1;
+      cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - viewportHeight);
       const scrollY = lenisInstance ? lenisInstance.scroll : window.scrollY;
       entries = parallaxNodes
         .map((el) => {
@@ -55,6 +72,7 @@ export function useLenis() {
             height: rect.height,
             range: Number(el.dataset.parallax || 34),
             scale: Number(el.dataset.scale || 1.1),
+            lastY: Number.NaN,
           };
         })
         .filter((item): item is ParallaxEntry => item !== null);
@@ -65,11 +83,13 @@ export function useLenis() {
       for (const item of entries) {
         const relTop = item.top - scrollY;
         const relBottom = relTop + item.height;
-        if (relBottom < -140 || relTop > viewportHeight + 140) continue;
+        if (relBottom < -120 || relTop > viewportHeight + 120) continue;
         const centerProgress =
           (relTop + item.height / 2 - viewportHeight / 2) / ((viewportHeight + item.height) / 2);
-        const y = -centerProgress * item.range;
-        item.el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${item.scale})`;
+        const y = Math.round(-centerProgress * item.range * 10) / 10;
+        if (y === item.lastY) continue;
+        item.lastY = y;
+        item.el.style.transform = `translate3d(0, ${y}px, 0) scale(${item.scale})`;
       }
     };
 
@@ -88,28 +108,37 @@ export function useLenis() {
     measure();
     applyParallax(currentScroll);
 
-    const ro = new ResizeObserver(() => {
-      measure();
-      applyParallax(lenis.scroll);
-    });
+    const scheduleMeasure = () => {
+      if (measureRaf) return;
+      measureRaf = window.requestAnimationFrame(() => {
+        measureRaf = 0;
+        measure();
+        applyParallax(lenis.scroll);
+      });
+    };
+
+    const ro = new ResizeObserver(scheduleMeasure);
     ro.observe(document.documentElement);
 
     const off = lenis.on("scroll", (instance) => {
+      lastLenisTick = performance.now();
       currentScroll = instance.scroll;
       applyParallax(currentScroll);
       scrollCallbacks.forEach((cb) => cb(currentScroll, instance.progress));
     });
 
-    const onResize = () => {
-      measure();
-      applyParallax(lenis.scroll);
-    };
-    window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
 
     return () => {
+      if (typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleTimer);
+      } else {
+        window.clearTimeout(idleTimer);
+      }
+      if (measureRaf) window.cancelAnimationFrame(measureRaf);
       off();
       ro.disconnect();
-      window.removeEventListener("resize", onResize);
+      window.removeEventListener("resize", scheduleMeasure);
       lenis.destroy();
       if (lenisInstance === lenis) lenisInstance = null;
     };
@@ -137,29 +166,35 @@ export function useRevealObserver() {
 }
 
 /**
- * Tracks header scrolled boolean with zero React re-renders during scroll,
- * updating the progress hairline bar directly via DOM ref.
+ * Tracks header scrolled boolean with zero React re-renders and zero DOM layout reads
+ * during scroll, deduplicating Lenis vs native scroll events.
  */
 export function useScrollState(progressRef?: RefObject<HTMLDivElement | null>) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    let lastProgress = -1;
+
     const sync = (scrollY: number, progress?: number) => {
       const nextScrolled = scrollY > 24;
       setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
       if (progressRef?.current) {
         const p =
           progress ??
-          (() => {
-            const h = document.documentElement.scrollHeight - window.innerHeight;
-            return h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0;
-          })();
-        progressRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
+          (cachedMaxScroll > 0 ? Math.min(1, Math.max(0, scrollY / cachedMaxScroll)) : 0);
+        if (Math.abs(p - lastProgress) > 0.0002) {
+          lastProgress = p;
+          progressRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
+        }
       }
     };
 
     const onLenis = (y: number, p: number) => sync(y, p);
-    const onNative = () => sync(window.scrollY);
+    const onNative = () => {
+      // Skip duplicate native scroll work when Lenis just drove this frame
+      if (lenisInstance && performance.now() - lastLenisTick < 32) return;
+      sync(window.scrollY);
+    };
 
     sync(window.scrollY);
     scrollCallbacks.add(onLenis);

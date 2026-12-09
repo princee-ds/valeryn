@@ -86,7 +86,7 @@ export default function Intro() {
                 className="absolute -left-4 -top-4 h-full w-full border border-champagne/25 sm:-left-6 sm:-top-6"
                 aria-hidden
               />
-              <div className="io relative flex aspect-[4/5] flex-col justify-between overflow-hidden border border-line bg-charcoal/85 p-6 backdrop-blur-sm sm:p-8">
+              <div className="io relative flex aspect-[4/5] flex-col justify-between overflow-hidden border border-line bg-charcoal/95 p-6 sm:p-8">
                 {/* subtle coordinate background grid */}
                 <div
                   aria-hidden

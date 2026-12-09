@@ -12,18 +12,28 @@ const Arrow = () => (
 export default function Hero() {
   const [ready, setReady] = useState(false);
   const markRef = useRef<HTMLDivElement>(null);
+  const moveRafRef = useRef(0);
 
   useEffect(() => {
     const t = setTimeout(() => setReady(true), 150);
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(t);
+      if (moveRafRef.current) window.cancelAnimationFrame(moveRafRef.current);
+    };
   }, []);
 
   const onMove = (e: React.MouseEvent) => {
-    const el = markRef.current;
-    if (!el) return;
-    const x = (e.clientX / window.innerWidth - 0.5) * 2;
-    const y = (e.clientY / window.innerHeight - 0.5) * 2;
-    el.style.transform = `translate3d(${x * -14}px, ${y * -10}px, 0)`;
+    const cx = e.clientX;
+    const cy = e.clientY;
+    if (moveRafRef.current) return;
+    moveRafRef.current = window.requestAnimationFrame(() => {
+      moveRafRef.current = 0;
+      const el = markRef.current;
+      if (!el) return;
+      const x = (cx / (window.innerWidth || 1) - 0.5) * 2;
+      const y = (cy / (window.innerHeight || 1) - 0.5) * 2;
+      el.style.transform = `translate3d(${(x * -14).toFixed(1)}px, ${(y * -10).toFixed(1)}px, 0)`;
+    });
   };
 
   const r = ready ? "in" : "";
@@ -40,7 +50,8 @@ export default function Hero() {
           src={heroBg}
           alt=""
           loading="eager"
-          decoding="async"
+          decoding="sync"
+          fetchPriority="high"
           data-parallax="36"
           data-scale="1.10"
           className="h-full w-full scale-[1.10] object-cover object-[center_32%] opacity-[0.68] will-change-transform"
