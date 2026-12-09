@@ -92,7 +92,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="grain relative isolate overflow-hidden bg-black py-28 sm:py-36 lg:py-44" aria-labelledby="contact-title">
-      {/* executive handshake backdrop + directional trust scrim */}
+      {/* executive handshake backdrop + deep dark vignette */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden contain-paint">
         <img
           src={contactBg}
@@ -101,17 +101,17 @@ export default function Contact() {
           decoding="async"
           data-parallax="30"
           data-scale="1.10"
-          className="h-full w-full scale-[1.10] object-cover object-center opacity-[0.36] will-change-transform"
+          className="h-full w-full scale-[1.10] object-cover object-center opacity-[0.20] will-change-transform"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(closest-side at 48% 52%, rgba(232,214,189,0.08), transparent 72%), linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.46) 46%, rgba(0,0,0,0.72) 100%), linear-gradient(180deg, #000000 0%, rgba(0,0,0,0.48) 28%, rgba(0,0,0,0.52) 74%, #000000 100%)",
+              "linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.68) 46%, rgba(0,0,0,0.90) 100%), linear-gradient(180deg, #000000 0%, rgba(0,0,0,0.62) 28%, rgba(0,0,0,0.68) 74%, #000000 100%)",
           }}
         />
       </div>
-      <div className="pointer-events-none absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-champagne/40 to-transparent" aria-hidden />
+      <div className="pointer-events-none absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-champagne/55 to-transparent" aria-hidden />
       <div className="mx-auto grid max-w-[1500px] gap-20 px-6 sm:px-10 lg:grid-cols-12 lg:gap-12 lg:px-14">
         {/* copy */}
         <div className="io lg:col-span-5">
@@ -144,7 +144,7 @@ export default function Contact() {
 
         {/* form */}
         <div className="reveal lg:col-span-6 lg:col-start-7" style={d(0.2)}>
-          <div className="relative border border-line bg-charcoal/65 p-7 backdrop-blur-md sm:p-12">
+          <div className="relative border border-line bg-black/80 p-7 backdrop-blur-md sm:p-12">
             <span className="absolute -left-px -top-px h-8 w-8 border-l border-t border-champagne" aria-hidden />
             <span className="absolute -bottom-px -right-px h-8 w-8 border-b border-r border-champagne" aria-hidden />
 
