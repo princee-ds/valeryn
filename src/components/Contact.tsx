@@ -31,6 +31,10 @@ export default function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [submittedOnce, setSubmittedOnce] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [apiError, setApiError] = useState<string>("");
+  const [referenceId, setReferenceId] = useState<string>("");
+  const [website, setWebsite] = useState("");
+  const startedAtRef = useRef<number>(Date.now());
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -54,12 +58,14 @@ export default function Contact() {
   const set = (k: keyof Values, val: string) => {
     const next = { ...values, [k]: val };
     setValues(next);
+    if (apiError) setApiError("");
     if (submittedOnce) setErrors(validate(next));
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmittedOnce(true);
+    setApiError("");
     const errs = validate(values);
     setErrors(errs);
     const first = (Object.keys(errs) as (keyof Values)[])[0];
@@ -67,14 +73,51 @@ export default function Contact() {
       document.getElementById(`f-${first}`)?.focus();
       return;
     }
+
     setStatus("sending");
-    setTimeout(() => setStatus("sent"), 1300);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: values.name,
+          company: values.company,
+          email: values.email,
+          topic,
+          message: values.message,
+          website,
+          startedAt: startedAtRef.current,
+        }),
+      });
+
+      const payload = (await response.json().catch(() => null)) as
+        | { ok?: boolean; referenceId?: string; error?: string }
+        | null;
+
+      if (!response.ok || !payload?.ok) {
+        setApiError(
+          payload?.error || "We could not send your correspondence right now. Please try again.",
+        );
+        setStatus("idle");
+        return;
+      }
+
+      setReferenceId(payload.referenceId || "");
+      setStatus("sent");
+    } catch {
+      setApiError("Network error while sending. Please check your connection and try again.");
+      setStatus("idle");
+    }
   };
 
   const reset = () => {
     setValues({ name: "", email: "", company: "", message: "" });
     setErrors({});
     setSubmittedOnce(false);
+    setApiError("");
+    setReferenceId("");
+    setWebsite("");
+    startedAtRef.current = Date.now();
     setStatus("idle");
   };
 
@@ -162,7 +205,7 @@ export default function Contact() {
                   <path d="M23 38l10 10 18-22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" className="sent-tick" />
                 </svg>
                 <p className="mt-8 font-serif text-xs uppercase tracking-[0.3em] text-warm">
-                  Correspondence Logged
+                  Correspondence Logged {referenceId ? `\u00b7 ${referenceId}` : ""}
                 </p>
                 <h3 className="font-display mt-4 text-4xl text-ivory sm:text-5xl">
                   Thank you, <em className="text-champagne">{values.name.trim().split(" ")[0]}</em>.
@@ -188,6 +231,23 @@ export default function Contact() {
                     Folio V &mdash; Partner Correspondence
                   </span>
                   <Mark className="h-9 w-9 text-champagne/85 sm:h-11 sm:w-11" />
+                </div>
+
+                {/* invisible anti-spam honeypot */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+                >
+                  <label htmlFor="f-website">Website</label>
+                  <input
+                    id="f-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
                 </div>
 
                 {/* crisp 2-column symmetric ledger grid */}
@@ -328,6 +388,12 @@ export default function Contact() {
                     </div>
                   </div>
                 </div>
+
+                {apiError && (
+                  <p className="mt-5 border-l-2 border-[#d9a48f] pl-3.5 text-sm text-[#d9a48f]" role="alert">
+                    {apiError}
+                  </p>
+                )}
 
                 {/* signature footer */}
                 <div className="mt-9 flex flex-col gap-5 pt-2 sm:flex-row sm:items-center sm:justify-between">
