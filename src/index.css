@@ -302,10 +302,10 @@ body {
 /* ---------- Old-Money Correspondence Folio ---------- */
 .folio-page {
   position: relative;
-  background: linear-gradient(115deg, #070706 0%, #0d0c0a 28%, #0a0908 100%);
+  background: linear-gradient(120deg, #070706 0%, #0d0c0a 35%, #090807 100%);
   box-shadow:
-    inset 26px 0 48px -22px rgba(0, 0, 0, 0.95),
-    0 30px 70px -30px rgba(0, 0, 0, 0.9);
+    inset 20px 0 38px -18px rgba(0, 0, 0, 0.92),
+    0 28px 70px -30px rgba(0, 0, 0, 0.9);
 }
 .folio-page::before {
   content: "";
@@ -315,8 +315,8 @@ body {
   opacity: 0;
   transition: opacity 0.6s var(--ease-lux);
   background: radial-gradient(
-    440px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(232, 214, 189, 0.065),
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(232, 214, 189, 0.06),
     transparent 65%
   );
 }
@@ -325,55 +325,52 @@ body {
   opacity: 1;
 }
 
+.folio-field {
+  position: relative;
+}
+.folio-field::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-champagne);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-lux);
+  pointer-events: none;
+}
+.folio-field:focus-within::after {
+  transform: scaleX(1);
+}
+
 .folio-input {
+  width: 100%;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid rgba(232, 214, 189, 0.28);
-  padding: 0.15rem 0.25rem 0.25rem;
+  border-bottom: 1px solid rgba(232, 214, 189, 0.2);
+  padding: 0.55rem 0 0.7rem;
   color: var(--color-ivory);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.32rem;
-  line-height: 1.4;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  line-height: 1.5;
   outline: none;
   border-radius: 0;
   transition: border-color 0.45s var(--ease-lux), color 0.45s var(--ease-lux);
 }
-.folio-input::placeholder {
-  color: rgba(200, 174, 138, 0.42);
-  font-style: italic;
+.folio-input:focus-visible {
+  outline: none;
 }
-.folio-input:focus {
-  border-bottom-color: var(--color-champagne);
-  color: var(--color-champagne);
+.folio-input::placeholder {
+  color: rgba(165, 161, 155, 0.5);
+  font-style: italic;
 }
 .folio-input[data-invalid="true"] {
   border-bottom-color: #d9a48f;
 }
-
-.folio-ruled {
-  width: 100%;
-  background: transparent;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(2.25rem - 1px),
-    rgba(232, 214, 189, 0.14) calc(2.25rem - 1px),
-    rgba(232, 214, 189, 0.14) 2.25rem
-  );
-  border: 0;
-  padding: 0;
-  color: var(--color-ivory);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  line-height: 2.25rem;
-  resize: none;
-  outline: none;
-  border-radius: 0;
-}
-.folio-ruled::placeholder {
-  color: rgba(165, 161, 155, 0.55);
-  font-style: italic;
+.folio-field:has([data-invalid="true"])::after {
+  background: #d9a48f;
 }
 
 @keyframes check-draw {

@@ -37,7 +37,6 @@ export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const cardRef = useRef<HTMLDivElement>(null);
 
-  // prefill topic when a service CTA is clicked
   useEffect(() => {
     const on = (e: Event) => {
       const selectedTopic = (e as CustomEvent<string>).detail;
@@ -82,8 +81,6 @@ export default function Contact() {
     setSubmittedOnce(false);
     setStatus("idle");
   };
-
-  const firstError = errors.name || errors.company || errors.email;
 
   return (
     <section
@@ -145,22 +142,22 @@ export default function Contact() {
           </ol>
         </div>
 
-        {/* right: dark old-money book page correspondence folio */}
+        {/* right: minimal dark old-money ledger folio */}
         <div className="reveal lg:col-span-6 lg:col-start-7" style={d(0.2)}>
           <div
             ref={cardRef}
             onPointerMove={onCardPointerMove}
-            className="folio-page relative border border-champagne/25 p-8 sm:p-12 lg:p-14"
+            className="folio-page relative border border-champagne/25 p-8 sm:p-11 lg:p-12"
           >
-            {/* subtle book binding spine rule + inner page margin frame */}
+            {/* subtle book binding spine rule + double margin frame */}
             <div aria-hidden className="pointer-events-none absolute inset-y-0 left-3 w-px bg-champagne/10 sm:left-4" />
-            <div aria-hidden className="pointer-events-none absolute inset-[8px] border border-champagne/10" />
+            <div aria-hidden className="pointer-events-none absolute inset-[7px] border border-champagne/10" />
 
             {status === "sent" ? (
               <div
                 role="status"
                 aria-live="polite"
-                className="relative z-10 flex min-h-[28rem] flex-col items-center justify-center px-4 text-center"
+                className="relative z-10 flex min-h-[26rem] flex-col items-center justify-center px-4 text-center"
                 style={{ animation: "fade-up 0.9s var(--ease-lux) both" }}
               >
                 <svg width="70" height="70" viewBox="0 0 74 74" fill="none" aria-hidden className="text-champagne">
@@ -169,7 +166,7 @@ export default function Contact() {
                   <path d="M23 38l10 10 18-22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" className="sent-tick" />
                 </svg>
                 <p className="mt-8 font-serif text-xs uppercase tracking-[0.3em] text-warm">
-                  Folio Recorded
+                  Correspondence Logged
                 </p>
                 <h3 className="font-display mt-4 text-4xl text-ivory sm:text-5xl">
                   Thank you, <em className="text-champagne">{values.name.trim().split(" ")[0]}</em>.
@@ -183,75 +180,112 @@ export default function Contact() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={submit} noValidate aria-label="Partner correspondence form" className="relative z-10 pl-3 sm:pl-4">
-                {/* book chapter / folio header */}
-                <div className="mb-10 flex items-center justify-between border-b border-champagne/15 pb-4">
-                  <span className="font-serif text-sm italic tracking-wide text-warm">
+              <form
+                onSubmit={submit}
+                noValidate
+                aria-label="Partner inquiry folio"
+                className="relative z-10 pl-3 sm:pl-4"
+              >
+                {/* folio header */}
+                <div className="mb-8 flex items-center justify-between border-b border-champagne/15 pb-4">
+                  <span className="font-serif text-base italic tracking-wide text-champagne/90">
                     Folio V &mdash; Partner Correspondence
                   </span>
                   <Mark className="h-5 w-5 text-champagne/70" />
                 </div>
 
-                {/* salutation */}
-                <p className="font-display text-2xl italic text-champagne sm:text-[1.75rem]">
-                  Dear VALERYN,
-                </p>
-
-                {/* natural inline minimal correspondence fields */}
-                <div className="mt-7 space-y-6 text-base leading-[2.3] text-ivory/80 sm:text-[1.06rem]">
-                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-2">
-                    <span>My name is</span>
-                    <input
-                      id="f-name"
-                      name="name"
-                      type="text"
-                      autoComplete="name"
-                      aria-label="Full Name"
-                      placeholder="your full name"
-                      value={values.name}
-                      onChange={(e) => set("name", e.target.value)}
-                      data-invalid={!!errors.name}
-                      className="folio-input w-44 sm:w-52"
-                      required
-                    />
-                    <span>from</span>
-                    <input
-                      id="f-company"
-                      name="company"
-                      type="text"
-                      autoComplete="organization"
-                      aria-label="Firm Name"
-                      placeholder="firm name"
-                      value={values.company}
-                      onChange={(e) => set("company", e.target.value)}
-                      data-invalid={!!errors.company}
-                      className="folio-input w-44 sm:w-52"
-                      required
-                    />
-                    <span>.</span>
+                {/* crisp 2-column symmetric ledger grid */}
+                <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="f-name"
+                      className="block text-[0.65rem] font-medium uppercase tracking-[0.24em] text-warm/85"
+                    >
+                      01 &middot; Full Name
+                    </label>
+                    <div className="folio-field mt-1">
+                      <input
+                        id="f-name"
+                        name="name"
+                        type="text"
+                        autoComplete="name"
+                        placeholder="Your name"
+                        value={values.name}
+                        onChange={(e) => set("name", e.target.value)}
+                        data-invalid={!!errors.name}
+                        className="folio-input"
+                        required
+                      />
+                    </div>
+                    {errors.name && (
+                      <p className="mt-2 text-xs text-[#d9a48f]" role="alert">
+                        {errors.name}
+                      </p>
+                    )}
                   </div>
 
-                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-2">
-                    <span>Reach me at</span>
-                    <input
-                      id="f-email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      aria-label="Business Email"
-                      placeholder="name@firm.com"
-                      value={values.email}
-                      onChange={(e) => set("email", e.target.value)}
-                      data-invalid={!!errors.email}
-                      className="folio-input w-56 sm:w-64"
-                      required
-                    />
+                  <div>
+                    <label
+                      htmlFor="f-company"
+                      className="block text-[0.65rem] font-medium uppercase tracking-[0.24em] text-warm/85"
+                    >
+                      02 &middot; Firm Name
+                    </label>
+                    <div className="folio-field mt-1">
+                      <input
+                        id="f-company"
+                        name="company"
+                        type="text"
+                        autoComplete="organization"
+                        placeholder="Your CPA firm"
+                        value={values.company}
+                        onChange={(e) => set("company", e.target.value)}
+                        data-invalid={!!errors.company}
+                        className="folio-input"
+                        required
+                      />
+                    </div>
+                    {errors.company && (
+                      <p className="mt-2 text-xs text-[#d9a48f]" role="alert">
+                        {errors.company}
+                      </p>
+                    )}
                   </div>
 
-                  {/* subtle understated serif scope selector */}
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2 pt-1">
-                    <span>Regarding</span>
-                    <div className="inline-flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <div className="sm:col-span-2">
+                    <label
+                      htmlFor="f-email"
+                      className="block text-[0.65rem] font-medium uppercase tracking-[0.24em] text-warm/85"
+                    >
+                      03 &middot; Business Email
+                    </label>
+                    <div className="folio-field mt-1">
+                      <input
+                        id="f-email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        placeholder="name@firm.com"
+                        value={values.email}
+                        onChange={(e) => set("email", e.target.value)}
+                        data-invalid={!!errors.email}
+                        className="folio-input"
+                        required
+                      />
+                    </div>
+                    {errors.email && (
+                      <p className="mt-2 text-xs text-[#d9a48f]" role="alert">
+                        {errors.email}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* understated old-money serif scope selector */}
+                  <div className="sm:col-span-2">
+                    <span className="block text-[0.65rem] font-medium uppercase tracking-[0.24em] text-warm/85">
+                      04 &middot; Practice Focus
+                    </span>
+                    <div className="mt-3 flex flex-wrap gap-x-7 gap-y-2 border-b border-champagne/15 pb-3">
                       {TOPICS.map((item) => {
                         const active = topic === item;
                         return (
@@ -260,44 +294,47 @@ export default function Contact() {
                             type="button"
                             onClick={() => setTopic(item)}
                             className={cn(
-                              "border-b pb-0.5 font-serif text-xl italic transition-all duration-400",
-                              active
-                                ? "border-champagne text-champagne"
-                                : "border-transparent text-muted/75 hover:border-champagne/30 hover:text-ivory",
+                              "relative pb-1 font-serif text-lg italic transition-colors duration-400 focus-visible:outline-none sm:text-xl",
+                              active ? "text-champagne" : "text-muted/75 hover:text-ivory",
                             )}
                           >
                             {item}
+                            <span
+                              aria-hidden
+                              className={cn(
+                                "absolute bottom-0 left-0 right-0 h-px bg-champagne transition-transform duration-500 ease-[var(--ease-lux)] origin-left",
+                                active ? "scale-x-100" : "scale-x-0",
+                              )}
+                            />
                           </button>
                         );
                       })}
                     </div>
                   </div>
+
+                  <div className="sm:col-span-2">
+                    <label
+                      htmlFor="f-message"
+                      className="block text-[0.65rem] font-medium uppercase tracking-[0.24em] text-warm/85"
+                    >
+                      05 &middot; Brief Note <span className="normal-case tracking-normal text-muted">(optional)</span>
+                    </label>
+                    <div className="folio-field mt-1">
+                      <textarea
+                        id="f-message"
+                        name="message"
+                        rows={2}
+                        placeholder="Timing, engagement volume, or context..."
+                        value={values.message}
+                        onChange={(e) => set("message", e.target.value)}
+                        className="folio-input resize-none"
+                      />
+                    </div>
+                  </div>
                 </div>
 
-                {/* quiet ruled book lines for optional note */}
-                <div className="mt-9">
-                  <textarea
-                    id="f-message"
-                    name="message"
-                    rows={3}
-                    aria-label="Scope or timing note (optional)"
-                    placeholder="Notes on timing, engagement type, or scope (optional)..."
-                    value={values.message}
-                    onChange={(e) => set("message", e.target.value)}
-                    className="folio-ruled"
-                  />
-                </div>
-
-                {/* single calm validation message if needed */}
-                <p
-                  className="min-h-[1.5rem] pt-3 text-xs italic text-[#d9a48f]"
-                  role={firstError ? "alert" : undefined}
-                >
-                  {firstError || ""}
-                </p>
-
-                {/* signature / submit */}
-                <div className="mt-6 flex flex-col gap-5 border-t border-champagne/15 pt-7 sm:flex-row sm:items-center sm:justify-between">
+                {/* signature footer */}
+                <div className="mt-9 flex flex-col gap-5 pt-2 sm:flex-row sm:items-center sm:justify-between">
                   <button
                     type="submit"
                     disabled={status === "sending"}
