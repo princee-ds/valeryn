@@ -97,25 +97,7 @@ export default function Services() {
           </p>
         </div>
 
-        {/* quick-jump service index */}
-        <nav
-          aria-label="Service capabilities index"
-          className="reveal mt-8 flex flex-wrap gap-2.5 sm:mt-10 sm:gap-3"
-          style={d(0.35)}
-        >
-          {SERVICES.map((s) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              className="inline-flex min-h-[44px] items-center gap-2.5 border border-line bg-black/40 px-4 py-2 text-[0.68rem] font-medium uppercase tracking-[0.18em] text-ivory/80 transition-colors duration-400 hover:border-champagne/55 hover:text-champagne"
-            >
-              <span className="font-serif text-xs italic text-warm tabular-nums">{s.no}</span>
-              {s.title}
-            </a>
-          ))}
-        </nav>
-
-        <div className="mt-10 border-t border-line sm:mt-12 lg:mt-16">
+        <div className="mt-12 border-t border-line sm:mt-16 lg:mt-24">
           {SERVICES.map((s, i) => (
             <article
               key={s.title}
