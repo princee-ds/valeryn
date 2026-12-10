@@ -38,6 +38,7 @@ export function setScrollLocked(source: string, locked: boolean) {
 export function useLenis() {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isTouchPointer = window.matchMedia("(pointer: coarse)").matches;
     const parallaxMq = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
     const parallaxNodes = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
     let entries: ParallaxEntry[] = [];
@@ -103,17 +104,21 @@ export function useLenis() {
       }
     };
 
-    const lenis = new Lenis({
-      lerp: 0.08,
-      wheelMultiplier: 0.95,
-      smoothWheel: true,
-      autoRaf: true,
-      anchors: { offset: window.innerWidth < 640 ? -64 : -72, force: true },
-      respectReducedMotion: true,
-    });
+    // Keep native OS touch momentum scrolling on phones/tablets; reserve Lenis for fine desktop pointers
+    const lenis =
+      !isTouchPointer && !reduced
+        ? new Lenis({
+            lerp: 0.08,
+            wheelMultiplier: 0.95,
+            smoothWheel: true,
+            autoRaf: true,
+            anchors: { offset: window.innerWidth < 640 ? -64 : -72, force: true },
+            respectReducedMotion: true,
+          })
+        : null;
 
     lenisInstance = lenis;
-    if (lockSources.size > 0) lenis.stop();
+    if (lenis && lockSources.size > 0) lenis.stop();
 
     measure();
     applyParallax(currentScroll);
@@ -123,19 +128,21 @@ export function useLenis() {
       measureRaf = window.requestAnimationFrame(() => {
         measureRaf = 0;
         measure();
-        applyParallax(lenis.scroll);
+        applyParallax(lenis ? lenis.scroll : window.scrollY);
       });
     };
 
     const ro = new ResizeObserver(scheduleMeasure);
     ro.observe(document.documentElement);
 
-    const off = lenis.on("scroll", (instance) => {
-      lastLenisTick = performance.now();
-      currentScroll = instance.scroll;
-      applyParallax(currentScroll);
-      scrollCallbacks.forEach((cb) => cb(currentScroll, instance.progress));
-    });
+    const off = lenis
+      ? lenis.on("scroll", (instance) => {
+          lastLenisTick = performance.now();
+          currentScroll = instance.scroll;
+          applyParallax(currentScroll);
+          scrollCallbacks.forEach((cb) => cb(currentScroll, instance.progress));
+        })
+      : () => {};
 
     window.addEventListener("resize", scheduleMeasure, { passive: true });
 
@@ -149,7 +156,7 @@ export function useLenis() {
       off();
       ro.disconnect();
       window.removeEventListener("resize", scheduleMeasure);
-      lenis.destroy();
+      lenis?.destroy();
       if (lenisInstance === lenis) lenisInstance = null;
     };
   }, []);

@@ -64,25 +64,25 @@ export default function Footer() {
   const [policy, setPolicy] = useState<keyof typeof POLICIES | null>(null);
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-charcoal pt-16 sm:pt-20 lg:pt-24" aria-label="Site footer">
+    <footer className="relative overflow-hidden border-t border-line bg-charcoal pt-12 sm:pt-20 lg:pt-24" aria-label="Site footer">
       <div className="mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
-        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-12 lg:gap-8 xl:gap-16">
-          <div className="sm:col-span-2 md:col-span-3 lg:col-span-5">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-12 lg:gap-8 xl:gap-16">
+          <div className="col-span-2 md:col-span-3 lg:col-span-5">
             <a href="#home" aria-label="VALERYN — back to top" className="inline-flex min-h-[44px] items-center">
               <Logo size="lg" />
             </a>
-            <p className="mt-6 text-[0.6rem] font-medium uppercase tracking-[0.2em] text-champagne sm:mt-8 sm:text-[0.72rem] sm:tracking-[0.34em] xl:tracking-[0.42em]">
+            <p className="mt-5 text-[0.6rem] font-medium uppercase tracking-[0.2em] text-champagne sm:mt-8 sm:text-[0.72rem] sm:tracking-[0.34em] xl:tracking-[0.42em]">
               Precision <span className="mx-1 text-warm sm:mx-1.5">&bull;</span> Partnership <span className="mx-1 text-warm sm:mx-1.5">&bull;</span> Progress
             </p>
-            <p className="mt-6 max-w-sm text-sm leading-[1.85] text-muted sm:mt-8 sm:leading-[1.9]">
+            <p className="mt-4 max-w-sm text-sm leading-[1.8] text-muted sm:mt-8 sm:leading-[1.9]">
               VALERYN is a delivery partner built for U.S. CPA firms — providing experienced professionals and
               structured execution across audit, review, compilation, and US tax engagements. Your team, extended.
             </p>
           </div>
 
-          <nav aria-label="Footer navigation" className="lg:col-span-2 lg:col-start-7">
+          <nav aria-label="Footer navigation" className="col-span-1 min-w-0 lg:col-span-2 lg:col-start-7">
             <h2 className="eyebrow">Navigate</h2>
-            <ul className="mt-4 space-y-0.5 lg:mt-6 lg:space-y-3">
+            <ul className="mt-3 space-y-0.5 sm:mt-4 lg:mt-6 lg:space-y-3">
               {NAV.map((n) => (
                 <li key={n.label}>
                   <a
@@ -96,9 +96,9 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div className="lg:col-span-2">
+          <div className="col-span-1 min-w-0 lg:col-span-2">
             <h2 className="eyebrow">Services</h2>
-            <ul className="mt-4 space-y-0.5 lg:mt-6 lg:space-y-3">
+            <ul className="mt-3 space-y-0.5 sm:mt-4 lg:mt-6 lg:space-y-3">
               <li>
                 <a
                   href="#services"
@@ -129,16 +129,16 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="sm:col-span-2 md:col-span-1 lg:col-span-2">
+          <div className="col-span-2 min-w-0 border-t border-line/70 pt-6 sm:border-t-0 sm:pt-0 md:col-span-1 lg:col-span-2">
             <h2 className="eyebrow">Connect</h2>
-            <ul className="mt-4 space-y-1 text-sm text-muted lg:mt-6 lg:space-y-4">
+            <ul className="mt-3 grid grid-cols-1 gap-3 text-sm text-muted min-[375px]:grid-cols-2 min-[375px]:gap-4 sm:mt-4 sm:block sm:space-y-1 lg:mt-6 lg:space-y-4">
               <li>
                 <span className="block text-[0.62rem] uppercase tracking-[0.25em] text-warm/80">Official Website</span>
                 <a
                   href="https://www.thevaleryn.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center text-sm text-ivory/85 transition-colors duration-500 hover:text-champagne lg:mt-1 lg:min-h-0 lg:text-[0.8rem] xl:text-sm"
+                  className="inline-flex min-h-[44px] items-center text-[0.82rem] text-ivory/85 transition-colors duration-500 hover:text-champagne sm:text-sm lg:mt-1 lg:min-h-0 lg:text-[0.8rem] xl:text-sm"
                 >
                   www.thevaleryn.com
                 </a>
@@ -157,11 +157,11 @@ export default function Footer() {
         </div>
 
         {/* oversized wordmark */}
-        <div className="mt-16 flex justify-center sm:mt-20 lg:mt-24" aria-hidden>
+        <div className="mt-10 flex justify-center sm:mt-16 lg:mt-24" aria-hidden>
           <Wordmark className="w-full max-w-[1100px] text-champagne opacity-[0.14]" strokeWidth={1} />
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-line py-6 text-xs text-muted sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:py-8">
+        <div className="mt-8 flex flex-col gap-3 border-t border-line py-5 text-xs text-muted sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:py-8">
           <p>&copy; {new Date().getFullYear()} VALERYN. All rights reserved.</p>
           <p className="hidden text-[0.62rem] uppercase tracking-[0.35em] text-warm/80 md:block">
             Align &bull; Execute &bull; Scale

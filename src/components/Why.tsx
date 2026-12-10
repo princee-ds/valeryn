@@ -40,7 +40,7 @@ export default function Why() {
   }, []);
 
   return (
-    <section id="insights" className="relative isolate overflow-x-clip bg-black py-20 sm:py-28 lg:py-36 xl:py-44" aria-labelledby="why-title">
+    <section id="insights" className="relative isolate overflow-x-clip bg-black py-14 sm:py-24 lg:py-36 xl:py-44" aria-labelledby="why-title">
       {/* crazy dark blended architectural glass backdrop + directional scrims */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden contain-paint">
         <img
@@ -50,7 +50,7 @@ export default function Why() {
           decoding="async"
           data-parallax="36"
           data-scale="1.10"
-          className="h-full w-full scale-[1.10] object-cover object-center opacity-[0.42] will-change-transform"
+          className="h-full w-full scale-[1.10] object-cover object-center opacity-[0.48] will-change-transform lg:opacity-[0.42]"
         />
         <div
           className="absolute inset-0"
@@ -76,14 +76,14 @@ export default function Why() {
       </svg>
 
       <div className="relative mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
-        <div className="grid gap-12 sm:gap-16 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-9 sm:gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-5">
             <div className="lg:sticky lg:top-32">
               <div className="io">
                 <SectionLabel no="04" className="reveal">
                   Why VALERYN
                 </SectionLabel>
-                <h2 id="why-title" className="font-display mt-7 text-[clamp(2.15rem,7.4vw,3.5rem)] text-ivory sm:mt-10 sm:text-[clamp(2.6rem,5vw,5rem)]">
+                <h2 id="why-title" className="font-display mt-6 text-[clamp(2.1rem,7.4vw,3.4rem)] text-ivory sm:mt-10 sm:text-[clamp(2.6rem,5vw,5rem)]">
                   <span className="mask-line" style={d(0.1)}>
                     <span>More Than Support.</span>
                   </span>
@@ -99,7 +99,7 @@ export default function Why() {
               </div>
 
               {/* compact progress indicator on mobile & tablet */}
-              <div className="mt-7 flex items-center gap-4 lg:hidden" aria-hidden>
+              <div className="mt-5 flex items-center gap-4 sm:mt-7 lg:hidden" aria-hidden>
                 <span className="font-serif tabular-nums text-lg italic text-champagne">0{active + 1}</span>
                 <span className="text-[0.62rem] uppercase tracking-[0.28em] text-muted">of 0{POINTS.length}</span>
                 <div className="flex gap-1.5">
@@ -158,7 +158,7 @@ export default function Why() {
                 }}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => setActive(i)}
-                className="reveal group relative border-t border-line py-7 last:border-b sm:py-10 lg:py-12"
+                className="reveal group relative border-t border-line py-5 last:border-b sm:py-9 lg:py-12"
                 style={d(0.05)}
               >
                 <span

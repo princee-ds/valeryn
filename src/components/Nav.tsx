@@ -125,7 +125,7 @@ export default function Nav() {
               href={n.href}
               onClick={() => setOpen(false)}
               tabIndex={open ? 0 : -1}
-              className="font-display flex min-h-[48px] items-baseline gap-4 border-b border-line py-2.5 text-[clamp(1.65rem,7.2vw,2.5rem)] text-ivory transition-all duration-700 hover:text-champagne sm:gap-5 sm:py-4 sm:text-5xl"
+              className="font-display flex min-h-[52px] items-baseline gap-4 border-b border-line py-3.5 text-[clamp(1.65rem,7.2vw,2.5rem)] text-ivory transition-all duration-700 hover:text-champagne sm:gap-5 sm:py-4 sm:text-5xl"
               style={{
                 transform: open ? "none" : "translateY(20px)",
                 opacity: open ? 1 : 0,
@@ -137,7 +137,11 @@ export default function Nav() {
             </a>
           ))}
         </nav>
-        <div className="mt-6 flex flex-col gap-4 sm:gap-6">
+        <div className="mt-6 flex flex-col gap-4 border-t border-line/70 pt-6 sm:gap-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[0.62rem] uppercase tracking-[0.22em] text-muted">
+            <span>Dedicated CPA Delivery</span>
+            <span className="text-warm">Audit &middot; Review &middot; Tax</span>
+          </div>
           <a href="#contact" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="btn-primary justify-center">
             Let&rsquo;s Talk
           </a>
