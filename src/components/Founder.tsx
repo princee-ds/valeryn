@@ -1,4 +1,4 @@
-import founderImg from "../assets/founder.jpg";
+import founderImg from "../assets/founder.webp";
 import { Mark } from "./Logo";
 import { Arrow, d } from "./ui";
 
@@ -6,7 +6,7 @@ export default function Founder() {
   return (
     <section
       id="leadership"
-      className="relative isolate overflow-hidden pt-16 pb-12 sm:pt-24 sm:pb-16 lg:pt-32 lg:pb-24"
+      className="relative isolate overflow-hidden pt-14 pb-12 sm:pt-20 sm:pb-16 lg:pt-32 lg:pb-24"
       style={{
         background: "linear-gradient(180deg, #111111 0%, #070707 38%, #000000 100%)",
       }}
@@ -18,7 +18,7 @@ export default function Founder() {
         style={{ background: "radial-gradient(closest-side, #e8d6bd, transparent 72%)" }}
       />
       <div className="mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
-        <div className="io mb-8 flex flex-wrap items-center justify-between gap-4 sm:mb-12">
+        <div className="io mb-6 flex flex-wrap items-center justify-between gap-4 sm:mb-10 lg:mb-12">
           <p className="eyebrow reveal inline-flex items-center gap-3 sm:gap-4">
             <span className="h-px w-8 shrink-0 bg-warm/70 sm:w-10" />
             Built by an Auditor
@@ -28,14 +28,14 @@ export default function Founder() {
           </span>
         </div>
 
-        <div className="reveal relative border border-line bg-charcoal/45 p-6 backdrop-blur-sm sm:p-10 lg:p-14" style={d(0.1)}>
+        <div className="reveal relative border border-line bg-charcoal/70 p-5 sm:p-9 md:bg-charcoal/55 md:backdrop-blur-sm lg:bg-charcoal/45 lg:p-14" style={d(0.1)}>
           <span className="pointer-events-none absolute -left-px -top-px h-7 w-7 border-l border-t border-champagne/70" aria-hidden />
           <span className="pointer-events-none absolute -bottom-px -right-px h-7 w-7 border-b border-r border-champagne/70" aria-hidden />
 
-          <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid grid-cols-[5.25rem_1fr] items-center gap-x-4 gap-y-5 sm:grid-cols-[6.5rem_1fr] sm:gap-x-6 md:grid-cols-12 md:items-start md:gap-x-8 md:gap-y-0 lg:items-center lg:gap-12">
             {/* Founder portrait */}
-            <div className="flex flex-col items-start lg:col-span-3 lg:items-center">
-              <div className="relative h-32 w-32 rounded-full border border-champagne/40 p-2 sm:h-40 sm:w-40 lg:h-44 lg:w-44">
+            <div className="col-span-1 flex justify-start md:col-span-3 md:row-span-2 lg:col-span-3 lg:justify-center">
+              <div className="relative h-20 w-20 rounded-full border border-champagne/40 p-1.5 sm:h-24 sm:w-24 md:h-36 md:w-36 md:p-2 lg:h-44 lg:w-44">
                 <div className="relative h-full w-full overflow-hidden rounded-full border border-line bg-charcoal">
                   <img
                     src={founderImg}
@@ -61,32 +61,35 @@ export default function Founder() {
                 </div>
                 <span
                   aria-hidden
-                  className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border border-champagne/40 bg-black sm:h-9 sm:w-9"
+                  className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border border-champagne/40 bg-black sm:h-7 sm:w-7 md:h-8 md:w-8 lg:h-9 lg:w-9"
                 >
-                  <Mark className="h-4 w-4 text-champagne" />
+                  <Mark className="h-3 w-3 text-champagne md:h-4 md:w-4" />
+                </span>
+              </div>
+            </div>
+
+            {/* Founder header identity */}
+            <div className="col-span-1 min-w-0 md:col-span-9 md:self-end lg:self-auto">
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1.5 sm:gap-y-2">
+                <h2 id="founder-title" className="font-display text-[1.5rem] leading-[1.1] text-ivory min-[375px]:text-[1.75rem] sm:text-4xl lg:text-5xl">
+                  Parth Kubavat, <em className="text-champagne">CA</em>
+                </h2>
+                <span className="text-[0.65rem] uppercase tracking-[0.22em] text-warm sm:text-xs sm:tracking-[0.26em]">
+                  Founder &amp; CEO
                 </span>
               </div>
             </div>
 
             {/* Founder bio & verified practice background */}
-            <div className="min-w-0 lg:col-span-9">
-              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-                <h2 id="founder-title" className="font-display text-[2rem] text-ivory sm:text-5xl">
-                  Parth Kubavat, <em className="text-champagne">CA</em>
-                </h2>
-                <span className="text-xs uppercase tracking-[0.26em] text-warm">
-                  Founder &amp; CEO
-                </span>
-              </div>
-
-              <p className="mt-4 max-w-3xl text-base leading-[1.8] text-muted sm:mt-5 sm:text-[1.03rem] sm:leading-[1.85]">
+            <div className="col-span-2 min-w-0 md:col-span-9 md:col-start-4 lg:col-span-9 lg:col-start-4">
+              <p className="max-w-3xl text-[0.94rem] leading-[1.78] text-muted md:mt-4 sm:text-[1.03rem] sm:leading-[1.85]">
                 With approximately eight years of audit experience, including extensive U.S. CPA-firm
                 experience, Parth has led engagement teams and built standardized workpapers and
                 delivery processes. VALERYN reflects that same discipline: structured execution that
                 arrives documented and ready for review.
               </p>
 
-              <div className="mt-7 grid gap-5 border-t border-line pt-6 sm:mt-8 sm:grid-cols-2 sm:gap-6 sm:pt-7 lg:max-w-3xl">
+              <div className="mt-6 grid gap-4 border-t border-line pt-5 sm:mt-8 sm:grid-cols-2 sm:gap-6 sm:pt-7 lg:max-w-3xl">
                 <div>
                   <span className="block text-[0.62rem] uppercase tracking-[0.24em] text-warm/80">
                     Audit Foundation
@@ -106,7 +109,7 @@ export default function Founder() {
                 </div>
               </div>
 
-              <div className="mt-6">
+              <div className="mt-5 sm:mt-6">
                 <a href="#contact" className="link-line">
                   Connect With Leadership
                   <Arrow />

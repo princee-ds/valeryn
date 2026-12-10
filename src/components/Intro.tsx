@@ -1,5 +1,5 @@
 import { useState } from "react";
-import aboutBg from "../assets/about-nyc.jpg";
+import aboutBg from "../assets/about-nyc.webp";
 import { Mark } from "./Logo";
 import { SectionLabel, d } from "./ui";
 import { cn } from "../utils/cn";
@@ -8,8 +8,9 @@ const PILLARS = [
   {
     no: "01",
     title: "Structure",
-    widthClass: "w-[82%] sm:w-1/3",
+    widthClass: "w-full sm:w-1/3",
     heightClass: "sm:h-[72%]",
+    elevPct: "72%",
     beamDelay: "0s",
     caption: "Defined scope, standardized indexing, and clean binder architecture.",
   },
@@ -18,14 +19,16 @@ const PILLARS = [
     title: "Clarity",
     widthClass: "w-full sm:w-1/3",
     heightClass: "sm:h-[88%]",
+    elevPct: "88%",
     beamDelay: "1.4s",
     caption: "Transparent review trails, clear tickmarks, and open-item visibility.",
   },
   {
     no: "03",
     title: "Consistency",
-    widthClass: "w-[90%] sm:w-1/3",
+    widthClass: "w-full sm:w-1/3",
     heightClass: "sm:h-[78%]",
+    elevPct: "78%",
     beamDelay: "2.8s",
     caption: "Uniform execution aligned to your templates, engagement after engagement.",
   },
@@ -46,7 +49,7 @@ export default function Intro() {
   return (
     <section
       id="about"
-      className="relative isolate overflow-hidden bg-black py-20 sm:py-28 lg:py-36 xl:py-48"
+      className="relative isolate overflow-hidden bg-black py-14 sm:py-24 lg:py-36 xl:py-48"
       aria-labelledby="about-title"
     >
       {/* atmospheric skyline backdrop + directional gradient scrim */}
@@ -54,11 +57,11 @@ export default function Intro() {
         <img
           src={aboutBg}
           alt=""
-          loading="eager"
+          loading="lazy"
           decoding="async"
           data-parallax="32"
           data-scale="1.10"
-          className="h-full w-full scale-[1.10] object-cover object-center opacity-[0.26] will-change-transform"
+          className="h-full w-full scale-[1.10] object-cover object-center opacity-[0.34] will-change-transform lg:opacity-[0.26]"
         />
         <div
           className="absolute inset-0"
@@ -89,7 +92,7 @@ export default function Intro() {
           </h2>
         </div>
 
-        <div className="mt-12 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-10 xl:mt-24">
+        <div className="mt-10 grid gap-10 sm:mt-14 lg:mt-20 lg:grid-cols-12 lg:gap-10 xl:mt-24">
           {/* Option A: Kinetic Architectural Pillars */}
           <div className="min-w-0 lg:col-span-5">
             <div className="reveal relative mx-auto max-w-md lg:mx-0 lg:max-w-none">
@@ -197,6 +200,16 @@ export default function Intro() {
                             isSelected ? "scale-125 bg-champagne" : "bg-champagne/30",
                           )}
                         />
+
+                        {/* uniform horizontal architectural elevation gauge on narrow mobile */}
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "pointer-events-none absolute bottom-0 left-0 h-[2px] transition-all duration-700 ease-[var(--ease-lux)] sm:hidden",
+                            isSelected ? "bg-champagne/80" : "bg-champagne/25",
+                          )}
+                          style={{ width: pillar.elevPct }}
+                        />
                       </button>
                     );
                   })}
@@ -228,11 +241,11 @@ export default function Intro() {
                 client relationships.
               </p>
             </div>
-            <div className="reveal mt-8 border-t border-line pt-7 sm:mt-10 sm:pt-8" style={d(0.2)}>
+            <div className="reveal mt-7 border-t border-line pt-6 sm:mt-10 sm:pt-8" style={d(0.2)}>
               <p className="eyebrow mb-4">Aligned Inside Your Existing Firm Environment</p>
-              <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+              <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2 sm:gap-y-4">
                 {INTEGRATION_PILLARS.map((item) => (
-                  <div key={item.label} className="border-b border-line/70 pb-3 last:sm:col-span-2">
+                  <div key={item.label} className="border-b border-line/70 pb-2.5 last:sm:col-span-2 sm:pb-3">
                     <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
                       {item.label}
                     </dt>

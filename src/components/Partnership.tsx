@@ -1,4 +1,4 @@
-import partnerImg from "../assets/partner.jpg";
+import partnerImg from "../assets/partner.webp";
 import { Mark } from "./Logo";
 import { Arrow, d } from "./ui";
 
@@ -6,7 +6,7 @@ export default function Partnership() {
   return (
     <section
       id="partnership"
-      className="grain relative isolate flex min-h-[70svh] items-center overflow-hidden bg-black py-20 sm:min-h-[80vh] sm:pt-28 sm:pb-36 lg:min-h-[85vh] lg:pb-40"
+      className="grain relative isolate flex min-h-[54svh] items-center overflow-hidden bg-black py-16 sm:min-h-[68vh] sm:py-24 lg:min-h-[85vh] lg:pt-28 lg:pb-40"
       aria-labelledby="partnership-title"
     >
       {/* feathered mask ensures zero hard clip along top/bottom section seams */}
@@ -22,7 +22,7 @@ export default function Partnership() {
         <img
           src={partnerImg}
           alt="Upward view of a glass skyscraper facade at dusk with converging geometric lines"
-          loading="eager"
+          loading="lazy"
           decoding="async"
           data-parallax="34"
           data-scale="1.10"

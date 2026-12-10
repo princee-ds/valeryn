@@ -23,6 +23,12 @@ html {
   overflow-x: clip;
 }
 
+@media (pointer: coarse) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @media (min-width: 640px) {
   html {
     scroll-padding-top: 5rem;
@@ -124,13 +130,29 @@ select:focus-visible {
   contain: layout style paint;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* ---------- Reveal on scroll ---------- */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
+  transform: translate3d(0, 18px, 0);
   transition:
-    opacity 1.1s var(--ease-lux) var(--d, 0s),
-    transform 1.1s var(--ease-lux) var(--d, 0s);
+    opacity 0.9s var(--ease-lux) var(--d, 0s),
+    transform 0.9s var(--ease-lux) var(--d, 0s);
+}
+@media (min-width: 1024px) {
+  .reveal {
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 1.1s var(--ease-lux) var(--d, 0s),
+      transform 1.1s var(--ease-lux) var(--d, 0s);
+  }
 }
 .reveal.in {
   opacity: 1;

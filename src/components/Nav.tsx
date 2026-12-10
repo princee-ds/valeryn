@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
-import { setScrollLocked, useActiveSection, useScrollState } from "../hooks";
+import { setScrollLocked, useActiveSection, useFocusTrap, useScrollState } from "../hooks";
 import { cn } from "../utils/cn";
 
 export const NAV_ITEMS = [
@@ -15,25 +15,26 @@ export const NAV_ITEMS = [
 const SECTION_IDS = ["home", "about", "services", "experience", "approach", "contact"];
 
 export default function Nav() {
+  const headerRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const { scrolled } = useScrollState(progressRef);
   const active = useActiveSection(SECTION_IDS);
   const [open, setOpen] = useState(false);
+  const closeMenu = useCallback(() => setOpen(false), []);
+
+  useFocusTrap(open, headerRef, closeMenu);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     setScrollLocked("mobile-nav", open);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
     return () => {
-      window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
       setScrollLocked("mobile-nav", false);
     };
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
       {/* GPU-isolated backdrop bar so scrolling past 24px fades smoothly without backdrop-blur pop */}
       <div
         aria-hidden
@@ -108,6 +109,9 @@ export default function Nav() {
       {/* mobile menu */}
       <div
         id="mobile-menu"
+        role={open ? "dialog" : undefined}
+        aria-modal={open ? "true" : undefined}
+        aria-label={open ? "Mobile navigation" : undefined}
         className={cn(
           "fixed inset-0 z-40 flex h-[100dvh] flex-col justify-between overflow-y-auto overscroll-contain bg-black px-5 pb-8 pt-20 transition-all duration-700 ease-[var(--ease-lux)] sm:px-10 sm:pb-10 sm:pt-28 lg:hidden",
           open ? "visible opacity-100" : "invisible opacity-0",
@@ -121,7 +125,7 @@ export default function Nav() {
               href={n.href}
               onClick={() => setOpen(false)}
               tabIndex={open ? 0 : -1}
-              className="font-display flex min-h-[48px] items-baseline gap-4 border-b border-line py-2.5 text-[clamp(1.65rem,7.2vw,2.5rem)] text-ivory transition-all duration-700 hover:text-champagne sm:gap-5 sm:py-4 sm:text-5xl"
+              className="font-display flex min-h-[52px] items-baseline gap-4 border-b border-line py-3.5 text-[clamp(1.65rem,7.2vw,2.5rem)] text-ivory transition-all duration-700 hover:text-champagne sm:gap-5 sm:py-4 sm:text-5xl"
               style={{
                 transform: open ? "none" : "translateY(20px)",
                 opacity: open ? 1 : 0,
@@ -133,7 +137,11 @@ export default function Nav() {
             </a>
           ))}
         </nav>
-        <div className="mt-6 flex flex-col gap-4 sm:gap-6">
+        <div className="mt-6 flex flex-col gap-4 border-t border-line/70 pt-6 sm:gap-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[0.62rem] uppercase tracking-[0.22em] text-muted">
+            <span>Dedicated CPA Delivery</span>
+            <span className="text-warm">Audit &middot; Review &middot; Tax</span>
+          </div>
           <a href="#contact" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="btn-primary justify-center">
             Let&rsquo;s Talk
           </a>

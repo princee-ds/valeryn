@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import heroBg from "../assets/hero-nyc.jpg";
+import heroBg from "../assets/hero-nyc.webp";
 import { Mark } from "./Logo";
 import { announceInterest } from "./ui";
 import { cn } from "../utils/cn";
@@ -55,7 +55,7 @@ export default function Hero() {
           fetchPriority="high"
           data-parallax="36"
           data-scale="1.10"
-          className="h-full w-full scale-[1.10] object-cover object-[center_32%] opacity-[0.68] will-change-transform"
+          className="h-full w-full scale-[1.10] object-cover object-[center_32%] opacity-[0.76] will-change-transform lg:opacity-[0.68]"
         />
         <div
           className="absolute inset-0"
@@ -64,29 +64,29 @@ export default function Hero() {
               "linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.72) 48%, rgba(0,0,0,0.34) 100%), linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.08) 28%, rgba(0,0,0,0.58) 74%, #000000 100%)",
           }}
         />
-        <div className="absolute inset-0 bg-black/30 lg:hidden" />
+        <div className="absolute inset-0 bg-black/15 lg:hidden" />
       </div>
 
       {/* ambient light */}
       <div
         aria-hidden
-        className="pointer-events-none absolute right-[-10%] top-[8%] -z-10 h-[90vh] w-[90vh] rounded-full opacity-[0.16]"
+        className="pointer-events-none absolute right-[-10%] top-[8%] -z-10 h-[72vw] w-[72vw] rounded-full opacity-[0.14] lg:h-[90vh] lg:w-[90vh] lg:opacity-[0.16]"
         style={{ background: "radial-gradient(closest-side, #e8d6bd, transparent 70%)" }}
       />
 
       {/* ambient mark for tablet & mobile */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-[16%] top-[16%] -z-10 w-[76vw] max-w-[440px] opacity-[0.07] sm:-right-[18%] sm:top-[12%] sm:max-w-[560px] sm:opacity-[0.085] lg:hidden"
+        className="pointer-events-none absolute -right-[12%] top-[14%] -z-10 w-[72vw] max-w-[380px] opacity-[0.06] sm:-right-[16%] sm:top-[12%] sm:max-w-[520px] sm:opacity-[0.08] lg:hidden"
       >
         <Mark animated decorative delay={0.4} className="h-auto w-full text-champagne" />
       </div>
 
-      {/* growth bars — five-step ascent */}
+      {/* growth bars — five-step ascent (desktop editorial composition) */}
       <div
         aria-hidden
         className={cn(
-          "pointer-events-none absolute bottom-0 right-0 -z-10 flex h-[48%] w-full items-end justify-end gap-[3.5vw] pr-[5vw] sm:h-[58%] sm:w-[62%] sm:gap-[3.2vw] sm:pr-[6vw] lg:h-[62%] lg:w-[48%]",
+          "pointer-events-none absolute bottom-0 right-0 -z-10 hidden items-end justify-end lg:flex lg:h-[62%] lg:w-[48%] lg:gap-[3.2vw] lg:pr-[6vw]",
           ready && "mark-in",
         )}
       >
@@ -182,22 +182,22 @@ export default function Hero() {
       </div>
 
       {/* bottom strip */}
-      <div className="mx-auto w-full max-w-[1500px] px-5 pb-6 sm:px-10 sm:pb-8 xl:px-14">
+      <div className="mx-auto w-full max-w-[1500px] px-5 pb-5 sm:px-10 sm:pb-8 xl:px-14">
         <div
-          className={cn("reveal flex flex-col gap-4 pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:pt-6", r)}
+          className={cn("reveal flex flex-col gap-3 border-t border-line/60 pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:border-t-0 sm:pt-6", r)}
           style={{ "--d": "1.3s" } as React.CSSProperties}
         >
-          <p className="text-[0.58rem] font-medium uppercase tracking-[0.2em] text-champagne sm:text-[0.72rem] sm:tracking-[0.34em] xl:tracking-[0.42em]">
-            Precision <span className="mx-1 text-warm sm:mx-2">&bull;</span> Partnership <span className="mx-1 text-warm sm:mx-2">&bull;</span> Progress
+          <p className="whitespace-nowrap text-[0.56rem] font-medium uppercase tracking-[0.16em] text-champagne sm:text-[0.66rem] sm:tracking-[0.22em] lg:text-[0.72rem] lg:tracking-[0.34em] xl:tracking-[0.42em]">
+            Precision <span className="mx-1 text-warm sm:mx-1.5 lg:mx-2">&bull;</span> Partnership <span className="mx-1 text-warm sm:mx-1.5 lg:mx-2">&bull;</span> Progress
           </p>
-          <div className="flex items-center gap-4 text-[0.6rem] uppercase tracking-[0.22em] text-muted sm:gap-6 sm:text-[0.65rem] sm:tracking-[0.3em]">
+          <div className="flex items-center gap-3 whitespace-nowrap text-[0.58rem] uppercase tracking-[0.2em] text-muted sm:gap-5 sm:text-[0.65rem] sm:tracking-[0.28em] lg:gap-6 lg:tracking-[0.3em]">
             <span>Align</span>
-            <span className="h-px w-4 bg-line sm:w-6" />
+            <span className="h-px w-4 bg-line sm:w-5 lg:w-6" />
             <span>Execute</span>
-            <span className="h-px w-4 bg-line sm:w-6" />
+            <span className="h-px w-4 bg-line sm:w-5 lg:w-6" />
             <span>Scale</span>
           </div>
-          <a href="#about" aria-label="Scroll to introduction" className="hidden min-h-[44px] items-center gap-4 text-[0.65rem] uppercase tracking-[0.3em] text-muted transition-colors hover:text-champagne md:flex">
+          <a href="#about" aria-label="Scroll to introduction" className="hidden min-h-[44px] items-center gap-4 text-[0.65rem] uppercase tracking-[0.3em] text-muted transition-colors hover:text-champagne lg:flex">
             Scroll
             <span className="relative block h-10 w-px overflow-hidden bg-line">
               <span className="absolute inset-0 bg-champagne" style={{ animation: "scroll-cue 2.8s var(--ease-lux) infinite" }} />
