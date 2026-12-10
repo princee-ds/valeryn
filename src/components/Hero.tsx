@@ -73,18 +73,6 @@ export default function Hero() {
         className="pointer-events-none absolute right-[-10%] top-[8%] -z-10 h-[90vh] w-[90vh] rounded-full opacity-[0.16]"
         style={{ background: "radial-gradient(closest-side, #e8d6bd, transparent 70%)" }}
       />
-      {/* structural hairlines */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
-        <div className="relative h-full">
-          {[0, 25, 50, 75, 100].map((p) => (
-            <div
-              key={p}
-              className={cn("draw-y absolute top-0 h-full w-px bg-champagne/[0.07]", r)}
-              style={{ left: `${p}%`, "--d": `${0.2 + p / 200}s` } as React.CSSProperties}
-            />
-          ))}
-        </div>
-      </div>
 
       {/* ambient mark for tablet & mobile */}
       <div
@@ -196,7 +184,7 @@ export default function Hero() {
       {/* bottom strip */}
       <div className="mx-auto w-full max-w-[1500px] px-5 pb-6 sm:px-10 sm:pb-8 xl:px-14">
         <div
-          className={cn("reveal flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:pt-6", r)}
+          className={cn("reveal flex flex-col gap-4 pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:pt-6", r)}
           style={{ "--d": "1.3s" } as React.CSSProperties}
         >
           <p className="text-[0.58rem] font-medium uppercase tracking-[0.2em] text-champagne sm:text-[0.72rem] sm:tracking-[0.34em] xl:tracking-[0.42em]">
