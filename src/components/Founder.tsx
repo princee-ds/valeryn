@@ -1,4 +1,4 @@
-import founderImg from "../assets/founder.jpg";
+import founderImg from "../assets/founder.webp";
 import { Mark } from "./Logo";
 import { Arrow, d } from "./ui";
 

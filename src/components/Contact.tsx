@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import contactBg from "../assets/contact-handshake.jpg";
+import contactBg from "../assets/contact-handshake.webp";
 import { Mark } from "./Logo";
 import { Arrow, SectionLabel, d } from "./ui";
 import { cn } from "../utils/cn";
@@ -30,6 +30,12 @@ const NEXT = [
   "Together, we align scope, systems, and workflow expectations.",
 ];
 
+const GOVERNANCE = [
+  "Work performed inside your agreed systems & access protocols",
+  "Strict confidentiality & structured internal review layers",
+  "Your firm retains client relationships, judgment & sign-off",
+];
+
 export default function Contact() {
   const [values, setValues] = useState<Values>({ name: "", email: "", company: "", message: "" });
   const [topic, setTopic] = useState<string>("Audit & Assurance");
@@ -41,6 +47,7 @@ export default function Contact() {
   const [website, setWebsite] = useState("");
   const startedAtRef = useRef<number>(Date.now());
   const cardRef = useRef<HTMLDivElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     const on = (e: Event) => {
@@ -64,6 +71,11 @@ export default function Contact() {
   const set = (k: keyof Values, val: string) => {
     const next = { ...values, [k]: val };
     setValues(next);
+    if (k === "message" && messageRef.current) {
+      const el = messageRef.current;
+      el.style.height = "auto";
+      el.style.height = `${Math.min(el.scrollHeight, 180)}px`;
+    }
     if (apiError) setApiError("");
     if (submittedOnce) setErrors(validate(next));
   };
@@ -118,6 +130,7 @@ export default function Contact() {
 
   const reset = () => {
     setValues({ name: "", email: "", company: "", message: "" });
+    if (messageRef.current) messageRef.current.style.height = "";
     setErrors({});
     setSubmittedOnce(false);
     setApiError("");
@@ -138,7 +151,7 @@ export default function Contact() {
         <img
           src={contactBg}
           alt=""
-          loading="eager"
+          loading="lazy"
           decoding="async"
           data-parallax="30"
           data-scale="1.10"
@@ -180,11 +193,23 @@ export default function Contact() {
           <ol className="reveal mt-10 max-w-md border-t border-line sm:mt-14" style={d(0.45)}>
             {NEXT.map((t, i) => (
               <li key={t} className="flex gap-5 border-b border-line py-4 sm:gap-6 sm:py-5">
-                <span className="font-serif shrink-0 text-xl italic text-champagne">0{i + 1}</span>
+                <span className="font-serif tabular-nums shrink-0 text-xl italic text-champagne">0{i + 1}</span>
                 <span className="text-[0.95rem] leading-relaxed text-ivory/85 sm:text-[0.98rem]">{t}</span>
               </li>
             ))}
           </ol>
+
+          <div className="reveal mt-9 max-w-md border-l border-champagne/35 pl-4 sm:mt-11" style={d(0.55)}>
+            <p className="eyebrow">Control &amp; Confidentiality</p>
+            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+              {GOVERNANCE.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-champagne/75" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* right: minimal dark old-money ledger folio */}
@@ -383,13 +408,14 @@ export default function Contact() {
                     </label>
                     <div className="folio-field mt-1">
                       <textarea
+                        ref={messageRef}
                         id="f-message"
                         name="message"
                         rows={2}
                         placeholder="Timing, engagement volume, or context..."
                         value={values.message}
                         onChange={(e) => set("message", e.target.value)}
-                        className="folio-input resize-none"
+                        className="folio-input min-h-[3.5rem] resize-none overflow-y-auto"
                       />
                     </div>
                   </div>

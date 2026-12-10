@@ -1,4 +1,4 @@
-import partnerImg from "../assets/partner.jpg";
+import partnerImg from "../assets/partner.webp";
 import { Mark } from "./Logo";
 import { Arrow, d } from "./ui";
 
@@ -22,7 +22,7 @@ export default function Partnership() {
         <img
           src={partnerImg}
           alt="Upward view of a glass skyscraper facade at dusk with converging geometric lines"
-          loading="eager"
+          loading="lazy"
           decoding="async"
           data-parallax="34"
           data-scale="1.10"

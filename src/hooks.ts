@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import Lenis from "lenis";
 
 type ParallaxEntry = {
@@ -240,4 +240,75 @@ export function useActiveSection(ids: string[]) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return active;
+}
+
+const FOCUSABLE_SELECTOR =
+  'a[href]:not([tabindex="-1"]), button:not([disabled]):not([tabindex="-1"]), input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]):not([tabindex="-1"]), select:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Traps keyboard Tab navigation within `containerRef` while `active` is true,
+ * handles Escape, and restores focus to the previously active trigger on close.
+ */
+export function useFocusTrap(
+  active: boolean,
+  containerRef: RefObject<HTMLElement | null>,
+  onEscape?: () => void,
+) {
+  const onEscapeRef = useRef(onEscape);
+  onEscapeRef.current = onEscape;
+
+  useEffect(() => {
+    if (!active) return;
+    const prevFocused = document.activeElement as HTMLElement | null;
+    const container = containerRef.current;
+
+    const getFocusable = () => {
+      if (!container) return [];
+      return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter((el) => {
+        const style = window.getComputedStyle(el);
+        return style.display !== "none" && style.visibility !== "hidden";
+      });
+    };
+
+    const focusInit = window.requestAnimationFrame(() => {
+      const target = containerRef.current;
+      if (!target) return;
+      if (target.contains(document.activeElement)) return;
+      const items = getFocusable();
+      if (items.length > 0) items[0].focus();
+      else target.focus();
+    });
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onEscapeRef.current?.();
+        return;
+      }
+      const target = containerRef.current;
+      if (e.key !== "Tab" || !target) return;
+      const items = getFocusable();
+      if (items.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !target.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.cancelAnimationFrame(focusInit);
+      window.removeEventListener("keydown", onKeyDown);
+      if (prevFocused && typeof prevFocused.focus === "function") {
+        prevFocused.focus();
+      }
+    };
+  }, [active, containerRef]);
 }

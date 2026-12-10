@@ -1,10 +1,11 @@
-import auditImg from "../assets/audit.jpg";
-import reviewImg from "../assets/review.jpg";
-import taxImg from "../assets/tax.jpg";
+import auditImg from "../assets/audit.webp";
+import reviewImg from "../assets/review.webp";
+import taxImg from "../assets/tax.webp";
 import { Arrow, SectionLabel, announceInterest, d } from "./ui";
 
 const SERVICES = [
   {
+    id: "service-audit",
     no: "01",
     title: "Audit & Assurance",
     img: auditImg,
@@ -27,6 +28,7 @@ const SERVICES = [
     topic: "Audit & Assurance",
   },
   {
+    id: "service-review",
     no: "02",
     title: "Review & Compilation",
     img: reviewImg,
@@ -48,6 +50,7 @@ const SERVICES = [
     topic: "Review & Compilation",
   },
   {
+    id: "service-tax",
     no: "03",
     title: "US Tax",
     img: taxImg,
@@ -94,15 +97,34 @@ export default function Services() {
           </p>
         </div>
 
-        <div className="mt-12 border-t border-line sm:mt-16 lg:mt-24">
+        {/* quick-jump service index */}
+        <nav
+          aria-label="Service capabilities index"
+          className="reveal mt-8 flex flex-wrap gap-2.5 sm:mt-10 sm:gap-3"
+          style={d(0.35)}
+        >
+          {SERVICES.map((s) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              className="inline-flex min-h-[44px] items-center gap-2.5 border border-line bg-black/40 px-4 py-2 text-[0.68rem] font-medium uppercase tracking-[0.18em] text-ivory/80 transition-colors duration-400 hover:border-champagne/55 hover:text-champagne"
+            >
+              <span className="font-serif text-xs italic text-warm tabular-nums">{s.no}</span>
+              {s.title}
+            </a>
+          ))}
+        </nav>
+
+        <div className="mt-10 border-t border-line sm:mt-12 lg:mt-16">
           {SERVICES.map((s, i) => (
             <article
               key={s.title}
-              className="group reveal grid gap-8 border-b border-line py-10 sm:py-14 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-16"
+              id={s.id}
+              className="group reveal grid scroll-mt-24 gap-8 border-b border-line py-10 sm:py-14 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-16"
               style={d(i * 0.08)}
             >
               <div className="min-w-0 lg:col-span-5">
-                <div className="relative aspect-[16/10] overflow-hidden bg-black">
+                <div className="relative aspect-[16/10] overflow-hidden border border-line/60 bg-black">
                   <img
                     src={s.img}
                     alt={s.alt}
@@ -114,7 +136,9 @@ export default function Services() {
                     className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-black/30 to-black/45 transition-opacity duration-700"
                     aria-hidden
                   />
-                  <span className="font-display absolute left-4 top-3 text-5xl italic text-champagne/90 sm:left-6 sm:top-4 sm:text-7xl">
+                  <span className="pointer-events-none absolute left-2 top-2 h-4 w-4 border-l border-t border-champagne/0 transition-colors duration-700 group-hover:border-champagne/60" aria-hidden />
+                  <span className="pointer-events-none absolute bottom-2 right-2 h-4 w-4 border-b border-r border-champagne/0 transition-colors duration-700 group-hover:border-champagne/60" aria-hidden />
+                  <span className="font-display tabular-nums absolute left-4 top-3 text-5xl italic text-champagne/90 sm:left-6 sm:top-4 sm:text-7xl">
                     {s.no}
                   </span>
                 </div>

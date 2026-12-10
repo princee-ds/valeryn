@@ -1,5 +1,5 @@
 import { useState } from "react";
-import aboutBg from "../assets/about-nyc.jpg";
+import aboutBg from "../assets/about-nyc.webp";
 import { Mark } from "./Logo";
 import { SectionLabel, d } from "./ui";
 import { cn } from "../utils/cn";
@@ -54,7 +54,7 @@ export default function Intro() {
         <img
           src={aboutBg}
           alt=""
-          loading="eager"
+          loading="lazy"
           decoding="async"
           data-parallax="32"
           data-scale="1.10"

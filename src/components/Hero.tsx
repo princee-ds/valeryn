@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import heroBg from "../assets/hero-nyc.jpg";
+import heroBg from "../assets/hero-nyc.webp";
 import { Mark } from "./Logo";
 import { announceInterest } from "./ui";
 import { cn } from "../utils/cn";

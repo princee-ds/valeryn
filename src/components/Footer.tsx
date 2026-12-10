@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Logo, Wordmark } from "./Logo";
-import { setScrollLocked } from "../hooks";
+import { setScrollLocked, useFocusTrap } from "../hooks";
 import { announceInterest } from "./ui";
 
 const NAV = [
@@ -26,17 +26,14 @@ const POLICIES = {
 
 function PolicyDialog({ kind, onClose }: { kind: keyof typeof POLICIES | null; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
+  useFocusTrap(Boolean(kind), ref, onClose);
   useEffect(() => {
     if (!kind) return;
     setScrollLocked("policy-dialog", true);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    ref.current?.focus();
     return () => {
-      window.removeEventListener("keydown", onKey);
       setScrollLocked("policy-dialog", false);
     };
-  }, [kind, onClose]);
+  }, [kind]);
   if (!kind) return null;
   const p = POLICIES[kind];
   return (

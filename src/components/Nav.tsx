@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
-import { setScrollLocked, useActiveSection, useScrollState } from "../hooks";
+import { setScrollLocked, useActiveSection, useFocusTrap, useScrollState } from "../hooks";
 import { cn } from "../utils/cn";
 
 export const NAV_ITEMS = [
@@ -15,25 +15,26 @@ export const NAV_ITEMS = [
 const SECTION_IDS = ["home", "about", "services", "experience", "approach", "contact"];
 
 export default function Nav() {
+  const headerRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const { scrolled } = useScrollState(progressRef);
   const active = useActiveSection(SECTION_IDS);
   const [open, setOpen] = useState(false);
+  const closeMenu = useCallback(() => setOpen(false), []);
+
+  useFocusTrap(open, headerRef, closeMenu);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     setScrollLocked("mobile-nav", open);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
     return () => {
-      window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
       setScrollLocked("mobile-nav", false);
     };
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
       {/* GPU-isolated backdrop bar so scrolling past 24px fades smoothly without backdrop-blur pop */}
       <div
         aria-hidden
@@ -108,6 +109,9 @@ export default function Nav() {
       {/* mobile menu */}
       <div
         id="mobile-menu"
+        role={open ? "dialog" : undefined}
+        aria-modal={open ? "true" : undefined}
+        aria-label={open ? "Mobile navigation" : undefined}
         className={cn(
           "fixed inset-0 z-40 flex h-[100dvh] flex-col justify-between overflow-y-auto overscroll-contain bg-black px-5 pb-8 pt-20 transition-all duration-700 ease-[var(--ease-lux)] sm:px-10 sm:pb-10 sm:pt-28 lg:hidden",
           open ? "visible opacity-100" : "invisible opacity-0",

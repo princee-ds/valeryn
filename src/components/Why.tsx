@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import whyBg from "../assets/why-facade.jpg";
+import whyBg from "../assets/why-facade.webp";
 import { SectionLabel, d } from "./ui";
 import { cn } from "../utils/cn";
 
@@ -46,7 +46,7 @@ export default function Why() {
         <img
           src={whyBg}
           alt=""
-          loading="eager"
+          loading="lazy"
           decoding="async"
           data-parallax="36"
           data-scale="1.10"
@@ -100,7 +100,7 @@ export default function Why() {
 
               {/* compact progress indicator on mobile & tablet */}
               <div className="mt-7 flex items-center gap-4 lg:hidden" aria-hidden>
-                <span className="font-serif text-lg italic text-champagne">0{active + 1}</span>
+                <span className="font-serif tabular-nums text-lg italic text-champagne">0{active + 1}</span>
                 <span className="text-[0.62rem] uppercase tracking-[0.28em] text-muted">of 0{POINTS.length}</span>
                 <div className="flex gap-1.5">
                   {POINTS.map((_, i) => (
@@ -116,7 +116,7 @@ export default function Why() {
               </div>
 
               <div className="mt-14 hidden items-end gap-8 lg:flex">
-                <div className="font-display relative h-[9rem] w-[8rem] overflow-hidden text-[9rem] italic leading-none text-champagne" aria-hidden>
+                <div className="font-display tabular-nums relative h-[9rem] w-[8rem] overflow-hidden text-[9rem] italic leading-none text-champagne" aria-hidden>
                   {POINTS.map((_, i) => (
                     <span
                       key={i}
@@ -169,7 +169,7 @@ export default function Why() {
                   )}
                 />
                 <div className="flex gap-5 sm:gap-10">
-                  <span className="font-serif shrink-0 pt-2 text-sm italic text-warm sm:pt-4">0{i + 1}</span>
+                  <span className="font-serif tabular-nums shrink-0 pt-2 text-sm italic text-warm sm:pt-4">0{i + 1}</span>
                   <div className="min-w-0 transition-transform duration-700 ease-[var(--ease-lux)] lg:group-hover:translate-x-2">
                     <h3
                       className={cn(
