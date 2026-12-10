@@ -3,8 +3,10 @@ import type { IncomingMessage } from "node:http";
 export const MAX_BODY_BYTES = 16 * 1024; // 16 KB strict cap
 export const ALLOWED_TOPICS = [
   "Audit & Assurance",
-  "Review Services",
+  "Review & Compilation",
+  "US Tax",
   "Dedicated Capacity",
+  "Review Services",
 ] as const;
 
 export type PracticeTopic = (typeof ALLOWED_TOPICS)[number];

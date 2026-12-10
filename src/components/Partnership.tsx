@@ -1,4 +1,4 @@
-import partnerImg from "../assets/partner.jpg";
+import partnerImg from "../assets/partner.webp";
 import { Mark } from "./Logo";
 import { Arrow, d } from "./ui";
 
@@ -6,7 +6,7 @@ export default function Partnership() {
   return (
     <section
       id="partnership"
-      className="grain relative isolate flex min-h-[85vh] items-center overflow-hidden bg-black pt-24 pb-32 sm:pt-28 sm:pb-40"
+      className="grain relative isolate flex min-h-[54svh] items-center overflow-hidden bg-black py-16 sm:min-h-[68vh] sm:py-24 lg:min-h-[85vh] lg:pt-28 lg:pb-40"
       aria-labelledby="partnership-title"
     >
       {/* feathered mask ensures zero hard clip along top/bottom section seams */}
@@ -22,7 +22,7 @@ export default function Partnership() {
         <img
           src={partnerImg}
           alt="Upward view of a glass skyscraper facade at dusk with converging geometric lines"
-          loading="eager"
+          loading="lazy"
           decoding="async"
           data-parallax="34"
           data-scale="1.10"
@@ -43,13 +43,13 @@ export default function Partnership() {
         aria-hidden
       />
 
-      <div className="io mx-auto w-full max-w-[1200px] px-6 text-center sm:px-10">
-        <p className="eyebrow reveal inline-flex items-center gap-4">
-          <span className="h-px w-10 bg-warm/70" />
+      <div className="io mx-auto w-full max-w-[1200px] px-5 text-center sm:px-10">
+        <p className="eyebrow reveal inline-flex items-center gap-3 sm:gap-4">
+          <span className="h-px w-7 shrink-0 bg-warm/70 sm:w-10" />
           Partnership
-          <span className="h-px w-10 bg-warm/70" />
+          <span className="h-px w-7 shrink-0 bg-warm/70 sm:w-10" />
         </p>
-        <h2 id="partnership-title" className="font-display mt-10 text-[clamp(3.4rem,11vw,10rem)] leading-[0.95] text-ivory">
+        <h2 id="partnership-title" className="font-display mt-7 text-[clamp(2.55rem,11vw,10rem)] leading-[0.95] text-ivory sm:mt-10">
           <span className="mask-line" style={d(0.1)}>
             <span>Your Team,</span>
           </span>
@@ -57,11 +57,11 @@ export default function Partnership() {
             <span className="champagne-text italic">Extended.</span>
           </span>
         </h2>
-        <p className="reveal mx-auto mt-12 max-w-2xl text-base leading-[1.9] text-ivory/75 sm:text-lg" style={d(0.4)}>
+        <p className="reveal mx-auto mt-8 max-w-2xl text-base leading-[1.8] text-ivory/75 sm:mt-12 sm:text-lg sm:leading-[1.9]" style={d(0.4)}>
           Strong partnerships are built on clarity, consistency, and shared commitment. VALERYN works as an extension
           of your team to support the work that moves your practice forward.
         </p>
-        <div className="reveal mt-12" style={d(0.5)}>
+        <div className="reveal mt-9 sm:mt-12" style={d(0.5)}>
           <a href="#contact" className="btn-primary">
             Let&rsquo;s Build Together <Arrow />
           </a>

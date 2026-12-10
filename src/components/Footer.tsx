@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Logo, Wordmark } from "./Logo";
-import { setScrollLocked } from "../hooks";
+import { setScrollLocked, useFocusTrap } from "../hooks";
+import { announceInterest } from "./ui";
 
 const NAV = [
   { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
+  { label: "Business Model", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Our Approach", href: "#approach" },
-  { label: "Insights", href: "#insights" },
+  { label: "Experience", href: "#experience" },
+  { label: "How We Work", href: "#approach" },
+  { label: "Partnership", href: "#partnership" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -24,21 +26,18 @@ const POLICIES = {
 
 function PolicyDialog({ kind, onClose }: { kind: keyof typeof POLICIES | null; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
+  useFocusTrap(Boolean(kind), ref, onClose);
   useEffect(() => {
     if (!kind) return;
     setScrollLocked("policy-dialog", true);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    ref.current?.focus();
     return () => {
-      window.removeEventListener("keydown", onKey);
       setScrollLocked("policy-dialog", false);
     };
-  }, [kind, onClose]);
+  }, [kind]);
   if (!kind) return null;
   const p = POLICIES[kind];
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-6 backdrop-blur-md" onClick={onClose}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md sm:p-6" onClick={onClose}>
       <div
         ref={ref}
         tabIndex={-1}
@@ -46,14 +45,14 @@ function PolicyDialog({ kind, onClose }: { kind: keyof typeof POLICIES | null; o
         aria-modal="true"
         aria-labelledby="policy-title"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg border border-line bg-charcoal p-10 outline-none"
+        className="relative max-h-[85dvh] w-full max-w-lg overflow-y-auto border border-line bg-charcoal p-6 outline-none sm:p-10"
         style={{ animation: "fade-up 0.7s var(--ease-lux) both" }}
       >
-        <h3 id="policy-title" className="font-display text-4xl text-ivory">
+        <h3 id="policy-title" className="font-display text-3xl text-ivory sm:text-4xl">
           {p.title}
         </h3>
-        <p className="mt-6 text-sm leading-[1.9] text-muted">{p.body}</p>
-        <button type="button" onClick={onClose} className="link-line mt-10">
+        <p className="mt-5 text-sm leading-[1.85] text-muted sm:mt-6 sm:leading-[1.9]">{p.body}</p>
+        <button type="button" onClick={onClose} className="link-line mt-7 sm:mt-10">
           Close
         </button>
       </div>
@@ -65,28 +64,31 @@ export default function Footer() {
   const [policy, setPolicy] = useState<keyof typeof POLICIES | null>(null);
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-charcoal pt-24" aria-label="Site footer">
-      <div className="mx-auto max-w-[1500px] px-6 sm:px-10 lg:px-14">
-        <div className="grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <a href="#home" aria-label="VALERYN — back to top" className="inline-block">
+    <footer className="relative overflow-hidden border-t border-line bg-charcoal pt-12 sm:pt-20 lg:pt-24" aria-label="Site footer">
+      <div className="mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-12 lg:gap-8 xl:gap-16">
+          <div className="col-span-2 md:col-span-3 lg:col-span-5">
+            <a href="#home" aria-label="VALERYN — back to top" className="inline-flex min-h-[44px] items-center">
               <Logo size="lg" />
             </a>
-            <p className="mt-8 text-[0.72rem] font-medium uppercase tracking-[0.42em] text-champagne">
-              Precision <span className="mx-1.5 text-warm">&bull;</span> Partnership <span className="mx-1.5 text-warm">&bull;</span> Progress
+            <p className="mt-5 text-[0.6rem] font-medium uppercase tracking-[0.2em] text-champagne sm:mt-8 sm:text-[0.72rem] sm:tracking-[0.34em] xl:tracking-[0.42em]">
+              Precision <span className="mx-1 text-warm sm:mx-1.5">&bull;</span> Partnership <span className="mx-1 text-warm sm:mx-1.5">&bull;</span> Progress
             </p>
-            <p className="mt-8 max-w-sm text-sm leading-[1.9] text-muted">
-              VALERYN is a delivery partner built for US CPA firms — bringing experienced professionals and structured
-              execution to defined areas of work. Your team, extended.
+            <p className="mt-4 max-w-sm text-sm leading-[1.8] text-muted sm:mt-8 sm:leading-[1.9]">
+              VALERYN is a delivery partner built for U.S. CPA firms — providing experienced professionals and
+              structured execution across audit, review, compilation, and US tax engagements. Your team, extended.
             </p>
           </div>
 
-          <nav aria-label="Footer navigation" className="lg:col-span-2 lg:col-start-7">
+          <nav aria-label="Footer navigation" className="col-span-1 min-w-0 lg:col-span-2 lg:col-start-7">
             <h2 className="eyebrow">Navigate</h2>
-            <ul className="mt-6 space-y-3.5">
+            <ul className="mt-3 space-y-0.5 sm:mt-4 lg:mt-6 lg:space-y-3">
               {NAV.map((n) => (
                 <li key={n.label}>
-                  <a href={n.href} className="text-sm text-ivory/80 transition-colors duration-500 hover:text-champagne">
+                  <a
+                    href={n.href}
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center text-sm text-ivory/80 transition-colors duration-500 hover:text-champagne lg:min-h-0 lg:min-w-0"
+                  >
                     {n.label}
                   </a>
                 </li>
@@ -94,56 +96,89 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div className="lg:col-span-2">
+          <div className="col-span-1 min-w-0 lg:col-span-2">
             <h2 className="eyebrow">Services</h2>
-            <ul className="mt-6 space-y-3.5">
+            <ul className="mt-3 space-y-0.5 sm:mt-4 lg:mt-6 lg:space-y-3">
               <li>
-                <a href="#services" className="text-sm text-ivory/80 transition-colors duration-500 hover:text-champagne">
+                <a
+                  href="#services"
+                  onClick={() => announceInterest("Audit & Assurance")}
+                  className="inline-flex min-h-[44px] items-center text-sm text-ivory/80 transition-colors duration-500 hover:text-champagne lg:min-h-0"
+                >
                   Audit &amp; Assurance
                 </a>
               </li>
               <li>
-                <a href="#services" className="text-sm text-ivory/80 transition-colors duration-500 hover:text-champagne">
-                  Review Services
+                <a
+                  href="#services"
+                  onClick={() => announceInterest("Review & Compilation")}
+                  className="inline-flex min-h-[44px] items-center text-sm text-ivory/80 transition-colors duration-500 hover:text-champagne lg:min-h-0"
+                >
+                  Review &amp; Compilation
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  onClick={() => announceInterest("US Tax")}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center text-sm text-ivory/80 transition-colors duration-500 hover:text-champagne lg:min-h-0 lg:min-w-0"
+                >
+                  US Tax
                 </a>
               </li>
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
-            <h2 className="eyebrow">Contact</h2>
-            <ul className="mt-6 space-y-3.5 text-sm text-muted">
+          <div className="col-span-2 min-w-0 border-t border-line/70 pt-6 sm:border-t-0 sm:pt-0 md:col-span-1 lg:col-span-2">
+            <h2 className="eyebrow">Connect</h2>
+            <ul className="mt-3 grid grid-cols-1 gap-3 text-sm text-muted min-[375px]:grid-cols-2 min-[375px]:gap-4 sm:mt-4 sm:block sm:space-y-1 lg:mt-6 lg:space-y-4">
               <li>
-                <span className="block text-[0.62rem] uppercase tracking-[0.25em] text-warm/80">Email</span>
-                <span className="italic">[ Email address to be added ]</span>
+                <span className="block text-[0.62rem] uppercase tracking-[0.25em] text-warm/80">Official Website</span>
+                <a
+                  href="https://www.thevaleryn.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center text-[0.82rem] text-ivory/85 transition-colors duration-500 hover:text-champagne sm:text-sm lg:mt-1 lg:min-h-0 lg:text-[0.8rem] xl:text-sm"
+                >
+                  www.thevaleryn.com
+                </a>
               </li>
               <li>
-                <span className="block text-[0.62rem] uppercase tracking-[0.25em] text-warm/80">Phone</span>
-                <span className="italic">[ Phone number to be added ]</span>
-              </li>
-              <li>
-                <span className="block text-[0.62rem] uppercase tracking-[0.25em] text-warm/80">Office</span>
-                <span className="italic">[ Address to be added ]</span>
+                <span className="block text-[0.62rem] uppercase tracking-[0.25em] text-warm/80">Inquiries</span>
+                <a
+                  href="#contact"
+                  className="inline-flex min-h-[44px] items-center text-champagne transition-colors duration-500 hover:text-ivory lg:mt-1 lg:min-h-0"
+                >
+                  Start a Conversation
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
         {/* oversized wordmark */}
-        <div className="mt-24 flex justify-center" aria-hidden>
+        <div className="mt-10 flex justify-center sm:mt-16 lg:mt-24" aria-hidden>
           <Wordmark className="w-full max-w-[1100px] text-champagne opacity-[0.14]" strokeWidth={1} />
         </div>
 
-        <div className="mt-14 flex flex-col gap-5 border-t border-line py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-line py-5 text-xs text-muted sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:py-8">
           <p>&copy; {new Date().getFullYear()} VALERYN. All rights reserved.</p>
           <p className="hidden text-[0.62rem] uppercase tracking-[0.35em] text-warm/80 md:block">
             Align &bull; Execute &bull; Scale
           </p>
-          <div className="flex gap-8">
-            <button type="button" onClick={() => setPolicy("privacy")} className="transition-colors hover:text-champagne">
+          <div className="flex flex-wrap gap-x-8 gap-y-1">
+            <button
+              type="button"
+              onClick={() => setPolicy("privacy")}
+              className="inline-flex min-h-[44px] items-center transition-colors hover:text-champagne lg:min-h-0"
+            >
               Privacy Policy
             </button>
-            <button type="button" onClick={() => setPolicy("terms")} className="transition-colors hover:text-champagne">
+            <button
+              type="button"
+              onClick={() => setPolicy("terms")}
+              className="inline-flex min-h-[44px] items-center transition-colors hover:text-champagne lg:min-h-0"
+            >
               Terms &amp; Conditions
             </button>
           </div>

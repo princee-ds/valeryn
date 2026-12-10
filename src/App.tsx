@@ -3,6 +3,7 @@ import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Intro from "./components/Intro";
 import Services from "./components/Services";
+import Experience from "./components/Experience";
 import Why from "./components/Why";
 import Approach from "./components/Approach";
 import Founder from "./components/Founder";
@@ -18,7 +19,7 @@ export default function App() {
     <>
       <a
         href="#about"
-        className="fixed left-4 top-4 z-[70] -translate-y-20 bg-champagne px-4 py-2 text-xs font-semibold uppercase tracking-widest text-black transition-transform focus:translate-y-0"
+        className="fixed left-4 top-4 z-[70] inline-flex min-h-[44px] -translate-y-24 items-center bg-champagne px-4 py-2.5 text-xs font-semibold uppercase tracking-widest text-black transition-transform focus:translate-y-0"
       >
         Skip to content
       </a>
@@ -27,6 +28,7 @@ export default function App() {
         <Hero />
         <Intro />
         <Services />
+        <Experience />
         <Why />
         <Approach />
         <Founder />

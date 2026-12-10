@@ -1,32 +1,24 @@
 import { useEffect, useRef, useState } from "react";
-import whyBg from "../assets/why-facade.jpg";
+import whyBg from "../assets/why-facade.webp";
 import { SectionLabel, d } from "./ui";
 import { cn } from "../utils/cn";
 
 const POINTS = [
   {
-    title: "Experienced Professionals",
-    text: "Seasoned practitioners who understand the standards, rhythm and expectations of CPA firm work.",
+    title: "Reviewer-Ready Execution",
+    text: "Work is prepared to agreed formats and review expectations — arriving documented, cross-referenced, and ready for partner or manager review.",
   },
   {
-    title: "Structured Delivery",
-    text: "Defined responsibilities, clear checkpoints and documented handoffs on every piece of work.",
+    title: "Your Methodology, Not Ours",
+    text: "VALERYN aligns to your firm\u2019s templates, software, instructions, and workflow rather than asking your team to adapt to an outside process.",
   },
   {
-    title: "Scalable Capacity",
-    text: "Support that grows and flexes with your workload — without disrupting the team you already have.",
+    title: "Experienced Execution",
+    text: "Support extends beyond basic data entry into core audit, review, compilation, and US tax engagement work.",
   },
   {
-    title: "Consistent Execution",
-    text: "The same standard of quality and attention to detail, engagement after engagement.",
-  },
-  {
-    title: "Collaborative Partnership",
-    text: "Open communication and shared accountability — working as one team with yours.",
-  },
-  {
-    title: "Workflow Alignment",
-    text: "We adapt to your processes and expectations, rather than asking you to adapt to ours.",
+    title: "Flexible Capacity",
+    text: "Start with a defined engagement scope and scale to a dedicated professional or team as your practice demand grows.",
   },
 ];
 
@@ -41,24 +33,24 @@ export default function Why() {
           if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
         });
       },
-      { rootMargin: "-42% 0px -42% 0px" },
+      { rootMargin: "-32% 0px -36% 0px" },
     );
     rows.current.forEach((r) => r && io.observe(r));
     return () => io.disconnect();
   }, []);
 
   return (
-    <section id="insights" className="relative isolate overflow-x-clip bg-black py-28 sm:py-36 lg:py-44" aria-labelledby="why-title">
+    <section id="insights" className="relative isolate overflow-x-clip bg-black py-14 sm:py-24 lg:py-36 xl:py-44" aria-labelledby="why-title">
       {/* crazy dark blended architectural glass backdrop + directional scrims */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden contain-paint">
         <img
           src={whyBg}
           alt=""
-          loading="eager"
+          loading="lazy"
           decoding="async"
           data-parallax="36"
           data-scale="1.10"
-          className="h-full w-full scale-[1.10] object-cover object-center opacity-[0.42] will-change-transform"
+          className="h-full w-full scale-[1.10] object-cover object-center opacity-[0.48] will-change-transform lg:opacity-[0.42]"
         />
         <div
           className="absolute inset-0"
@@ -73,7 +65,7 @@ export default function Why() {
       <svg
         aria-hidden
         viewBox="0 0 800 800"
-        className="pointer-events-none absolute -left-[28%] top-1/2 h-[120vh] w-[120vh] -translate-y-1/2 text-champagne opacity-[0.07] lg:-left-[14%]"
+        className="pointer-events-none absolute -left-[36%] top-1/2 h-[75vw] w-[75vw] -translate-y-1/2 text-champagne opacity-[0.06] will-change-transform sm:-left-[28%] sm:h-[95vh] sm:w-[95vh] lg:-left-[14%] lg:h-[120vh] lg:w-[120vh] lg:opacity-[0.07]"
         style={{ animation: "slow-spin 180s linear infinite" }}
       >
         <g fill="none" stroke="currentColor" strokeWidth="2">
@@ -83,15 +75,15 @@ export default function Why() {
         </g>
       </svg>
 
-      <div className="relative mx-auto max-w-[1500px] px-6 sm:px-10 lg:px-14">
-        <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
+      <div className="relative mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
+        <div className="grid gap-9 sm:gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="min-w-0 lg:col-span-5">
             <div className="lg:sticky lg:top-32">
               <div className="io">
-                <SectionLabel no="03" className="reveal">
+                <SectionLabel no="04" className="reveal">
                   Why VALERYN
                 </SectionLabel>
-                <h2 id="why-title" className="font-display mt-10 text-[clamp(2.6rem,5vw,5rem)] text-ivory">
+                <h2 id="why-title" className="font-display mt-6 text-[clamp(2.1rem,7.4vw,3.4rem)] text-ivory sm:mt-10 sm:text-[clamp(2.6rem,5vw,5rem)]">
                   <span className="mask-line" style={d(0.1)}>
                     <span>More Than Support.</span>
                   </span>
@@ -106,8 +98,25 @@ export default function Why() {
                 </h2>
               </div>
 
+              {/* compact progress indicator on mobile & tablet */}
+              <div className="mt-5 flex items-center gap-4 sm:mt-7 lg:hidden" aria-hidden>
+                <span className="font-serif tabular-nums text-lg italic text-champagne">0{active + 1}</span>
+                <span className="text-[0.62rem] uppercase tracking-[0.28em] text-muted">of 0{POINTS.length}</span>
+                <div className="flex gap-1.5">
+                  {POINTS.map((_, i) => (
+                    <span
+                      key={i}
+                      className={cn(
+                        "h-px transition-all duration-700 ease-[var(--ease-lux)]",
+                        active === i ? "w-7 bg-champagne" : "w-3 bg-champagne/30",
+                      )}
+                    />
+                  ))}
+                </div>
+              </div>
+
               <div className="mt-14 hidden items-end gap-8 lg:flex">
-                <div className="font-display relative h-[9rem] w-[8rem] overflow-hidden text-[9rem] italic leading-none text-champagne" aria-hidden>
+                <div className="font-display tabular-nums relative h-[9rem] w-[8rem] overflow-hidden text-[9rem] italic leading-none text-champagne" aria-hidden>
                   {POINTS.map((_, i) => (
                     <span
                       key={i}
@@ -122,7 +131,7 @@ export default function Why() {
                   ))}
                 </div>
                 <div className="mb-3 flex flex-col gap-3" aria-hidden>
-                  <span className="text-[0.65rem] uppercase tracking-[0.3em] text-muted">of six</span>
+                  <span className="text-[0.65rem] uppercase tracking-[0.3em] text-muted">of four</span>
                   <div className="flex gap-1.5">
                     {POINTS.map((_, i) => (
                       <span
@@ -139,7 +148,7 @@ export default function Why() {
             </div>
           </div>
 
-          <ol className="lg:col-span-7 lg:col-start-6">
+          <ol className="min-w-0 lg:col-span-7 lg:col-start-6">
             {POINTS.map((p, i) => (
               <li
                 key={p.title}
@@ -148,7 +157,8 @@ export default function Why() {
                   rows.current[i] = el;
                 }}
                 onMouseEnter={() => setActive(i)}
-                className="reveal group relative border-t border-line py-9 last:border-b sm:py-12"
+                onClick={() => setActive(i)}
+                className="reveal group relative border-t border-line py-5 last:border-b sm:py-9 lg:py-12"
                 style={d(0.05)}
               >
                 <span
@@ -158,21 +168,21 @@ export default function Why() {
                     active === i ? "w-full" : "w-0",
                   )}
                 />
-                <div className="flex gap-6 sm:gap-10">
-                  <span className="font-serif pt-3 text-sm italic text-warm sm:pt-4">0{i + 1}</span>
-                  <div className="transition-transform duration-700 ease-[var(--ease-lux)] group-hover:translate-x-2">
+                <div className="flex gap-5 sm:gap-10">
+                  <span className="font-serif tabular-nums shrink-0 pt-2 text-sm italic text-warm sm:pt-4">0{i + 1}</span>
+                  <div className="min-w-0 transition-transform duration-700 ease-[var(--ease-lux)] lg:group-hover:translate-x-2">
                     <h3
                       className={cn(
-                        "font-display text-[clamp(1.9rem,3.6vw,3.4rem)] transition-colors duration-700",
-                        active === i ? "text-champagne" : "text-ivory/60",
+                        "font-display text-[clamp(1.65rem,5.4vw,2.35rem)] transition-colors duration-700 sm:text-[clamp(1.9rem,3.6vw,3.4rem)]",
+                        active === i ? "text-champagne" : "text-ivory/75 lg:text-ivory/60",
                       )}
                     >
                       {p.title}
                     </h3>
                     <p
                       className={cn(
-                        "mt-4 max-w-lg text-[0.95rem] leading-[1.8] transition-all duration-700",
-                        active === i ? "text-muted opacity-100" : "text-muted/60 opacity-70",
+                        "mt-3 max-w-lg text-[0.94rem] leading-[1.78] transition-all duration-700 sm:mt-4 sm:text-[0.95rem] sm:leading-[1.8]",
+                        active === i ? "text-muted opacity-100" : "text-muted/80 opacity-85 lg:text-muted/60 lg:opacity-70",
                       )}
                     >
                       {p.text}

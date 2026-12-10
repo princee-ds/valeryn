@@ -8,9 +8,9 @@ export const Arrow = ({ className }: { className?: string }) => (
 
 export function SectionLabel({ no, children, className }: { no: string; children: React.ReactNode; className?: string }) {
   return (
-    <p className={cn("eyebrow flex items-center gap-4", className)}>
-      <span className="font-serif text-base italic tracking-normal text-champagne normal-case">{no}</span>
-      <span className="h-px w-10 bg-warm/70" />
+    <p className={cn("eyebrow flex items-center gap-3 sm:gap-4", className)}>
+      <span className="font-serif shrink-0 text-base italic tracking-normal text-champagne normal-case">{no}</span>
+      <span className="h-px w-8 shrink-0 bg-warm/70 sm:w-10" />
       {children}
     </p>
   );

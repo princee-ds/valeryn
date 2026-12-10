@@ -146,9 +146,12 @@ export function Wordmark({
 /** Horizontal lockup for navigation / footer. */
 export function Logo({ className, size = "md" }: { className?: string; size?: "md" | "lg" }) {
   return (
-    <span className={cn("inline-flex items-center gap-3.5 text-champagne", className)}>
-      <Mark className={size === "lg" ? "h-12 w-12" : "h-9 w-9"} />
-      <Wordmark className={size === "lg" ? "h-7 w-auto" : "h-5 w-auto"} strokeWidth={size === "lg" ? 1.6 : 1.3} />
+    <span className={cn("inline-flex items-center gap-2.5 text-champagne sm:gap-3.5", className)}>
+      <Mark className={size === "lg" ? "h-10 w-10 sm:h-12 sm:w-12" : "h-8 w-8 sm:h-9 sm:w-9"} />
+      <Wordmark
+        className={size === "lg" ? "h-6 w-auto sm:h-7" : "h-[17px] w-auto sm:h-5"}
+        strokeWidth={size === "lg" ? 1.6 : 1.3}
+      />
     </span>
   );
 }

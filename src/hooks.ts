@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import Lenis from "lenis";
 
 type ParallaxEntry = {
@@ -38,6 +38,8 @@ export function setScrollLocked(source: string, locked: boolean) {
 export function useLenis() {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isTouchPointer = window.matchMedia("(pointer: coarse)").matches;
+    const parallaxMq = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
     const parallaxNodes = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
     let entries: ParallaxEntry[] = [];
     let viewportHeight = window.innerHeight || 1;
@@ -80,6 +82,15 @@ export function useLenis() {
 
     const applyParallax = (scrollY: number) => {
       if (reduced || entries.length === 0) return;
+      if (!parallaxMq.matches) {
+        for (const item of entries) {
+          if (!Number.isNaN(item.lastY)) {
+            item.lastY = Number.NaN;
+            item.el.style.transform = "";
+          }
+        }
+        return;
+      }
       for (const item of entries) {
         const relTop = item.top - scrollY;
         const relBottom = relTop + item.height;
@@ -93,17 +104,21 @@ export function useLenis() {
       }
     };
 
-    const lenis = new Lenis({
-      lerp: 0.08,
-      wheelMultiplier: 0.95,
-      smoothWheel: true,
-      autoRaf: true,
-      anchors: { offset: -72, force: true },
-      respectReducedMotion: true,
-    });
+    // Keep native OS touch momentum scrolling on phones/tablets; reserve Lenis for fine desktop pointers
+    const lenis =
+      !isTouchPointer && !reduced
+        ? new Lenis({
+            lerp: 0.08,
+            wheelMultiplier: 0.95,
+            smoothWheel: true,
+            autoRaf: true,
+            anchors: { offset: window.innerWidth < 640 ? -64 : -72, force: true },
+            respectReducedMotion: true,
+          })
+        : null;
 
     lenisInstance = lenis;
-    if (lockSources.size > 0) lenis.stop();
+    if (lenis && lockSources.size > 0) lenis.stop();
 
     measure();
     applyParallax(currentScroll);
@@ -113,19 +128,21 @@ export function useLenis() {
       measureRaf = window.requestAnimationFrame(() => {
         measureRaf = 0;
         measure();
-        applyParallax(lenis.scroll);
+        applyParallax(lenis ? lenis.scroll : window.scrollY);
       });
     };
 
     const ro = new ResizeObserver(scheduleMeasure);
     ro.observe(document.documentElement);
 
-    const off = lenis.on("scroll", (instance) => {
-      lastLenisTick = performance.now();
-      currentScroll = instance.scroll;
-      applyParallax(currentScroll);
-      scrollCallbacks.forEach((cb) => cb(currentScroll, instance.progress));
-    });
+    const off = lenis
+      ? lenis.on("scroll", (instance) => {
+          lastLenisTick = performance.now();
+          currentScroll = instance.scroll;
+          applyParallax(currentScroll);
+          scrollCallbacks.forEach((cb) => cb(currentScroll, instance.progress));
+        })
+      : () => {};
 
     window.addEventListener("resize", scheduleMeasure, { passive: true });
 
@@ -139,7 +156,7 @@ export function useLenis() {
       off();
       ro.disconnect();
       window.removeEventListener("resize", scheduleMeasure);
-      lenis.destroy();
+      lenis?.destroy();
       if (lenisInstance === lenis) lenisInstance = null;
     };
   }, []);
@@ -158,7 +175,7 @@ export function useRevealObserver() {
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.02, rootMargin: "0px 0px -3% 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -230,4 +247,75 @@ export function useActiveSection(ids: string[]) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return active;
+}
+
+const FOCUSABLE_SELECTOR =
+  'a[href]:not([tabindex="-1"]), button:not([disabled]):not([tabindex="-1"]), input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]):not([tabindex="-1"]), select:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Traps keyboard Tab navigation within `containerRef` while `active` is true,
+ * handles Escape, and restores focus to the previously active trigger on close.
+ */
+export function useFocusTrap(
+  active: boolean,
+  containerRef: RefObject<HTMLElement | null>,
+  onEscape?: () => void,
+) {
+  const onEscapeRef = useRef(onEscape);
+  onEscapeRef.current = onEscape;
+
+  useEffect(() => {
+    if (!active) return;
+    const prevFocused = document.activeElement as HTMLElement | null;
+    const container = containerRef.current;
+
+    const getFocusable = () => {
+      if (!container) return [];
+      return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter((el) => {
+        const style = window.getComputedStyle(el);
+        return style.display !== "none" && style.visibility !== "hidden";
+      });
+    };
+
+    const focusInit = window.requestAnimationFrame(() => {
+      const target = containerRef.current;
+      if (!target) return;
+      if (target.contains(document.activeElement)) return;
+      const items = getFocusable();
+      if (items.length > 0) items[0].focus();
+      else target.focus();
+    });
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onEscapeRef.current?.();
+        return;
+      }
+      const target = containerRef.current;
+      if (e.key !== "Tab" || !target) return;
+      const items = getFocusable();
+      if (items.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !target.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.cancelAnimationFrame(focusInit);
+      window.removeEventListener("keydown", onKeyDown);
+      if (prevFocused && typeof prevFocused.focus === "function") {
+        prevFocused.focus();
+      }
+    };
+  }, [active, containerRef]);
 }
