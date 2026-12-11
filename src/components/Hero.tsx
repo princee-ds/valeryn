@@ -137,17 +137,17 @@ export default function Hero() {
             </p>
 
             <div
-              className={cn("reveal mt-7 flex flex-col gap-3 sm:mt-11 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4", r)}
+              className={cn("reveal mt-7 flex flex-col items-start gap-2.5 sm:mt-11 sm:flex-row sm:flex-wrap sm:items-center sm:gap-7", r)}
               style={{ "--d": "1.05s" } as React.CSSProperties}
             >
               <a
                 href="#contact"
                 onClick={() => announceInterest("Dedicated Capacity")}
-                className="btn-primary justify-between sm:justify-start"
+                className="btn-primary"
               >
                 Discuss Your Capacity Needs <Arrow />
               </a>
-              <a href="#services" className="btn-ghost justify-center sm:justify-start">
+              <a href="#services" className="btn-ghost">
                 Explore Our Services
               </a>
             </div>

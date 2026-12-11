@@ -68,7 +68,7 @@ export default function Nav() {
         <div className="flex shrink-0 items-center gap-3 sm:gap-4">
           <a
             href="#contact"
-            className="hidden whitespace-nowrap border border-champagne/50 px-5 py-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-champagne transition-all duration-500 hover:bg-champagne hover:text-black sm:inline-flex sm:min-h-[44px] sm:items-center xl:px-6 xl:py-3 xl:text-[0.7rem] xl:tracking-[0.22em]"
+            className="hidden whitespace-nowrap border border-champagne/40 bg-champagne/[0.04] px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-champagne transition-all duration-500 hover:border-champagne hover:bg-champagne hover:text-black sm:inline-flex sm:min-h-[44px] sm:items-center xl:px-5 xl:py-2.5 xl:text-[0.68rem] xl:tracking-[0.22em]"
           >
             Let&rsquo;s Talk
           </a>
