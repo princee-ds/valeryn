@@ -1,4 +1,4 @@
-import { d } from "./ui";
+import { announcePlatformInterest, d } from "./ui";
 
 type PlatformItem = {
   name: string;
@@ -16,12 +16,14 @@ type PlatformItem = {
 
 type PlatformGroup = {
   category: string;
+  topic: "Audit & Assurance" | "Dedicated Capacity" | "US Tax";
   items: PlatformItem[];
 };
 
 const PLATFORMS: PlatformGroup[] = [
   {
     category: "Audit",
+    topic: "Audit & Assurance",
     items: [
       { name: "Caseware", logo: "/logos/caseware.svg", maxH: "max-h-[19px]" },
       {
@@ -34,6 +36,7 @@ const PLATFORMS: PlatformGroup[] = [
   },
   {
     category: "Accounting",
+    topic: "Dedicated Capacity",
     items: [
       { name: "QuickBooks", logo: "/logos/quickbooks.svg", maxH: "max-h-[30px]" },
       { name: "Xero", logo: "/logos/xero.svg", maxH: "max-h-[32px]" },
@@ -43,6 +46,7 @@ const PLATFORMS: PlatformGroup[] = [
   },
   {
     category: "Tax",
+    topic: "US Tax",
     items: [
       {
         name: "CCH Axcess Tax",
@@ -122,7 +126,8 @@ export default function SoftwareStack() {
             className="reveal max-w-md text-[0.92rem] leading-relaxed text-muted sm:text-[0.95rem] lg:col-span-5 lg:justify-self-end"
             style={d(0.2)}
           >
-            We work inside your firm&rsquo;s approved platforms and match software familiarity directly to your engagement.
+            We work inside your firm&rsquo;s approved platforms &mdash;{" "}
+            <span className="text-ivory/85">select any logo to pre-fill your inquiry.</span>
           </p>
         </div>
 
@@ -138,47 +143,51 @@ export default function SoftwareStack() {
               </h3>
               <ul className="grid grid-cols-2 gap-2.5 sm:col-span-10 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5">
                 {group.items.map((item) => (
-                  <li
-                    key={item.name}
-                    className="group flex min-h-[76px] flex-col items-center justify-center gap-1 rounded-[2px] border border-champagne/25 bg-[#f6f3ec] px-3 py-2.5 text-center shadow-[0_6px_24px_-16px_rgba(0,0,0,0.8)] transition-all duration-300 sm:min-h-[82px] sm:px-3.5 lg:hover:-translate-y-0.5 lg:hover:border-gold lg:hover:bg-white"
-                  >
-                    {item.parentSuite ? (
-                      <>
-                        <img
-                          src={item.logo}
-                          alt=""
-                          aria-hidden="true"
-                          loading="lazy"
-                          decoding="async"
-                          className={`w-auto max-w-[82%] object-contain opacity-90 ${item.maxH ?? "max-h-[16px]"}`}
-                        />
-                        <span className="text-[0.74rem] font-semibold leading-tight tracking-[-0.01em] text-[#141817] sm:text-[0.78rem]">
-                          {item.name}
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <div className="flex min-h-[34px] w-full items-center justify-center gap-1.5">
+                  <li key={item.name}>
+                    <a
+                      href="#contact"
+                      onClick={() => announcePlatformInterest(group.topic, item.name)}
+                      aria-label={`Inquire about support inside ${item.name}`}
+                      className="group flex min-h-[76px] w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-[2px] border border-champagne/25 bg-[#f6f3ec] px-3 py-2.5 text-center shadow-[0_6px_24px_-16px_rgba(0,0,0,0.8)] transition-all duration-300 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold active:scale-[0.99] sm:min-h-[82px] sm:px-3.5 lg:hover:-translate-y-0.5 lg:hover:border-gold lg:hover:bg-white lg:hover:shadow-[0_12px_28px_-14px_rgba(217,185,122,0.45)]"
+                    >
+                      {item.parentSuite ? (
+                        <>
                           <img
                             src={item.logo}
-                            alt={item.name}
+                            alt=""
+                            aria-hidden="true"
                             loading="lazy"
                             decoding="async"
-                            className={`w-auto max-w-full object-contain ${item.maxH ?? "max-h-[28px]"} ${
-                              item.darken ? "brightness-0 opacity-90" : ""
-                            } ${item.logoClass ?? ""}`}
+                            className={`w-auto max-w-[82%] object-contain opacity-90 ${item.maxH ?? "max-h-[16px]"}`}
                           />
-                          {item.suffix && (
-                            <span className="hidden text-[0.68rem] font-medium tracking-tight text-[#434645] sm:inline">
-                              {item.suffix}
-                            </span>
-                          )}
-                        </div>
-                        <span className="text-[0.64rem] font-medium tracking-[0.02em] text-[#555755]">
-                          {item.name}
-                        </span>
-                      </>
-                    )}
+                          <span className="text-[0.74rem] font-semibold leading-tight tracking-[-0.01em] text-[#141817] sm:text-[0.78rem]">
+                            {item.name}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <div className="flex min-h-[34px] w-full items-center justify-center gap-1.5">
+                            <img
+                              src={item.logo}
+                              alt={item.name}
+                              loading="lazy"
+                              decoding="async"
+                              className={`w-auto max-w-full object-contain ${item.maxH ?? "max-h-[28px]"} ${
+                                item.darken ? "brightness-0 opacity-90" : ""
+                              } ${item.logoClass ?? ""}`}
+                            />
+                            {item.suffix && (
+                              <span className="hidden text-[0.68rem] font-medium tracking-tight text-[#434645] sm:inline">
+                                {item.suffix}
+                              </span>
+                            )}
+                          </div>
+                          <span className="text-[0.64rem] font-medium tracking-[0.02em] text-[#555755]">
+                            {item.name}
+                          </span>
+                        </>
+                      )}
+                    </a>
                   </li>
                 ))}
               </ul>

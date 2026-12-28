@@ -22,3 +22,9 @@ export const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 export function announceInterest(topic: string) {
   window.dispatchEvent(new CustomEvent("valeryn:interest", { detail: topic }));
 }
+
+/** Tell the contact form which software platform the visitor clicked. */
+export function announcePlatformInterest(topic: string, platform: string) {
+  window.dispatchEvent(new CustomEvent("valeryn:interest", { detail: topic }));
+  window.dispatchEvent(new CustomEvent("valeryn:platform", { detail: { topic, platform } }));
+}
