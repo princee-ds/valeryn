@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Arrow, SectionLabel, announceInterest, d } from "./ui";
+import { SectionLabel, d } from "./ui";
 import { cn } from "../utils/cn";
 
 const STEPS = [
@@ -137,32 +137,6 @@ export default function Approach() {
               );
             })}
           </ol>
-        </div>
-
-        {/* PDF Page 7: focused starting scope CTA banner harmonized to dark champagne theme */}
-        <div
-          className="reveal mt-10 flex flex-col gap-5 border border-gold/30 bg-gradient-to-r from-[#191611] via-[#151715] to-[#121514] p-5 sm:mt-12 sm:p-7 lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:py-7"
-          style={d(0.18)}
-        >
-          <div className="min-w-0 max-w-2xl">
-            <p className="eyebrow text-gold">Let&rsquo;s Talk About Your Capacity Needs</p>
-            <h3 className="font-display mt-2.5 text-[1.75rem] leading-[1.12] text-ivory sm:text-3xl lg:text-[2.35rem]">
-              Explore a focused <em className="champagne-text">starting scope.</em>
-            </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
-              Start with one clearly scoped workstream. We align on timing, deliverables, and review before work begins.
-            </p>
-          </div>
-          <div className="flex shrink-0 flex-col items-start gap-2 lg:items-end">
-            <a
-              href="#contact"
-              onClick={() => announceInterest("Dedicated Capacity")}
-              className="btn-primary w-full justify-center sm:w-auto"
-            >
-              Book an Introductory Call <Arrow />
-            </a>
-            <p className="text-xs text-muted">No client records needed to inquire.</p>
-          </div>
         </div>
       </div>
     </section>
