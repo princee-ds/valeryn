@@ -131,6 +131,15 @@ export default function Footer() {
             <h2 className="eyebrow">Connect</h2>
             <ul className="mt-3 grid grid-cols-1 gap-3 text-sm text-muted min-[375px]:grid-cols-2 min-[375px]:gap-4 sm:mt-4 sm:block sm:space-y-1 lg:mt-6 lg:space-y-4">
               <li>
+                <span className="block text-[0.62rem] uppercase tracking-[0.25em] text-warm/80">Email</span>
+                <a
+                  href="mailto:connect@thevaleryn.com"
+                  className="inline-flex min-h-[44px] items-center break-all text-[0.82rem] text-ivory/85 transition-colors duration-500 hover:text-champagne sm:text-sm lg:mt-1 lg:min-h-0 lg:text-[0.8rem] xl:text-sm"
+                >
+                  connect@thevaleryn.com
+                </a>
+              </li>
+              <li>
                 <span className="block text-[0.62rem] uppercase tracking-[0.25em] text-warm/80">Official Website</span>
                 <a
                   href="https://www.thevaleryn.com"

@@ -155,14 +155,22 @@ export function isOriginAllowed(req: IncomingMessage): boolean {
     allowed.add(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.toLowerCase()}`);
   }
 
-  // Same-host origin matching for preview/custom domains
+  // Same-host origin matching for production and Vercel preview deployments (strict suffix check)
   const host = typeof req.headers.host === "string" ? req.headers.host.trim().toLowerCase() : "";
   if (host) {
+    const isExactValerynDomain =
+      host === "thevaleryn.com" ||
+      host === "www.thevaleryn.com" ||
+      host.endsWith(".thevaleryn.com");
+    const isVercelPreviewHost =
+      host === "valeryn.vercel.app" ||
+      /^valeryn-[a-z0-9-]+\.vercel\.app$/.test(host);
+
     if (!isProd && (host.startsWith("localhost:") || host.startsWith("127.0.0.1:"))) {
       allowed.add(`http://${host}`);
     } else if (allowed.size === 0) {
       allowed.add(`https://${host}`);
-    } else if (host.endsWith(".vercel.app") || host.includes("thevaleryn.com")) {
+    } else if (isExactValerynDomain || isVercelPreviewHost) {
       allowed.add(`https://${host}`);
     }
   }
@@ -190,13 +198,47 @@ export function isOriginAllowed(req: IncomingMessage): boolean {
 }
 
 export async function readJsonBody(
-  req: IncomingMessage,
+  req: IncomingMessage & { body?: unknown },
   maxBytes = MAX_BODY_BYTES,
 ): Promise<{ ok: true; body: unknown } | { ok: false; status: number; error: string }> {
   const declaredLen = Number(req.headers["content-length"] || 0);
   if (Number.isFinite(declaredLen) && declaredLen > maxBytes) {
     req.resume();
     return { ok: false, status: 413, error: "Request payload too large." };
+  }
+
+  // Handle runtimes (like Vercel @vercel/node) that may pre-parse req.body before handler invocation
+  if (req.body !== undefined) {
+    try {
+      if (typeof req.body === "string") {
+        if (Buffer.byteLength(req.body, "utf8") > maxBytes) {
+          return { ok: false, status: 413, error: "Request payload too large." };
+        }
+        if (!req.body.trim()) {
+          return { ok: false, status: 400, error: "Empty request body." };
+        }
+        return { ok: true, body: JSON.parse(req.body) };
+      }
+      if (Buffer.isBuffer(req.body)) {
+        if (req.body.length > maxBytes) {
+          return { ok: false, status: 413, error: "Request payload too large." };
+        }
+        const text = req.body.toString("utf8");
+        if (!text.trim()) {
+          return { ok: false, status: 400, error: "Empty request body." };
+        }
+        return { ok: true, body: JSON.parse(text) };
+      }
+      if (typeof req.body === "object" && req.body !== null) {
+        const serialized = JSON.stringify(req.body);
+        if (Buffer.byteLength(serialized, "utf8") > maxBytes) {
+          return { ok: false, status: 413, error: "Request payload too large." };
+        }
+        return { ok: true, body: req.body };
+      }
+    } catch {
+      return { ok: false, status: 400, error: "Invalid JSON payload." };
+    }
   }
 
   return new Promise((resolve) => {
@@ -313,7 +355,7 @@ export function validateInquiryPayload(raw: unknown, now = Date.now()): Validati
   if (company.length < 2 || company.length > 140) {
     return { status: "invalid", error: "Please enter your firm name (2-140 characters)." };
   }
-  if (email.length < 5 || email.length > 254 || !EMAIL_RE.test(email)) {
+  if (email.length < 5 || email.length > 254 || email.includes("..") || !EMAIL_RE.test(email)) {
     return { status: "invalid", error: "Please enter a valid email address." };
   }
   if (!ALLOWED_TOPICS.includes(topicRaw as PracticeTopic)) {

@@ -1,4 +1,4 @@
-import { escapeHtml, type ValidatedInquiry } from "./security";
+import { escapeHtml, type ValidatedInquiry } from "./security.js";
 
 export function buildPartnerConfirmationEmail(data: ValidatedInquiry, referenceId: string) {
   const firstName = escapeHtml(data.name.split(/\s+/)[0] || data.name);
@@ -58,8 +58,9 @@ export function buildPartnerConfirmationEmail(data: ValidatedInquiry, referenceI
             </td>
           </tr>
           <tr>
-            <td style="padding-top:22px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#a5a19b;">
-              Precision &bull; Partnership &bull; Progress
+            <td style="padding-top:22px;font-family:Arial,sans-serif;font-size:11px;line-height:1.6;color:#a5a19b;">
+              <div style="letter-spacing:0.22em;text-transform:uppercase;">Precision &bull; Partnership &bull; Progress</div>
+              <div style="margin-top:8px;">Direct replies: <a href="mailto:connect@thevaleryn.com" style="color:#e8d6bd;text-decoration:none;">connect@thevaleryn.com</a></div>
             </td>
           </tr>
         </table>
@@ -82,12 +83,13 @@ export function buildPartnerConfirmationEmail(data: ValidatedInquiry, referenceI
     "",
     "With strict confidentiality,",
     "VALERYN — Precision • Partnership • Progress",
+    "Direct: connect@thevaleryn.com",
   ]
     .filter(Boolean)
     .join("\n");
 
   return {
-    subject: `VALERYN — Correspondence Received (${referenceId})`,
+    subject: `Thank you for contacting VALERYN (${referenceId})`,
     html,
     text,
   };
@@ -140,7 +142,7 @@ export function buildFounderAlertEmail(
   ].join("\n");
 
   return {
-    subject: `[VALERYN] ${data.topic} — ${data.company}`,
+    subject: `New inquiry: ${data.company} (${data.topic})`,
     html,
     text,
   };

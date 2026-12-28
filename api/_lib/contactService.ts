@@ -1,8 +1,10 @@
 import {
   buildFounderAlertEmail,
   buildPartnerConfirmationEmail,
-} from "./emailTemplate";
-import { sanitizeSheetCell, type ValidatedInquiry } from "./security";
+} from "./emailTemplate.js";
+import { sanitizeSheetCell, type ValidatedInquiry } from "./security.js";
+
+const DEFAULT_FOUNDER_EMAIL = "connect@thevaleryn.com";
 
 export type DeliveryResult =
   | { ok: true; referenceId: string; mode: "live" | "dev-mock" }
@@ -24,9 +26,10 @@ async function sendViaWeb3Forms(
     signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     body: JSON.stringify({
       access_key: accessKey,
-      subject: `[VALERYN] ${data.topic} — ${data.company}`,
-      from_name: "VALERYN Partner Correspondence",
+      subject: `New inquiry: ${data.company} — ${data.topic}`,
+      from_name: "VALERYN Website",
       replyto: data.email,
+      botcheck: "",
       reference_id: meta.referenceId,
       name: data.name,
       firm: data.company,
@@ -52,14 +55,21 @@ async function sendResendEmail(
     subject: string;
     html: string;
     text: string;
+    idempotencyKey?: string;
+    headers?: Record<string, string>;
   },
 ): Promise<boolean> {
+  const reqHeaders: Record<string, string> = {
+    Authorization: `Bearer ${apiKey}`,
+    "Content-Type": "application/json",
+  };
+  if (params.idempotencyKey) {
+    reqHeaders["Idempotency-Key"] = params.idempotencyKey;
+  }
+
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
+    headers: reqHeaders,
     signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     body: JSON.stringify({
       from: params.from,
@@ -68,6 +78,7 @@ async function sendResendEmail(
       subject: params.subject,
       html: params.html,
       text: params.text,
+      headers: params.headers,
     }),
   });
   return response.ok;
@@ -112,7 +123,7 @@ export async function dispatchInquiry(
   const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
   const resendKey = process.env.RESEND_API_KEY?.trim();
   const resendFrom = process.env.RESEND_FROM_EMAIL?.trim();
-  const founderEmail = process.env.FOUNDER_NOTIFICATION_EMAIL?.trim();
+  const founderEmail = process.env.FOUNDER_NOTIFICATION_EMAIL?.trim() || DEFAULT_FOUNDER_EMAIL;
   const sheetsUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
   const sheetsSecret = process.env.GOOGLE_SHEETS_SECRET?.trim();
 
@@ -158,6 +169,10 @@ export async function dispatchInquiry(
         subject: alert.subject,
         html: alert.html,
         text: alert.text,
+        idempotencyKey: `${referenceId}-alert`,
+        headers: {
+          "X-Entity-Ref-ID": referenceId,
+        },
       }),
     );
   }
@@ -168,10 +183,15 @@ export async function dispatchInquiry(
       sendResendEmail(resendKey, {
         from: resendFrom,
         to: [data.email],
-        replyTo: founderEmail || undefined,
+        replyTo: founderEmail,
         subject: confirmation.subject,
         html: confirmation.html,
         text: confirmation.text,
+        idempotencyKey: `${referenceId}-confirm`,
+        headers: {
+          "X-Entity-Ref-ID": referenceId,
+          "Auto-Submitted": "auto-replied",
+        },
       }),
     );
   }
