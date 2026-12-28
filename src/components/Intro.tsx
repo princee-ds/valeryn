@@ -2,9 +2,9 @@ import aboutBg from "../assets/about-nyc.webp";
 import { Arrow, SectionLabel, d } from "./ui";
 
 const FIRM_PROFILES = [
-  { metric: "Solo", label: "Founder-Led Practices", note: "Sole practitioners & partner-led teams." },
-  { metric: "2–10", label: "Small CPA Firms", note: "Lean teams seeking dependable support." },
-  { metric: "11–50", label: "Mid-Sized CPA Firms", note: "Flexible capacity across engagements." },
+  { metric: "Solo", label: "Founder-Led Practices" },
+  { metric: "2–10", label: "Small CPA Firms" },
+  { metric: "11–50", label: "Mid-Sized CPA Firms" },
 ];
 
 const CONTROL_CHAIN = [
@@ -14,9 +14,9 @@ const CONTROL_CHAIN = [
 ];
 
 const PARTNER_NEEDS = [
-  { title: "Workload pressure", text: "Peak capacity without adding permanent overhead." },
-  { title: "Review bottlenecks", text: "Clean binders, tie-outs & clear open-item logs." },
-  { title: "Staffing flexibility", text: "Scale hours or scope to match engagement deadlines." },
+  "Workload pressure",
+  "Review bottlenecks",
+  "Staffing flexibility",
 ];
 
 export default function Intro() {
@@ -104,37 +104,33 @@ export default function Intro() {
           </ol>
         </div>
 
-        {/* Partner needs — airy open editorial hairline columns */}
-        <div className="io mt-9 grid gap-6 border-t border-line/75 pt-7 sm:mt-11 sm:grid-cols-3 sm:gap-8 sm:pt-8">
-          {PARTNER_NEEDS.map((need, i) => (
-            <div key={need.title} className="reveal" style={d(0.06 * i)}>
-              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-champagne">
-                {need.title}
-              </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{need.text}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Redesigned open editorial Who We Serve metrics (clean lining numerals + hairline rules) */}
-        <div className="io mt-11 border-t border-line pt-8 sm:mt-14 sm:pt-10">
-          <p className="eyebrow reveal mb-6 text-gold">Practices We Support</p>
-          <div className="grid gap-7 sm:grid-cols-3 sm:gap-8 lg:gap-12">
-            {FIRM_PROFILES.map((item, i) => (
-              <div key={item.label} className="reveal group" style={d(0.08 * i)}>
-                <div className="font-display lining-nums tabular-nums text-[2.4rem] leading-none text-champagne sm:text-[2.9rem] lg:text-[3.2rem]">
-                  {item.metric}
-                </div>
-                <div className="relative mt-4 h-px w-full bg-line/80">
-                  <span
-                    aria-hidden
-                    className="absolute inset-y-0 left-0 w-10 bg-gold/80 transition-all duration-700 ease-[var(--ease-lux)] group-hover:w-20"
-                  />
-                </div>
-                <p className="mt-4 text-sm font-medium text-ivory sm:text-[0.95rem]">{item.label}</p>
-                <p className="mt-1 text-xs leading-relaxed text-muted sm:text-[0.82rem]">{item.note}</p>
-              </div>
+        {/* Compact single-line Partner Needs + Practices We Support bar */}
+        <div className="io mt-8 space-y-6 border-t border-line/80 pt-6 sm:mt-10 sm:pt-7">
+          <div className="reveal flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted sm:gap-x-4 sm:text-[0.82rem]">
+            <span className="eyebrow mr-1 text-gold">Built to Resolve</span>
+            {PARTNER_NEEDS.map((need, idx) => (
+              <span key={need} className="inline-flex items-center gap-3 text-ivory/82 sm:gap-4">
+                {idx > 0 && <span aria-hidden className="h-1 w-1 rounded-full bg-gold/60" />}
+                <span>{need}</span>
+              </span>
             ))}
+          </div>
+
+          <div className="reveal flex flex-col gap-4 border-t border-line/65 pt-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10" style={d(0.08)}>
+            <span className="eyebrow shrink-0 text-warm">Practices We Support</span>
+            <ul className="grid flex-1 gap-3.5 sm:grid-cols-3 sm:gap-6 lg:max-w-4xl lg:gap-10">
+              {FIRM_PROFILES.map((item) => (
+                <li
+                  key={item.label}
+                  className="flex items-baseline gap-3 sm:justify-start lg:justify-end"
+                >
+                  <span className="font-display lining-nums tabular-nums w-16 shrink-0 text-[1.85rem] leading-none text-champagne sm:w-auto sm:text-[2.15rem]">
+                    {item.metric}
+                  </span>
+                  <span className="text-sm font-medium text-ivory/88">{item.label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
