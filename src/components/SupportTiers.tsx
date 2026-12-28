@@ -37,7 +37,7 @@ export default function SupportTiers() {
   return (
     <section
       id="tiers"
-      className="relative border-t border-line bg-[#0b0d0c] py-14 sm:py-20 lg:py-24"
+      className="relative border-t border-line bg-[#0b0d0c] py-10 sm:py-14 lg:py-16"
       aria-labelledby="tiers-title"
     >
       <div className="mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
@@ -66,30 +66,30 @@ export default function SupportTiers() {
           </p>
         </div>
 
-        <div className="io mt-8 grid gap-5 sm:mt-12 md:grid-cols-2 md:gap-7">
+        <div className="io mt-6 grid gap-4 sm:mt-8 md:grid-cols-2 md:gap-6">
           {TIERS.map((tier, idx) => (
             <article
               key={tier.title}
-              className="reveal flex flex-col justify-between border border-line bg-charcoal/70 p-5 transition-colors duration-500 sm:p-8 lg:p-10 lg:hover:border-champagne/40"
+              className="reveal flex flex-col justify-between border border-line bg-charcoal/70 p-5 transition-colors duration-500 sm:p-6 lg:p-7 lg:hover:border-champagne/40"
               style={d(0.08 * idx)}
             >
               <div>
                 <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-gold">
                   {tier.eyebrow}
                 </p>
-                <h3 className="font-display mt-3 text-[1.85rem] text-ivory sm:text-3xl lg:text-[2.3rem]">
+                <h3 className="font-display mt-2 text-[1.7rem] text-ivory sm:text-2xl lg:text-[2rem]">
                   {tier.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+                <p className="mt-1.5 text-sm leading-snug text-muted">
                   {tier.subtitle}
                 </p>
 
-                <ul className="mt-6 space-y-3 border-t border-line/80 pt-6">
+                <ul className="mt-4 space-y-2 border-t border-line/80 pt-4">
                   {tier.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-3 text-[0.9rem] leading-relaxed text-ivory/88">
+                    <li key={pt} className="flex items-start gap-2.5 text-[0.86rem] leading-snug text-ivory/88">
                       <span
                         aria-hidden
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 border border-gold/80 bg-gold/25"
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 border border-gold/80 bg-gold/25"
                       />
                       <span>{pt}</span>
                     </li>
@@ -97,7 +97,7 @@ export default function SupportTiers() {
                 </ul>
               </div>
 
-              <div className="mt-7 border-t border-line/80 pt-4 text-xs leading-relaxed text-muted sm:text-[0.82rem]">
+              <div className="mt-5 border-t border-line/80 pt-3 text-xs leading-relaxed text-muted">
                 <span className="font-semibold uppercase tracking-[0.14em] text-champagne">Best fit:</span>{" "}
                 {tier.fit}
               </div>
@@ -107,7 +107,7 @@ export default function SupportTiers() {
 
         {/* Flexible engagement options strip */}
         <div
-          className="reveal mt-6 flex flex-col gap-5 border border-line bg-charcoal/45 px-5 py-5 sm:mt-8 sm:px-8 sm:py-6 lg:flex-row lg:items-center lg:justify-between"
+          className="reveal mt-5 flex flex-col gap-4 border border-line bg-charcoal/45 px-5 py-4 sm:mt-6 sm:px-7 sm:py-5 lg:flex-row lg:items-center lg:justify-between"
           style={d(0.2)}
         >
           <p className="font-display text-xl text-ivory sm:text-2xl lg:shrink-0">

@@ -62,7 +62,7 @@ export default function Footer() {
   const [policy, setPolicy] = useState<keyof typeof POLICIES | null>(null);
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-charcoal pt-12 sm:pt-20 lg:pt-24" aria-label="Site footer">
+    <footer className="relative overflow-hidden border-t border-line bg-charcoal pt-10 sm:pt-14 lg:pt-16" aria-label="Site footer">
       <div className="mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-12 lg:gap-8 xl:gap-16">
           <div className="col-span-2 md:col-span-3 lg:col-span-5">
@@ -155,11 +155,11 @@ export default function Footer() {
         </div>
 
         {/* oversized wordmark */}
-        <div className="mt-10 flex justify-center sm:mt-16 lg:mt-24" aria-hidden>
-          <Wordmark className="w-full max-w-[1100px] text-champagne opacity-[0.14]" strokeWidth={1} />
+        <div className="mt-8 flex justify-center sm:mt-10 lg:mt-14" aria-hidden>
+          <Wordmark className="w-full max-w-[760px] text-champagne opacity-[0.14]" strokeWidth={1} />
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-line py-5 text-xs text-muted sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:py-8">
+        <div className="mt-6 flex flex-col gap-3 border-t border-line py-5 text-xs text-muted sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:py-6">
           <p>&copy; {new Date().getFullYear()} VALERYN. All rights reserved.</p>
           <p className="hidden text-[0.62rem] uppercase tracking-[0.35em] text-warm/80 md:block">
             Align &bull; Execute &bull; Scale

@@ -15,12 +15,10 @@ const SECTION_IDS = [
   "about",
   "services",
   "tiers",
-  "experience",
   "insights",
+  "leadership",
   "software",
   "approach",
-  "leadership",
-  "partnership",
   "contact",
 ];
 
@@ -29,12 +27,10 @@ const SECTION_TO_NAV: Record<string, string> = {
   about: "about",
   services: "services",
   tiers: "services",
-  experience: "services",
   insights: "insights",
-  software: "insights",
   leadership: "insights",
+  software: "insights",
   approach: "approach",
-  partnership: "approach",
   contact: "contact",
 };
 

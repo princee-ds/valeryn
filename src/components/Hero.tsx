@@ -129,15 +129,15 @@ export default function Hero() {
             </h1>
 
             <p
-              className={cn("reveal mt-6 max-w-xl text-[0.95rem] leading-[1.75] text-muted sm:mt-9 sm:text-lg sm:leading-[1.85]", r)}
+              className={cn("reveal mt-6 max-w-lg text-[0.95rem] leading-[1.72] text-muted sm:mt-8 sm:text-lg sm:leading-[1.8]", r)}
               style={{ "--d": "0.9s" } as React.CSSProperties}
             >
-              Audit, accounting, review, and U.S. tax execution support within your firm&rsquo;s existing systems
-              and review process &mdash; aligned to your workflow, not a one-size-fits-all staffing model.
+              Audit, accounting, and U.S. tax execution inside your firm&rsquo;s existing systems &mdash; scalable
+              capacity built around your workflow.
             </p>
 
             <div
-              className={cn("reveal mt-7 flex flex-col items-start gap-2.5 sm:mt-11 sm:flex-row sm:flex-wrap sm:items-center sm:gap-7", r)}
+              className={cn("reveal mt-7 flex flex-col items-start gap-2.5 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-7", r)}
               style={{ "--d": "1.05s" } as React.CSSProperties}
             >
               <a
@@ -145,10 +145,10 @@ export default function Hero() {
                 onClick={() => announceInterest("Dedicated Capacity")}
                 className="btn-primary"
               >
-                Discuss Your Capacity Needs <Arrow />
+                Book a call <Arrow />
               </a>
               <a href="#approach" className="btn-ghost">
-                Explore Our Approach
+                Explore our approach
               </a>
             </div>
           </div>

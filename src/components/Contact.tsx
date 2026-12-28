@@ -31,16 +31,10 @@ function validate(v: Values): Errors {
   return e;
 }
 
-const NEXT = [
-  "Share your practice focus, engagement timing, and capacity needs.",
-  "We review your note and reach out to arrange an introductory conversation.",
-  "Together, we align scope, systems, and workflow expectations.",
-];
-
 const GOVERNANCE = [
-  "Work performed inside your agreed systems & access protocols",
-  "Strict confidentiality & structured internal review layers",
-  "Your firm retains client relationships, judgment & sign-off",
+  "Work performed inside your firm\u2019s approved systems",
+  "Signed NDAs & structured internal review",
+  "No client records needed to inquire",
 ];
 
 export default function Contact() {
@@ -154,7 +148,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="grain relative isolate overflow-hidden bg-black py-14 sm:py-24 lg:py-36 xl:py-44"
+      className="grain relative isolate overflow-hidden bg-black py-12 sm:py-16 lg:py-22"
       aria-labelledby="contact-title"
     >
       {/* executive handshake backdrop + deep obsidian vignette */}
@@ -184,21 +178,22 @@ export default function Contact() {
       <div className="mx-auto grid max-w-[1500px] gap-9 px-5 sm:gap-14 sm:px-10 lg:grid-cols-12 lg:gap-10 xl:gap-12 xl:px-14">
         {/* left editorial intro */}
         <div className="io min-w-0 lg:col-span-5">
-          <SectionLabel no="06" className="reveal">
-            Contact
+          <SectionLabel no="05" className="reveal">
+            Book a Call
           </SectionLabel>
-          <h2 id="contact-title" className="font-display mt-6 text-[clamp(2.15rem,7.8vw,3.5rem)] text-ivory sm:mt-10 sm:text-[clamp(2.8rem,5.6vw,5.4rem)]">
+          <h2 id="contact-title" className="font-display mt-5 text-[clamp(2.1rem,7.4vw,3.4rem)] text-ivory sm:mt-7 sm:text-[clamp(2.6rem,5vw,4.5rem)]">
             <span className="mask-line" style={d(0.1)}>
               <span>Ready to</span>
             </span>
-            <span className="mask-line" style={d(0.22)}>
+            <span className="mask-line" style={d(0.2)}>
               <span>
                 <em className="champagne-text">Add</em> Capacity?
               </span>
             </span>
           </h2>
-          <p className="reveal mt-5 max-w-md text-[0.95rem] leading-[1.8] text-muted sm:mt-9 sm:text-lg sm:leading-[1.9]" style={d(0.35)}>
-            Discuss your service line, timing, and capacity requirements with our team.
+          <p className="reveal mt-4 max-w-sm text-[0.95rem] leading-[1.75] text-muted sm:mt-6 sm:text-base sm:leading-[1.8]" style={d(0.28)}>
+            Tell us about your practice. We&rsquo;ll align on scope, systems, and next steps &mdash;{" "}
+            <span className="italic text-champagne">your team, extended.</span>
           </p>
 
           <button
@@ -206,28 +201,19 @@ export default function Contact() {
             onClick={() => setDetailsOpen((o) => !o)}
             aria-expanded={detailsOpen}
             className="reveal mt-4 inline-flex min-h-[44px] items-center gap-2.5 border-b border-champagne/35 py-2 text-[0.66rem] font-medium uppercase tracking-[0.18em] text-champagne transition-colors hover:border-champagne lg:hidden"
-            style={d(0.4)}
+            style={d(0.32)}
           >
-            <span>{detailsOpen ? "Hide workflow & confidentiality" : "What happens next & confidentiality"}</span>
+            <span>{detailsOpen ? "Hide confidentiality note" : "Confidentiality & control"}</span>
             <span className="font-serif text-base leading-none">{detailsOpen ? "\u2212" : "+"}</span>
           </button>
 
           <div className={cn(detailsOpen ? "block" : "hidden lg:block")}>
-            <ol className={cn("reveal mt-6 max-w-md border-t border-line lg:mt-14", detailsOpen && "in")} style={d(0.15)}>
-              {NEXT.map((t, i) => (
-                <li key={t} className="flex gap-5 border-b border-line py-4 sm:gap-6 sm:py-5">
-                  <span className="font-serif tabular-nums shrink-0 text-xl italic text-champagne">0{i + 1}</span>
-                  <span className="text-[0.95rem] leading-relaxed text-ivory/85 sm:text-[0.98rem]">{t}</span>
-                </li>
-              ))}
-            </ol>
-
-            <div className={cn("reveal mt-8 max-w-md border-l border-champagne/35 pl-4 lg:mt-11", detailsOpen && "in")} style={d(0.25)}>
-              <p className="eyebrow">Control &amp; Confidentiality</p>
-              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+            <div className={cn("reveal mt-7 max-w-md border-l border-gold/45 pl-4 lg:mt-10", detailsOpen && "in")} style={d(0.2)}>
+              <p className="eyebrow text-gold">Control &amp; Confidentiality</p>
+              <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-ivory/82">
                 {GOVERNANCE.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-champagne/75" />
+                    <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold/80" />
                     <span>{item}</span>
                   </li>
                 ))}

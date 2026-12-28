@@ -40,30 +40,16 @@ const BUILT_FOR = [
   { metric: "Solo", label: "Founder-led practices", note: "Sole practitioners and partner-led teams." },
 ];
 
-const PARTNER_NEEDS = [
-  {
-    no: "01",
-    title: "Workload pressure",
-    text: "Handle peak-season execution without adding unnecessary permanent overhead.",
-  },
-  {
-    no: "02",
-    title: "Review bottlenecks",
-    text: "Receive organized workpapers, clear open-item logs, and consistent handoffs.",
-  },
-  {
-    no: "03",
-    title: "Staffing flexibility",
-    text: "Adjust hours or project scope to match deadlines and engagement complexity.",
-  },
+const CONTROL_CHAIN = [
+  { no: "01", title: "You define scope", note: "Methodology, deadlines & standards" },
+  { no: "02", title: "We execute", note: "Workpapers, schedules & open items" },
+  { no: "03", title: "You sign off", note: "Judgment & client ownership" },
 ];
 
-const INTEGRATION_PILLARS = [
-  { label: "Methodology", detail: "Performed to your technical approach and audit or tax programs." },
-  { label: "Software & Systems", detail: "Executed directly inside your firm’s existing technology stack." },
-  { label: "Templates", detail: "Structured to match your standardized binders and schedules." },
-  { label: "Instructions", detail: "Guided by your engagement scope, checklists, and conventions." },
-  { label: "Review Process", detail: "Documented and routed cleanly for partner and manager review." },
+const PARTNER_NEEDS = [
+  { title: "Workload pressure", text: "Peak capacity without permanent overhead." },
+  { title: "Review bottlenecks", text: "Clean binders & clear open-item logs." },
+  { title: "Staffing flexibility", text: "Scale hours or scope to match deadlines." },
 ];
 
 export default function Intro() {
@@ -73,7 +59,7 @@ export default function Intro() {
   return (
     <section
       id="about"
-      className="relative isolate overflow-hidden bg-black py-14 sm:py-24 lg:py-36 xl:py-48"
+      className="relative isolate overflow-hidden bg-black py-12 sm:py-16 lg:py-24"
       aria-labelledby="about-title"
     >
       {/* atmospheric skyline backdrop + directional gradient scrim */}
@@ -97,11 +83,11 @@ export default function Intro() {
       </div>
 
       <div className="mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
-        {/* PDF Page 1: subtle hairline band introducing firm profiles VALERYN serves */}
-        <div className="io mb-12 border-y border-line/80 py-6 sm:mb-16 sm:py-7 lg:mb-20">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-            <span className="eyebrow shrink-0 text-gold">Who We Are Built For</span>
-            <div className="grid flex-1 gap-5 sm:grid-cols-3 sm:gap-6 lg:gap-8">
+        {/* Compact audience strip */}
+        <div className="io mb-10 border-y border-line/80 py-4 sm:mb-12 sm:py-5 lg:mb-14">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+            <span className="eyebrow shrink-0 text-gold">Built For</span>
+            <div className="grid flex-1 gap-4 sm:grid-cols-3 sm:gap-6 lg:gap-8">
               {BUILT_FOR.map((item) => (
                 <div
                   key={item.label}
@@ -112,7 +98,7 @@ export default function Intro() {
                   </span>
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-ivory">{item.label}</p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-muted">{item.note}</p>
+                    <p className="text-xs leading-snug text-muted">{item.note}</p>
                   </div>
                 </div>
               ))}
@@ -126,20 +112,20 @@ export default function Intro() {
           </SectionLabel>
           <h2
             id="about-title"
-            className="font-display mt-7 max-w-5xl text-[clamp(2.15rem,7.8vw,3.6rem)] text-ivory sm:mt-10 sm:text-[clamp(2.7rem,6.2vw,6rem)]"
+            className="font-display mt-5 max-w-4xl text-[clamp(2.1rem,7vw,3.3rem)] text-ivory sm:mt-7 sm:text-[clamp(2.5rem,5vw,4.5rem)]"
           >
             <span className="mask-line" style={d(0.1)}>
               <span>Built Around the Way</span>
             </span>
-            <span className="mask-line" style={d(0.22)}>
+            <span className="mask-line" style={d(0.2)}>
               <span>
-                <em className="champagne-text">CPA Firms</em> Work.
+                <em className="champagne-text">CPA Firms</em> Actually Operate.
               </span>
             </span>
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-10 sm:mt-14 lg:mt-20 lg:grid-cols-12 lg:gap-10 xl:mt-24">
+        <div className="mt-8 grid gap-9 sm:mt-11 lg:mt-14 lg:grid-cols-12 lg:items-center lg:gap-10">
           {/* Option A: Kinetic Architectural Pillars */}
           <div className="min-w-0 lg:col-span-5">
             <div className="reveal relative mx-auto max-w-md lg:mx-0 lg:max-w-none">
@@ -278,68 +264,52 @@ export default function Intro() {
             </div>
           </div>
 
-          {/* copy */}
-          <div className="flex min-w-0 flex-col justify-end lg:col-span-6 lg:col-start-7 lg:pb-6">
+          {/* Crisp scannable positioning + control chain + partner needs */}
+          <div className="flex min-w-0 flex-col justify-center lg:col-span-6 lg:col-start-7">
             <div className="reveal" style={d(0.1)}>
-              <p className="font-display text-[1.45rem] leading-[1.35] text-ivory sm:text-2xl lg:text-[1.75rem] xl:text-[2rem]">
-                VALERYN operates as an{" "}
-                <em className="text-champagne">extended delivery partner</em> for U.S. CPA firms — executing
-                defined audit, accounting, and tax work so partners and managers can focus on review, judgment,
-                and client relationships.
-              </p>
-              <p className="mt-4 border-l-2 border-gold/55 pl-4 text-sm leading-relaxed text-ivory/80">
-                <strong className="font-medium text-ivory">Our core role: Execution support.</strong> We prepare
-                assigned work; your firm directs the approach, reviews the file, and owns all final decisions.{" "}
-                <span className="italic text-champagne">Your clients remain your clients.</span>
+              <p className="font-display text-[1.45rem] leading-[1.35] text-ivory sm:text-[1.75rem] xl:text-[2rem]">
+                An <em className="text-champagne">extended offshore delivery partner</em> for U.S. CPA firms.
+                We execute inside your systems — <span className="text-ivory/80">your clients remain yours.</span>
               </p>
             </div>
-            <div className="reveal mt-7 border-t border-line pt-6 sm:mt-10 sm:pt-8" style={d(0.2)}>
-              <p className="eyebrow mb-4">Aligned Inside Your Existing Firm Environment</p>
-              <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2 sm:gap-y-4">
-                {INTEGRATION_PILLARS.map((item) => (
-                  <div key={item.label} className="border-b border-line/70 pb-2.5 last:sm:col-span-2 sm:pb-3">
-                    <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
-                      {item.label}
-                    </dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-muted">{item.detail}</dd>
-                  </div>
+
+            {/* 3-step firm-stays-in-control chain */}
+            <div className="reveal mt-7 border-t border-line pt-6 sm:mt-8 sm:pt-7" style={d(0.16)}>
+              <p className="eyebrow mb-4 text-gold">One Team · Your Firm Stays in Control</p>
+              <ol className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+                {CONTROL_CHAIN.map((step) => (
+                  <li key={step.no} className="border border-line/80 bg-charcoal/60 p-4">
+                    <span className="font-serif text-xs italic text-gold tabular-nums">{step.no}</span>
+                    <p className="mt-1 text-sm font-medium text-ivory">{step.title}</p>
+                    <p className="mt-1 text-xs leading-snug text-muted">{step.note}</p>
+                  </li>
                 ))}
-              </dl>
+              </ol>
             </div>
-            <div className="reveal mt-8 sm:mt-10" style={d(0.3)}>
-              <a href="#approach" className="link-line">
-                See how we work
+
+            {/* 3 compact partner needs */}
+            <div className="reveal mt-6 grid gap-4 border-t border-line/80 pt-5 sm:mt-7 sm:grid-cols-3 sm:gap-5" style={d(0.22)}>
+              {PARTNER_NEEDS.map((need) => (
+                <div key={need.title}>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-champagne">{need.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">{need.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="reveal mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line/70 pt-5 sm:mt-7" style={d(0.28)}>
+              <p className="text-xs leading-relaxed text-muted">
+                <span className="font-semibold text-gold">Priority:</span> Not-for-profit &middot;{" "}
+                <span className="text-ivory/80">EBP, Real Estate &amp; Privately Held</span>
+              </p>
+              <a href="#approach" className="link-line shrink-0">
+                How we work
                 <svg className="arrow" width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden>
                   <path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" />
                 </svg>
               </a>
             </div>
           </div>
-        </div>
-
-        {/* PDF Page 2: Partner Needs + Primary Focus summary */}
-        <div className="io mt-12 border-t border-line pt-8 sm:mt-16 sm:pt-10 lg:mt-20">
-          <div className="grid gap-5 sm:grid-cols-3 sm:gap-6 lg:gap-8">
-            {PARTNER_NEEDS.map((need, idx) => (
-              <div
-                key={need.no}
-                className="reveal border border-line/80 bg-charcoal/55 p-5 transition-colors duration-500 sm:p-6 lg:hover:border-champagne/40"
-                style={d(0.08 * idx)}
-              >
-                <span className="font-serif text-sm italic text-gold tabular-nums">{need.no}</span>
-                <h3 className="font-display mt-2 text-xl text-ivory sm:text-2xl">{need.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{need.text}</p>
-              </div>
-            ))}
-          </div>
-          <p className="reveal mt-5 border border-line/70 bg-charcoal/40 px-4 py-3.5 text-sm leading-relaxed text-muted sm:px-6" style={d(0.24)}>
-            <span className="font-semibold text-gold">Our focus:</span> Audit, review &amp; compilation, U.S. tax
-            preparation, and accounting support.{" "}
-            <span className="text-ivory/80">
-              Not-for-profit expertise is a priority; EBP, real estate, and privately held engagements are
-              additional scope areas.
-            </span>
-          </p>
         </div>
       </div>
     </section>

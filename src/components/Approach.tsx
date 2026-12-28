@@ -30,27 +30,29 @@ export default function Approach() {
   const progressPct = activeStep === null ? 0 : ((activeStep + 1) / STEPS.length) * 100;
 
   return (
-    <section id="approach" className="relative overflow-hidden bg-charcoal py-14 sm:py-24 lg:py-36 xl:py-44" aria-labelledby="approach-title">
+    <section id="approach" className="relative overflow-hidden border-t border-line bg-charcoal py-12 sm:py-16 lg:py-22" aria-labelledby="approach-title">
       <div className="mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
-        <div className="io">
-          <SectionLabel no="05" className="reveal">
-            How We Work
-          </SectionLabel>
-          <h2 id="approach-title" className="font-display mt-6 max-w-5xl text-[clamp(2.1rem,7.5vw,3.4rem)] text-ivory sm:mt-10 sm:text-[clamp(2.6rem,5.8vw,5.6rem)]">
-            <span className="mask-line" style={d(0.1)}>
-              <span>Aligned to Your Process.</span>
-            </span>
-            <span className="mask-line" style={d(0.22)}>
-              <span>
-                Focused on <em className="champagne-text">Your Outcomes.</em>
+        <div className="io grid gap-4 sm:gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="min-w-0 lg:col-span-8">
+            <SectionLabel no="04" className="reveal">
+              How We Work
+            </SectionLabel>
+            <h2 id="approach-title" className="font-display mt-5 max-w-4xl text-[clamp(2rem,7vw,3.3rem)] text-ivory sm:mt-6 sm:text-[clamp(2.5rem,4.8vw,4.3rem)]">
+              <span className="mask-line" style={d(0.1)}>
+                <span>
+                  Getting started is <em className="champagne-text">simple.</em>
+                </span>
               </span>
-            </span>
-          </h2>
+            </h2>
+          </div>
+          <p className="reveal max-w-sm text-[0.92rem] leading-relaxed text-muted sm:text-[0.95rem] lg:col-span-4 lg:justify-self-end" style={d(0.2)}>
+            One discussion, a clearly defined scope, and onboarding built around your firm.
+          </p>
         </div>
 
         {/* timeline */}
         <div
-          className="io group/io relative mt-10 sm:mt-16 lg:mt-28"
+          className="io group/io relative mt-8 sm:mt-12 lg:mt-14"
           onMouseLeave={() => setActiveStep(null)}
         >
           {/* horizontal rail (desktop 5-col at xl+) */}
@@ -139,8 +141,8 @@ export default function Approach() {
 
         {/* PDF Page 7: focused starting scope CTA banner harmonized to dark champagne theme */}
         <div
-          className="reveal mt-12 flex flex-col gap-6 border border-gold/30 bg-gradient-to-r from-[#191611] via-[#151715] to-[#121514] p-6 sm:mt-16 sm:p-9 lg:mt-20 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-10"
-          style={d(0.2)}
+          className="reveal mt-10 flex flex-col gap-5 border border-gold/30 bg-gradient-to-r from-[#191611] via-[#151715] to-[#121514] p-5 sm:mt-12 sm:p-7 lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:py-7"
+          style={d(0.18)}
         >
           <div className="min-w-0 max-w-2xl">
             <p className="eyebrow text-gold">Let&rsquo;s Talk About Your Capacity Needs</p>

@@ -4,12 +4,9 @@ import Hero from "./components/Hero";
 import Intro from "./components/Intro";
 import Services from "./components/Services";
 import SupportTiers from "./components/SupportTiers";
-import Experience from "./components/Experience";
 import Why from "./components/Why";
 import SoftwareStack from "./components/SoftwareStack";
 import Approach from "./components/Approach";
-import Founder from "./components/Founder";
-import Partnership from "./components/Partnership";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import { useLenis, useRevealObserver } from "./hooks";
@@ -31,12 +28,9 @@ export default function App() {
         <Intro />
         <Services />
         <SupportTiers />
-        <Experience />
         <Why />
         <SoftwareStack />
         <Approach />
-        <Founder />
-        <Partnership />
         <Contact />
       </main>
       <Footer />
