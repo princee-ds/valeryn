@@ -1,26 +1,94 @@
 import { d } from "./ui";
 
-const PLATFORMS = [
+type PlatformItem = {
+  name: string;
+  logo: string;
+  /** Official parent suite logo displayed cleanly above the product name */
+  parentSuite?: boolean;
+  /** Darken white-alpha PNG logo cleanly on warm-ivory plaques */
+  darken?: boolean;
+  /** Optional suffix displayed next to the logo mark (e.g. "Professional") */
+  suffix?: string;
+  /** Subtle per-logo max-height tuning for optical balance */
+  maxH?: string;
+  logoClass?: string;
+};
+
+type PlatformGroup = {
+  category: string;
+  items: PlatformItem[];
+};
+
+const PLATFORMS: PlatformGroup[] = [
   {
     category: "Audit",
-    items: ["Caseware", "CCH ProSystem fx Engagement"],
+    items: [
+      { name: "Caseware", logo: "/logos/caseware.svg", maxH: "max-h-[19px]" },
+      {
+        name: "CCH ProSystem fx Engagement",
+        logo: "/logos/wolters-kluwer.svg",
+        parentSuite: true,
+        maxH: "max-h-[16px]",
+      },
+    ],
   },
   {
     category: "Accounting",
-    items: ["QuickBooks", "Xero", "Restaurant365", "Sage"],
+    items: [
+      { name: "QuickBooks", logo: "/logos/quickbooks.svg", maxH: "max-h-[30px]" },
+      { name: "Xero", logo: "/logos/xero.svg", maxH: "max-h-[32px]" },
+      { name: "Restaurant365", logo: "/logos/restaurant365.png", maxH: "max-h-[18px]" },
+      { name: "Sage", logo: "/logos/sage.svg", maxH: "max-h-[26px]" },
+    ],
   },
   {
     category: "Tax",
     items: [
-      "CCH Axcess Tax",
-      "UltraTax CS",
-      "ProConnect Tax",
-      "Lacerte Tax",
-      "Drake Tax",
-      "ProSeries Tax",
-      "MyTAXPrepOffice",
-      "TaxWise",
-      "TaxAct Professional",
+      {
+        name: "CCH Axcess Tax",
+        logo: "/logos/wolters-kluwer.svg",
+        parentSuite: true,
+        maxH: "max-h-[16px]",
+      },
+      {
+        name: "UltraTax CS",
+        logo: "/logos/thomson-reuters.svg",
+        parentSuite: true,
+        maxH: "max-h-[16px]",
+      },
+      {
+        name: "ProConnect Tax",
+        logo: "/logos/intuit.svg",
+        parentSuite: true,
+        maxH: "max-h-[13px]",
+      },
+      {
+        name: "Lacerte Tax",
+        logo: "/logos/intuit.svg",
+        parentSuite: true,
+        maxH: "max-h-[13px]",
+      },
+      { name: "Drake Tax", logo: "/logos/drake.png", maxH: "max-h-[17px]" },
+      {
+        name: "ProSeries Tax",
+        logo: "/logos/intuit.svg",
+        parentSuite: true,
+        maxH: "max-h-[13px]",
+      },
+      { name: "MyTAXPrepOffice", logo: "/logos/mytaxprepoffice.png", maxH: "max-h-[34px]" },
+      {
+        name: "TaxWise",
+        logo: "/logos/wolters-kluwer.svg",
+        parentSuite: true,
+        maxH: "max-h-[16px]",
+      },
+      {
+        name: "TaxAct Professional",
+        logo: "/logos/taxact-white.png",
+        darken: true,
+        suffix: "Professional",
+        maxH: "max-h-[18px]",
+      },
     ],
   },
 ];
@@ -29,11 +97,11 @@ export default function SoftwareStack() {
   return (
     <section
       id="software"
-      className="relative border-t border-line bg-[#0b0d0c] py-10 sm:py-12 lg:py-14"
+      className="relative border-t border-line bg-[#0b0d0c] py-12 sm:py-16 lg:py-20"
       aria-labelledby="software-title"
     >
       <div className="mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
-        <div className="io grid gap-5 sm:gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="io grid gap-4 sm:gap-6 lg:grid-cols-12 lg:items-end">
           <div className="min-w-0 lg:col-span-7">
             <p className="eyebrow reveal inline-flex items-center gap-3 sm:gap-4">
               <span className="h-px w-8 shrink-0 bg-gold/75 sm:w-10" />
@@ -41,7 +109,7 @@ export default function SoftwareStack() {
             </p>
             <h2
               id="software-title"
-              className="font-display mt-5 text-[clamp(2rem,6.8vw,3.1rem)] text-ivory sm:mt-7 sm:text-[clamp(2.4rem,4.4vw,4rem)]"
+              className="font-display mt-5 text-[clamp(2rem,6.8vw,3.1rem)] text-ivory sm:mt-6 sm:text-[clamp(2.4rem,4.4vw,4rem)]"
             >
               <span className="mask-line" style={d(0.1)}>
                 <span>
@@ -51,30 +119,66 @@ export default function SoftwareStack() {
             </h2>
           </div>
           <p
-            className="reveal max-w-md text-[0.95rem] leading-relaxed text-muted sm:text-base lg:col-span-5 lg:justify-self-end"
-            style={d(0.22)}
+            className="reveal max-w-md text-[0.92rem] leading-relaxed text-muted sm:text-[0.95rem] lg:col-span-5 lg:justify-self-end"
+            style={d(0.2)}
           >
             We work inside your firm&rsquo;s approved platforms and match software familiarity directly to your engagement.
           </p>
         </div>
 
-        <div className="io mt-6 space-y-4 border-t border-line pt-6 sm:mt-8 sm:space-y-5 sm:pt-7">
+        <div className="io mt-7 space-y-5 border-t border-line pt-7 sm:mt-9 sm:space-y-6 sm:pt-8">
           {PLATFORMS.map((group, idx) => (
             <div
               key={group.category}
-              className="reveal grid gap-2.5 border-b border-line/70 pb-4 last:border-b-0 last:pb-0 sm:grid-cols-12 sm:items-center sm:gap-5 sm:pb-5"
+              className="reveal grid gap-3 border-b border-line/70 pb-5 last:border-b-0 last:pb-0 sm:grid-cols-12 sm:items-center sm:gap-5 sm:pb-6"
               style={d(0.06 * idx)}
             >
               <h3 className="text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-gold sm:col-span-2">
                 {group.category}
               </h3>
-              <ul className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:col-span-10 sm:grid-cols-3 sm:gap-2.5 lg:grid-cols-4 xl:grid-cols-5">
-                {group.items.map((name) => (
+              <ul className="grid grid-cols-2 gap-2.5 sm:col-span-10 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5">
+                {group.items.map((item) => (
                   <li
-                    key={name}
-                    className="flex min-h-[44px] items-center justify-center break-words border border-line/85 bg-charcoal/65 px-2.5 py-2 text-center text-[0.78rem] font-medium leading-snug text-ivory/88 transition-colors duration-400 sm:min-h-[46px] sm:px-3 sm:text-[0.82rem] lg:hover:border-champagne/45 lg:hover:text-champagne"
+                    key={item.name}
+                    className="group flex min-h-[76px] flex-col items-center justify-center gap-1 rounded-[2px] border border-champagne/25 bg-[#f6f3ec] px-3 py-2.5 text-center shadow-[0_6px_24px_-16px_rgba(0,0,0,0.8)] transition-all duration-300 sm:min-h-[82px] sm:px-3.5 lg:hover:-translate-y-0.5 lg:hover:border-gold lg:hover:bg-white"
                   >
-                    {name}
+                    {item.parentSuite ? (
+                      <>
+                        <img
+                          src={item.logo}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          decoding="async"
+                          className={`w-auto max-w-[82%] object-contain opacity-90 ${item.maxH ?? "max-h-[16px]"}`}
+                        />
+                        <span className="text-[0.74rem] font-semibold leading-tight tracking-[-0.01em] text-[#141817] sm:text-[0.78rem]">
+                          {item.name}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <div className="flex min-h-[34px] w-full items-center justify-center gap-1.5">
+                          <img
+                            src={item.logo}
+                            alt={item.name}
+                            loading="lazy"
+                            decoding="async"
+                            className={`w-auto max-w-full object-contain ${item.maxH ?? "max-h-[28px]"} ${
+                              item.darken ? "brightness-0 opacity-90" : ""
+                            } ${item.logoClass ?? ""}`}
+                          />
+                          {item.suffix && (
+                            <span className="hidden text-[0.68rem] font-medium tracking-tight text-[#434645] sm:inline">
+                              {item.suffix}
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-[0.64rem] font-medium tracking-[0.02em] text-[#555755]">
+                          {item.name}
+                        </span>
+                      </>
+                    )}
                   </li>
                 ))}
               </ul>
