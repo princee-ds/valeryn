@@ -5,20 +5,20 @@ import { cn } from "../utils/cn";
 
 const POINTS = [
   {
-    title: "Reviewer-Ready Execution",
-    text: "Work is prepared to agreed formats and review expectations — arriving documented, cross-referenced, and ready for partner or manager review.",
+    title: "CA-Led Audit Knowledge",
+    text: "A founder who understands engagement cycles, workpaper standards, and the day-to-day pressures of small and mid-sized CPA practices.",
   },
   {
-    title: "Your Methodology, Not Ours",
-    text: "VALERYN aligns to your firm\u2019s templates, software, instructions, and workflow rather than asking your team to adapt to an outside process.",
+    title: "Internal Quality Checks",
+    text: "Defined workpaper standards, open-item tracking, and internal review feedback completed before submission to your firm.",
   },
   {
-    title: "Experienced Execution",
-    text: "Support extends beyond basic data entry into core audit, review, compilation, and US tax engagement work.",
+    title: "Confidentiality & Controlled Access",
+    text: "Employee confidentiality agreements, approved systems, and documented IT security procedures keeping client information protected.",
   },
   {
-    title: "Flexible Capacity",
-    text: "Start with a defined engagement scope and scale to a dedicated professional or team as your practice demand grows.",
+    title: "Working in Your Workflow",
+    text: "Professionals operate inside your firm\u2019s approved software, templates, and communication channels rather than an outside process.",
   },
 ];
 

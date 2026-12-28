@@ -1,13 +1,28 @@
 import { useState } from "react";
-import { SectionLabel, d } from "./ui";
+import { Arrow, SectionLabel, announceInterest, d } from "./ui";
 import { cn } from "../utils/cn";
 
 const STEPS = [
-  { no: "01", title: "Scope", text: "Define service, engagement volume, timing, and responsibilities." },
-  { no: "02", title: "Align", text: "Align software, templates, methodology, and review points." },
-  { no: "03", title: "Execute", text: "Perform and document assigned work within your firm\u2019s workflow." },
-  { no: "04", title: "Review", text: "Route completed work through agreed internal and CPA-firm review." },
-  { no: "05", title: "Scale", text: "Refine the workflow and expand capacity as practice demand grows." },
+  {
+    no: "01",
+    title: "Discovery call",
+    text: "A Zoom discussion about services, workload, timelines, and your preferred software.",
+  },
+  {
+    no: "02",
+    title: "Tailored proposal",
+    text: "We suggest the experience level, FTE, hourly, or project model, and corresponding pricing.",
+  },
+  {
+    no: "03",
+    title: "Agreement & onboarding",
+    text: "We agree scope, sign the contract, set up approved access, and align on review procedures.",
+  },
+  {
+    no: "04",
+    title: "Delivery & billing",
+    text: "Assigned work, regular updates, review feedback, and monthly invoicing under agreed terms.",
+  },
 ];
 
 export default function Approach() {
@@ -59,7 +74,7 @@ export default function Approach() {
             <div className="draw-y h-full w-full bg-champagne/70" style={d(0.2)} />
           </div>
 
-          <ol className="grid md:grid-cols-2 md:gap-x-10 md:gap-y-12 lg:grid-cols-3 xl:grid-cols-5 xl:gap-8">
+          <ol className="grid md:grid-cols-2 md:gap-x-10 md:gap-y-12 xl:grid-cols-4 xl:gap-8">
             {STEPS.map((s, i) => {
               const isHighlighted = activeStep !== null && i <= activeStep;
               const isFocused = activeStep === i;
@@ -70,7 +85,6 @@ export default function Approach() {
                   onClick={() => setActiveStep(i)}
                   className={cn(
                     "group relative min-w-0 pb-7 pl-8 last:pb-0 md:border-t md:border-line md:pb-0 md:pl-0 md:pt-9 xl:border-t-0 xl:pt-14",
-                    i === STEPS.length - 1 && "md:col-span-2 lg:col-span-1",
                   )}
                 >
                   {/* node */}
@@ -112,10 +126,7 @@ export default function Approach() {
                       )}
                     />
                     <p
-                      className={cn(
-                        "mt-3.5 text-[0.92rem] leading-[1.75] text-muted sm:mt-6 sm:text-[0.95rem] sm:leading-[1.85]",
-                        i === STEPS.length - 1 ? "max-w-[16rem] md:max-w-md xl:max-w-[16rem]" : "max-w-[16rem]",
-                      )}
+                      className="mt-3.5 max-w-[19rem] text-[0.92rem] leading-[1.75] text-muted sm:mt-6 sm:text-[0.95rem] sm:leading-[1.85]"
                     >
                       {s.text}
                     </p>
@@ -124,6 +135,32 @@ export default function Approach() {
               );
             })}
           </ol>
+        </div>
+
+        {/* PDF Page 7: focused starting scope CTA banner harmonized to dark champagne theme */}
+        <div
+          className="reveal mt-12 flex flex-col gap-6 border border-gold/30 bg-gradient-to-r from-[#191611] via-[#151715] to-[#121514] p-6 sm:mt-16 sm:p-9 lg:mt-20 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-10"
+          style={d(0.2)}
+        >
+          <div className="min-w-0 max-w-2xl">
+            <p className="eyebrow text-gold">Let&rsquo;s Talk About Your Capacity Needs</p>
+            <h3 className="font-display mt-2.5 text-[1.75rem] leading-[1.12] text-ivory sm:text-3xl lg:text-[2.35rem]">
+              Explore a focused <em className="champagne-text">starting scope.</em>
+            </h3>
+            <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+              Start with one clearly scoped workstream. We align on timing, deliverables, and review before work begins.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-col items-start gap-2 lg:items-end">
+            <a
+              href="#contact"
+              onClick={() => announceInterest("Dedicated Capacity")}
+              className="btn-primary w-full justify-center sm:w-auto"
+            >
+              Book an Introductory Call <Arrow />
+            </a>
+            <p className="text-xs text-muted">No client records needed to inquire.</p>
+          </div>
         </div>
       </div>
     </section>

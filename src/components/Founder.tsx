@@ -104,7 +104,7 @@ export default function Founder() {
                     Operational Focus
                   </span>
                   <span className="mt-1.5 block text-sm text-ivory/85">
-                    Team leadership, standardized workpapers &amp; delivery processes
+                    Founder oversight of service delivery &amp; internal quality before CPA firm review
                   </span>
                 </div>
               </div>
