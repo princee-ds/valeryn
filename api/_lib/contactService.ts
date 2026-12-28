@@ -32,6 +32,7 @@ async function sendViaWeb3Forms(
       firm: data.company,
       email: data.email,
       practice_focus: data.topic,
+      start_timeframe: data.timeframe || "(Not specified)",
       message: data.message || "(No optional note provided)",
       submitted_at_utc: meta.receivedAt,
     }),
@@ -93,6 +94,7 @@ async function logToGoogleSheets(
       firm: sanitizeSheetCell(data.company),
       email: sanitizeSheetCell(data.email),
       topic: sanitizeSheetCell(data.topic),
+      timeframe: sanitizeSheetCell(data.timeframe || ""),
       message: sanitizeSheetCell(data.message),
       status: "New",
     }),
@@ -128,6 +130,7 @@ export async function dispatchInquiry(
         receivedAt,
         firm: data.company,
         topic: data.topic,
+        timeframe: data.timeframe || "(Not specified)",
       });
       return { ok: true, referenceId, mode: "dev-mock" };
     }

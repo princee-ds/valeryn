@@ -14,6 +14,13 @@ const TOPICS = [
   "Dedicated Capacity",
 ] as const;
 
+const TIMEFRAMES = [
+  "Immediate",
+  "Within 30 days",
+  "Next busy season",
+  "Just exploring",
+] as const;
+
 function validate(v: Values): Errors {
   const e: Errors = {};
   if (v.name.trim().length < 2) e.name = "Please enter your full name.";
@@ -39,6 +46,7 @@ const GOVERNANCE = [
 export default function Contact() {
   const [values, setValues] = useState<Values>({ name: "", email: "", company: "", message: "" });
   const [topic, setTopic] = useState<string>("Audit & Assurance");
+  const [timeframe, setTimeframe] = useState<string>("");
   const [errors, setErrors] = useState<Errors>({});
   const [submittedOnce, setSubmittedOnce] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
@@ -103,6 +111,7 @@ export default function Contact() {
           company: values.company,
           email: values.email,
           topic,
+          timeframe,
           message: values.message,
           website,
           startedAt: startedAtRef.current,
@@ -131,6 +140,7 @@ export default function Contact() {
 
   const reset = () => {
     setValues({ name: "", email: "", company: "", message: "" });
+    setTimeframe("");
     if (messageRef.current) messageRef.current.style.height = "";
     setErrors({});
     setSubmittedOnce(false);
@@ -417,10 +427,45 @@ export default function Contact() {
 
                   <div className="sm:col-span-2">
                     <label
+                      htmlFor="f-timeframe"
+                      className="block text-xs font-medium uppercase tracking-[0.2em] text-champagne/85"
+                    >
+                      05 &middot; Start Timeframe{" "}
+                      <span className="normal-case tracking-normal text-ivory/60">(optional)</span>
+                    </label>
+                    <div className="folio-field mt-1">
+                      <select
+                        id="f-timeframe"
+                        name="timeframe"
+                        value={timeframe}
+                        onChange={(e) => setTimeframe(e.target.value)}
+                        className="folio-input min-h-[44px] cursor-pointer appearance-none bg-transparent pr-8"
+                        style={{
+                          backgroundImage:
+                            "linear-gradient(45deg, transparent 50%, #c8ae8a 50%), linear-gradient(135deg, #c8ae8a 50%, transparent 50%)",
+                          backgroundPosition: "calc(100% - 14px) 55%, calc(100% - 9px) 55%",
+                          backgroundSize: "5px 5px, 5px 5px",
+                          backgroundRepeat: "no-repeat",
+                        }}
+                      >
+                        <option value="" className="bg-[#0d0c0a] text-muted">
+                          Select timeframe...
+                        </option>
+                        {TIMEFRAMES.map((tf) => (
+                          <option key={tf} value={tf} className="bg-[#0d0c0a] text-ivory">
+                            {tf}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label
                       htmlFor="f-message"
                       className="block text-xs font-medium uppercase tracking-[0.2em] text-champagne/85"
                     >
-                      05 &middot; Brief Note <span className="normal-case tracking-normal text-ivory/60">(optional)</span>
+                      06 &middot; Brief Note <span className="normal-case tracking-normal text-ivory/60">(optional)</span>
                     </label>
                     <div className="folio-field mt-1">
                       <textarea
@@ -450,12 +495,17 @@ export default function Contact() {
                     disabled={status === "sending"}
                     className="btn-primary justify-center disabled:cursor-wait disabled:opacity-70"
                   >
-                    {status === "sending" ? "Sending\u2026" : "Start a Conversation"}
+                    {status === "sending" ? "Sending\u2026" : "Request an Introductory Call"}
                     {status !== "sending" && <Arrow />}
                   </button>
-                  <p className="font-serif text-base italic text-ivory/70">
-                    With strict confidentiality.
-                  </p>
+                  <div className="text-left sm:text-right lg:text-left xl:text-right">
+                    <p className="font-serif text-base italic text-ivory/70">
+                      With strict confidentiality.
+                    </p>
+                    <p className="mt-0.5 text-xs text-muted">
+                      No client records needed to inquire.
+                    </p>
+                  </div>
                 </div>
               </form>
             )}
