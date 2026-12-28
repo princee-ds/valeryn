@@ -122,7 +122,7 @@ export default function Intro() {
 
         <div className="io">
           <SectionLabel no="01" className="reveal">
-            About VALERYN
+            Who We Are
           </SectionLabel>
           <h2
             id="about-title"

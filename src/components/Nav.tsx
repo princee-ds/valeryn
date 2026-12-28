@@ -4,21 +4,47 @@ import { setScrollLocked, useActiveSection, useFocusTrap, useScrollState } from 
 import { cn } from "../utils/cn";
 
 export const NAV_ITEMS = [
-  { label: "Home", href: "#home", id: "home" },
-  { label: "Model", href: "#about", id: "about" },
-  { label: "Services", href: "#services", id: "services" },
-  { label: "Experience", href: "#experience", id: "experience" },
-  { label: "Process", href: "#approach", id: "approach" },
-  { label: "Contact", href: "#contact", id: "contact" },
+  { label: "Who we are", href: "#about", id: "about" },
+  { label: "What we do", href: "#services", id: "services" },
+  { label: "Why choose us", href: "#insights", id: "insights" },
+  { label: "How we work", href: "#approach", id: "approach" },
 ];
 
-const SECTION_IDS = ["home", "about", "services", "experience", "approach", "contact"];
+const SECTION_IDS = [
+  "home",
+  "about",
+  "services",
+  "tiers",
+  "experience",
+  "insights",
+  "software",
+  "approach",
+  "leadership",
+  "partnership",
+  "contact",
+];
+
+const SECTION_TO_NAV: Record<string, string> = {
+  home: "",
+  about: "about",
+  services: "services",
+  tiers: "services",
+  experience: "services",
+  insights: "insights",
+  software: "insights",
+  leadership: "insights",
+  approach: "approach",
+  partnership: "approach",
+  contact: "contact",
+};
 
 export default function Nav() {
   const headerRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const { scrolled } = useScrollState(progressRef);
-  const active = useActiveSection(SECTION_IDS);
+  const activeSection = useActiveSection(SECTION_IDS);
+  const active = SECTION_TO_NAV[activeSection] ?? "";
+  const isContactActive = active === "contact";
   const [open, setOpen] = useState(false);
   const closeMenu = useCallback(() => setOpen(false), []);
 
@@ -57,7 +83,7 @@ export default function Nav() {
           <Logo />
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-9 2xl:gap-11">
+        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex xl:gap-10 2xl:gap-12">
           {NAV_ITEMS.map((n) => (
             <a key={n.id} href={n.href} className="nav-link" data-active={active === n.id}>
               {n.label}
@@ -68,9 +94,15 @@ export default function Nav() {
         <div className="flex shrink-0 items-center gap-3 sm:gap-4">
           <a
             href="#contact"
-            className="hidden whitespace-nowrap border border-champagne/40 bg-champagne/[0.04] px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-champagne transition-all duration-500 hover:border-champagne hover:bg-champagne hover:text-black sm:inline-flex sm:min-h-[44px] sm:items-center xl:px-5 xl:py-2.5 xl:text-[0.68rem] xl:tracking-[0.22em]"
+            aria-current={isContactActive ? "true" : undefined}
+            className={cn(
+              "hidden whitespace-nowrap border px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.2em] transition-all duration-500 sm:inline-flex sm:min-h-[44px] sm:items-center xl:px-5 xl:py-2.5 xl:text-[0.68rem] xl:tracking-[0.22em]",
+              isContactActive
+                ? "border-gold bg-gold/20 text-ivory hover:bg-champagne hover:text-black"
+                : "border-champagne/55 bg-champagne/[0.08] text-champagne hover:border-champagne hover:bg-champagne hover:text-black",
+            )}
           >
-            Let&rsquo;s Talk
+            Book a call
           </a>
           <button
             type="button"
@@ -143,7 +175,7 @@ export default function Nav() {
             <span className="text-warm">Audit &middot; Review &middot; Tax</span>
           </div>
           <a href="#contact" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="btn-primary justify-center">
-            Let&rsquo;s Talk
+            Book a call
           </a>
           <p className="eyebrow text-center">Precision &bull; Partnership &bull; Progress</p>
         </div>

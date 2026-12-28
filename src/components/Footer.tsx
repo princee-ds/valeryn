@@ -4,13 +4,11 @@ import { setScrollLocked, useFocusTrap } from "../hooks";
 import { announceInterest } from "./ui";
 
 const NAV = [
-  { label: "Home", href: "#home" },
-  { label: "Business Model", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Experience", href: "#experience" },
-  { label: "How We Work", href: "#approach" },
-  { label: "Partnership", href: "#partnership" },
-  { label: "Contact", href: "#contact" },
+  { label: "Who we are", href: "#about" },
+  { label: "What we do", href: "#services" },
+  { label: "Why choose us", href: "#insights" },
+  { label: "How we work", href: "#approach" },
+  { label: "Book a call", href: "#contact" },
 ];
 
 const POLICIES = {
@@ -123,7 +121,7 @@ export default function Footer() {
                   onClick={() => announceInterest("US Tax")}
                   className="inline-flex min-h-[44px] min-w-[44px] items-center text-sm text-ivory/80 transition-colors duration-500 hover:text-champagne lg:min-h-0 lg:min-w-0"
                 >
-                  US Tax
+                  U.S. Tax &amp; Accounting
                 </a>
               </li>
             </ul>
@@ -149,7 +147,7 @@ export default function Footer() {
                   href="#contact"
                   className="inline-flex min-h-[44px] items-center text-champagne transition-colors duration-500 hover:text-ivory lg:mt-1 lg:min-h-0"
                 >
-                  Start a Conversation
+                  Book a call
                 </a>
               </li>
             </ul>

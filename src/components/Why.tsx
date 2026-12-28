@@ -81,7 +81,7 @@ export default function Why() {
             <div className="lg:sticky lg:top-32">
               <div className="io">
                 <SectionLabel no="04" className="reveal">
-                  Why VALERYN
+                  Why Choose Us
                 </SectionLabel>
                 <h2 id="why-title" className="font-display mt-6 text-[clamp(2.1rem,7.4vw,3.4rem)] text-ivory sm:mt-10 sm:text-[clamp(2.6rem,5vw,5rem)]">
                   <span className="mask-line" style={d(0.1)}>

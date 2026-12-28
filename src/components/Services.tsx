@@ -106,7 +106,7 @@ export default function Services() {
         <div className="io grid gap-5 sm:gap-8 lg:grid-cols-12 lg:items-end">
           <div className="min-w-0 lg:col-span-8">
             <SectionLabel no="02" className="reveal">
-              Service Capabilities
+              What We Do
             </SectionLabel>
             <h2 id="services-title" className="font-display mt-6 text-[clamp(2.1rem,7.8vw,3.5rem)] text-ivory sm:mt-10 sm:text-[clamp(2.7rem,6vw,5.8rem)]">
               <span className="mask-line" style={d(0.1)}>
