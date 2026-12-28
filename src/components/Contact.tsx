@@ -282,7 +282,7 @@ export default function Contact() {
               >
                 {/* folio header */}
                 <div className="mb-6 flex items-center justify-between gap-3 border-b border-champagne/15 pb-4 sm:mb-8">
-                  <span className="font-serif text-base italic tracking-wide text-champagne sm:text-lg xl:text-xl">
+                  <span className="min-w-0 font-serif text-[0.95rem] italic leading-snug tracking-wide text-champagne sm:text-lg xl:text-xl">
                     Folio V &mdash; Partner Correspondence
                   </span>
                   <Mark className="h-8 w-8 shrink-0 text-champagne/85 sm:h-10 sm:w-10 xl:h-11 xl:w-11" />
@@ -493,7 +493,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="btn-primary justify-center disabled:cursor-wait disabled:opacity-70"
+                    className="btn-primary w-full justify-center text-center max-[374px]:px-3.5 max-[374px]:tracking-[0.12em] disabled:cursor-wait disabled:opacity-70 sm:w-auto"
                   >
                     {status === "sending" ? "Sending\u2026" : "Request an Introductory Call"}
                     {status !== "sending" && <Arrow />}

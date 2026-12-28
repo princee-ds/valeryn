@@ -68,11 +68,11 @@ export default function SoftwareStack() {
               <h3 className="text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-gold sm:col-span-2 sm:pt-3.5">
                 {group.category}
               </h3>
-              <ul className="grid grid-cols-2 gap-2.5 sm:col-span-10 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5">
+              <ul className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:col-span-10 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5">
                 {group.items.map((name) => (
                   <li
                     key={name}
-                    className="flex min-h-[48px] items-center justify-center border border-line/85 bg-charcoal/65 px-3 py-2.5 text-center text-[0.8rem] font-medium leading-snug text-ivory/88 transition-colors duration-400 sm:min-h-[54px] sm:text-[0.84rem] lg:hover:border-champagne/45 lg:hover:text-champagne"
+                    className="flex min-h-[48px] items-center justify-center break-words border border-line/85 bg-charcoal/65 px-2.5 py-2.5 text-center text-[0.78rem] font-medium leading-snug text-ivory/88 transition-colors duration-400 sm:min-h-[54px] sm:px-3 sm:text-[0.84rem] lg:hover:border-champagne/45 lg:hover:text-champagne"
                   >
                     {name}
                   </li>

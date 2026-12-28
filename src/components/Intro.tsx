@@ -107,7 +107,7 @@ export default function Intro() {
                   key={item.label}
                   className="flex items-baseline gap-4 border-l border-champagne/25 pl-4"
                 >
-                  <span className="font-display shrink-0 text-2xl tabular-nums text-gold sm:text-[1.75rem]">
+                  <span className="font-display w-16 shrink-0 text-2xl tabular-nums text-gold sm:w-auto sm:text-[1.75rem]">
                     {item.metric}
                   </span>
                   <div className="min-w-0">

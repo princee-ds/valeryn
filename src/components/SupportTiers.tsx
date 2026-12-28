@@ -70,7 +70,7 @@ export default function SupportTiers() {
           {TIERS.map((tier, idx) => (
             <article
               key={tier.title}
-              className="reveal flex flex-col justify-between border border-line bg-charcoal/70 p-6 transition-colors duration-500 sm:p-8 lg:p-10 lg:hover:border-champagne/40"
+              className="reveal flex flex-col justify-between border border-line bg-charcoal/70 p-5 transition-colors duration-500 sm:p-8 lg:p-10 lg:hover:border-champagne/40"
               style={d(0.08 * idx)}
             >
               <div>
@@ -124,7 +124,7 @@ export default function SupportTiers() {
           <a
             href="#contact"
             onClick={() => announceInterest("Dedicated Capacity")}
-            className="link-line shrink-0"
+            className="link-line shrink-0 self-start lg:self-auto"
           >
             Discuss capacity <Arrow />
           </a>

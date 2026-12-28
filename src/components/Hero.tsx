@@ -190,7 +190,7 @@ export default function Hero() {
           <p className="text-[0.6rem] font-medium uppercase tracking-[0.14em] text-champagne min-[375px]:whitespace-nowrap sm:text-[0.66rem] sm:tracking-[0.22em] lg:text-[0.72rem] lg:tracking-[0.34em] xl:tracking-[0.42em]">
             Precision <span className="mx-1 text-warm sm:mx-1.5 lg:mx-2">&bull;</span> Partnership <span className="mx-1 text-warm sm:mx-1.5 lg:mx-2">&bull;</span> Progress
           </p>
-          <div className="flex items-center gap-3 whitespace-nowrap text-[0.58rem] uppercase tracking-[0.2em] text-muted sm:gap-5 sm:text-[0.65rem] sm:tracking-[0.28em] lg:gap-6 lg:tracking-[0.3em]">
+          <div className="flex flex-wrap items-center gap-3 text-[0.625rem] uppercase tracking-[0.18em] text-muted min-[375px]:flex-nowrap sm:gap-5 sm:text-[0.65rem] sm:tracking-[0.28em] lg:gap-6 lg:tracking-[0.3em]">
             <span>Align</span>
             <span className="h-px w-4 bg-line sm:w-5 lg:w-6" />
             <span>Execute</span>
