@@ -87,31 +87,28 @@ export default function Why() {
             style={d(0.1)}
           >
             <div className="flex items-center gap-5 sm:gap-6">
-              <div className="relative h-22 w-22 shrink-0 rounded-full border border-champagne/40 p-1.5 sm:h-28 sm:w-28 lg:h-30 lg:w-30">
-                <div className="relative h-full w-full overflow-hidden rounded-full bg-charcoal">
+              <div className="relative h-24 w-24 shrink-0 rounded-full border border-champagne/55 p-1.5 shadow-[0_0_32px_-12px_rgba(232,214,189,0.28)] sm:h-28 sm:w-28 lg:h-32 lg:w-32">
+                <div className="relative h-full w-full overflow-hidden rounded-full bg-[#e9edf2] ring-1 ring-inset ring-black/10">
                   <img
                     src={founderImg}
                     alt="Parth Kubavat, CA — Founder and CEO of VALERYN"
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover object-top brightness-[0.86] contrast-[1.08] saturate-[0.84]"
+                    className="h-full w-full scale-[1.06] object-cover object-[50%_18%] brightness-[1.02] contrast-[1.05] saturate-[1.06]"
                   />
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-0 rounded-full bg-[#1a1714]/22 mix-blend-multiply"
-                  />
+                  {/* Delicate optical lens edge depth without darkening or muddying the face */}
                   <div
                     aria-hidden
                     className="pointer-events-none absolute inset-0 rounded-full"
                     style={{
                       background:
-                        "radial-gradient(circle at 50% 42%, rgba(17,17,17,0.02) 38%, rgba(12,11,10,0.42) 74%, rgba(0,0,0,0.82) 100%)",
+                        "radial-gradient(circle at 50% 42%, transparent 62%, rgba(12,11,10,0.20) 100%)",
                     }}
                   />
                 </div>
                 <span
                   aria-hidden
-                  className="absolute -bottom-0.5 -right-0.5 flex h-7 w-7 items-center justify-center rounded-full border border-champagne/45 bg-black"
+                  className="absolute -bottom-0.5 -right-0.5 flex h-7 w-7 items-center justify-center rounded-full border border-champagne/55 bg-black"
                 >
                   <Mark className="h-3.5 w-3.5 text-champagne" />
                 </span>
@@ -136,9 +133,28 @@ export default function Why() {
               Founder oversight of service delivery and internal quality before CPA firm review.
             </p>
 
-            <div className="mt-7">
+            <div className="mt-7 flex flex-wrap items-center gap-6">
               <a href="#contact" className="link-line">
                 Book a call <Arrow />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/ca-parth-kubavat-67065820a/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Connect with Parth Kubavat, CA on LinkedIn (opens in a new tab)"
+                className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-ivory/75 transition-colors duration-400 hover:text-champagne"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="shrink-0 text-gold"
+                >
+                  <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                </svg>
+                <span>LinkedIn</span>
               </a>
             </div>
           </article>
