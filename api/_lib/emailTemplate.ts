@@ -5,6 +5,11 @@ export function buildPartnerConfirmationEmail(data: ValidatedInquiry, referenceI
   const fullName = escapeHtml(data.name);
   const company = escapeHtml(data.company);
   const topic = escapeHtml(data.topic);
+  const timeframeBlock = data.timeframe
+    ? `<tr>
+         <td style="font-size:12px;color:#a5a19b;padding:4px 0;"><span style="color:#c8ae8a;text-transform:uppercase;letter-spacing:0.14em;font-size:10px;">Start Timeframe:</span> &nbsp;${escapeHtml(data.timeframe)}</td>
+       </tr>`
+    : "";
   const noteBlock = data.message
     ? `<tr><td style="padding:14px 0 0;color:#a5a19b;font-size:13px;line-height:1.6;">
          <div style="text-transform:uppercase;letter-spacing:0.18em;font-size:10px;color:#c8ae8a;margin-bottom:6px;">Your Note</div>
@@ -47,6 +52,7 @@ export function buildPartnerConfirmationEmail(data: ValidatedInquiry, referenceI
                 <tr>
                   <td style="font-size:12px;color:#a5a19b;padding:4px 0;"><span style="color:#c8ae8a;text-transform:uppercase;letter-spacing:0.14em;font-size:10px;">Practice Focus:</span> &nbsp;${topic}</td>
                 </tr>
+                ${timeframeBlock}
                 ${noteBlock}
               </table>
             </td>
@@ -71,6 +77,7 @@ export function buildPartnerConfirmationEmail(data: ValidatedInquiry, referenceI
     "",
     `Reference: ${referenceId}`,
     `Practice Focus: ${data.topic}`,
+    data.timeframe ? `Start Timeframe: ${data.timeframe}` : "",
     data.message ? `Your Note: ${data.message}` : "",
     "",
     "With strict confidentiality,",
@@ -107,6 +114,7 @@ export function buildFounderAlertEmail(
         <div><strong>Firm Name:</strong> ${escapeHtml(data.company)}</div>
         <div><strong>Email:</strong> ${escapeHtml(data.email)}</div>
         <div><strong>Practice Focus:</strong> ${escapeHtml(data.topic)}</div>
+        <div><strong>Start Timeframe:</strong> ${escapeHtml(data.timeframe || "Not specified")}</div>
         <div><strong>Received (UTC):</strong> ${escapeHtml(meta.receivedAt)}</div>
         <div><strong>Client IP:</strong> ${escapeHtml(meta.ip)}</div>
         <div style="margin-top:14px;padding-top:14px;border-top:1px solid #2b2722;">
@@ -125,6 +133,7 @@ export function buildFounderAlertEmail(
     `Firm Name: ${data.company}`,
     `Email: ${data.email}`,
     `Practice Focus: ${data.topic}`,
+    `Start Timeframe: ${data.timeframe || "Not specified"}`,
     `Received (UTC): ${meta.receivedAt}`,
     `Client IP: ${meta.ip}`,
     `Brief Note: ${data.message || "(No optional note provided)"}`,

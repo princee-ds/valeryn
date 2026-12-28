@@ -3,8 +3,10 @@ import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Intro from "./components/Intro";
 import Services from "./components/Services";
+import SupportTiers from "./components/SupportTiers";
 import Experience from "./components/Experience";
 import Why from "./components/Why";
+import SoftwareStack from "./components/SoftwareStack";
 import Approach from "./components/Approach";
 import Founder from "./components/Founder";
 import Partnership from "./components/Partnership";
@@ -28,8 +30,10 @@ export default function App() {
         <Hero />
         <Intro />
         <Services />
+        <SupportTiers />
         <Experience />
         <Why />
+        <SoftwareStack />
         <Approach />
         <Founder />
         <Partnership />

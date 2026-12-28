@@ -14,18 +14,19 @@ const SERVICES = [
     img: auditImg,
     alt: "A fountain pen resting on cream paper beside a black leather ledger",
     summary:
-      "End-to-end audit support helping your engagement teams keep fieldwork progressing cleanly and workpapers organized for review.",
+      "End-to-end audit support from planning through completion — keeping fieldwork progressing cleanly and workpapers organized for review.",
     scope:
       "Executed within your firm\u2019s audit methodology, templates, software, and documentation standards.",
+    governanceNote: "CPA firm determines and approves audit approach, evidence, and conclusions.",
     capabilities: [
-      "End-to-end audit support",
-      "Planning & PBC coordination",
-      "Prior-year roll-forward",
-      "Materiality & risk assessment",
-      "Sample selection & analytical procedures",
-      "Substantive testing & supporting schedules",
-      "US GAAP financial statements",
-      "Disclosure support & completion workpapers",
+      "Planning: Roll-forward & trial balance mapping",
+      "Planning: Draft planning docs & analytics",
+      "Fieldwork: Cash, AR/AP, revenue & payroll testing",
+      "Fieldwork: Grant-receipt & substantive testing",
+      "Fieldwork: Fixed assets, leases & net assets",
+      "Fieldwork: Functional expense schedules",
+      "Completion: Draft financial statements & tie-outs",
+      "Completion: Schedules, open items & review notes",
     ],
     cta: "Discuss Audit & Assurance",
     topic: "Audit & Assurance",
@@ -57,20 +58,20 @@ const SERVICES = [
     id: "service-tax",
     no: "03",
     shortTitle: "US Tax",
-    title: "US Tax",
+    title: "U.S. Tax & Accounting",
     img: taxImg,
     alt: "A brushed brass calculator, fountain pen, tabbed cream workpapers, and black leather dossier under a brass desk lamp",
     summary:
-      "Dedicated federal tax preparation support structured around your firm\u2019s workpaper binders, tax platforms, and review points.",
+      "Dedicated federal tax preparation and accounting support structured around your firm\u2019s workpaper binders, tax platforms, and review points.",
     scope:
-      "Federal return preparation support across individual, partnership, corporate, and tax-exempt filings.",
+      "Draft federal returns alongside bookkeeping, reconciliation, and tax schedules within agreed scope.",
     capabilities: [
-      "Federal tax preparation support",
       "Form 1040 — Individual returns",
       "Form 1065 — Partnership returns",
       "Form 1120 — C-Corporation returns",
       "Form 1120-S — S-Corporation returns",
       "Form 990 — Nonprofit & tax-exempt support",
+      "Bookkeeping, reconciliations & tax schedules",
     ],
     cta: "Discuss US Tax",
     topic: "US Tax",
@@ -214,6 +215,11 @@ export default function Services() {
                         </li>
                       ))}
                     </ul>
+                    {"governanceNote" in s && s.governanceNote && (
+                      <p className="mt-4 border-l-2 border-gold/45 pl-3.5 text-xs leading-relaxed text-ivory/75">
+                        {s.governanceNote}
+                      </p>
+                    )}
                   </div>
 
                   <div className="mt-6 sm:mt-8">

@@ -7,15 +7,26 @@ export const ALLOWED_TOPICS = [
   "US Tax",
   "Dedicated Capacity",
   "Review Services",
+  "Accounting & Bookkeeping",
+] as const;
+
+export const ALLOWED_TIMEFRAMES = [
+  "",
+  "Immediate",
+  "Within 30 days",
+  "Next busy season",
+  "Just exploring",
 ] as const;
 
 export type PracticeTopic = (typeof ALLOWED_TOPICS)[number];
+export type StartTimeframe = (typeof ALLOWED_TIMEFRAMES)[number];
 
 export type ValidatedInquiry = {
   name: string;
   company: string;
   email: string;
   topic: PracticeTopic;
+  timeframe: StartTimeframe;
   message: string;
 };
 
@@ -272,12 +283,17 @@ export function validateInquiryPayload(raw: unknown, now = Date.now()): Validati
     return { status: "invalid", error: "Invalid message format." };
   }
 
+  if (record.timeframe !== undefined && typeof record.timeframe !== "string") {
+    return { status: "invalid", error: "Invalid timeframe format." };
+  }
+
   // Reject email/header injection attempts before stripping
   if (
     hasLineBreak(record.name) ||
     hasLineBreak(record.company) ||
     hasLineBreak(record.email) ||
-    hasLineBreak(record.topic)
+    hasLineBreak(record.topic) ||
+    (typeof record.timeframe === "string" && hasLineBreak(record.timeframe))
   ) {
     return { status: "invalid", error: "Invalid characters in contact fields." };
   }
@@ -286,6 +302,9 @@ export function validateInquiryPayload(raw: unknown, now = Date.now()): Validati
   const company = stripControlChars(record.company).trim();
   const email = stripControlChars(record.email).trim().toLowerCase();
   const topicRaw = stripControlChars(record.topic).trim();
+  const timeframeRaw = stripControlChars(
+    typeof record.timeframe === "string" ? record.timeframe : "",
+  ).trim();
   const message = stripControlChars(typeof record.message === "string" ? record.message : "", true).trim();
 
   if (name.length < 2 || name.length > 100) {
@@ -300,6 +319,9 @@ export function validateInquiryPayload(raw: unknown, now = Date.now()): Validati
   if (!ALLOWED_TOPICS.includes(topicRaw as PracticeTopic)) {
     return { status: "invalid", error: "Please select a valid practice focus." };
   }
+  if (!ALLOWED_TIMEFRAMES.includes(timeframeRaw as StartTimeframe)) {
+    return { status: "invalid", error: "Please select a valid start timeframe." };
+  }
   if (message.length > 2000) {
     return { status: "invalid", error: "Note must be 2,000 characters or fewer." };
   }
@@ -311,6 +333,7 @@ export function validateInquiryPayload(raw: unknown, now = Date.now()): Validati
       company,
       email,
       topic: topicRaw as PracticeTopic,
+      timeframe: timeframeRaw as StartTimeframe,
       message,
     },
   };
