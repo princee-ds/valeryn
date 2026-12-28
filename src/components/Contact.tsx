@@ -58,25 +58,8 @@ export default function Contact() {
       if (selectedTopic) setTopic(selectedTopic);
       setStatus((s) => (s === "sent" ? "idle" : s));
     };
-    const onPlatform = (e: Event) => {
-      const detail = (e as CustomEvent<{ topic?: string; platform?: string }>).detail;
-      if (detail?.topic) setTopic(detail.topic);
-      if (detail?.platform) {
-        const note = `Interested in support inside ${detail.platform}.`;
-        setValues((prev) => {
-          const isEmptyOrPrefill =
-            !prev.message.trim() || prev.message.startsWith("Interested in support inside ");
-          return isEmptyOrPrefill ? { ...prev, message: note } : prev;
-        });
-      }
-      setStatus((s) => (s === "sent" ? "idle" : s));
-    };
     window.addEventListener("valeryn:interest", on);
-    window.addEventListener("valeryn:platform", onPlatform);
-    return () => {
-      window.removeEventListener("valeryn:interest", on);
-      window.removeEventListener("valeryn:platform", onPlatform);
-    };
+    return () => window.removeEventListener("valeryn:interest", on);
   }, []);
 
   const onCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {

@@ -1,7 +1,8 @@
-import { announcePlatformInterest, d } from "./ui";
+import { d } from "./ui";
 
 type PlatformItem = {
   name: string;
+  href: string;
   logo: string;
   /** Official parent suite logo displayed cleanly above the product name */
   parentSuite?: boolean;
@@ -16,18 +17,22 @@ type PlatformItem = {
 
 type PlatformGroup = {
   category: string;
-  topic: "Audit & Assurance" | "Dedicated Capacity" | "US Tax";
   items: PlatformItem[];
 };
 
 const PLATFORMS: PlatformGroup[] = [
   {
     category: "Audit",
-    topic: "Audit & Assurance",
     items: [
-      { name: "Caseware", logo: "/logos/caseware.svg", maxH: "max-h-[19px]" },
+      {
+        name: "Caseware",
+        href: "https://www.caseware.com/",
+        logo: "/logos/caseware.svg",
+        maxH: "max-h-[19px]",
+      },
       {
         name: "CCH ProSystem fx Engagement",
+        href: "https://www.wolterskluwer.com/en/solutions/cch-prosystem-fx/engagement",
         logo: "/logos/wolters-kluwer.svg",
         parentSuite: true,
         maxH: "max-h-[16px]",
@@ -36,58 +41,93 @@ const PLATFORMS: PlatformGroup[] = [
   },
   {
     category: "Accounting",
-    topic: "Dedicated Capacity",
     items: [
-      { name: "QuickBooks", logo: "/logos/quickbooks.svg", maxH: "max-h-[30px]" },
-      { name: "Xero", logo: "/logos/xero.svg", maxH: "max-h-[32px]" },
-      { name: "Restaurant365", logo: "/logos/restaurant365.png", maxH: "max-h-[18px]" },
-      { name: "Sage", logo: "/logos/sage.svg", maxH: "max-h-[26px]" },
+      {
+        name: "QuickBooks",
+        href: "https://quickbooks.intuit.com/",
+        logo: "/logos/quickbooks.svg",
+        maxH: "max-h-[30px]",
+      },
+      {
+        name: "Xero",
+        href: "https://www.xero.com/",
+        logo: "/logos/xero.svg",
+        maxH: "max-h-[32px]",
+      },
+      {
+        name: "Restaurant365",
+        href: "https://www.restaurant365.com/",
+        logo: "/logos/restaurant365.png",
+        maxH: "max-h-[18px]",
+      },
+      {
+        name: "Sage",
+        href: "https://www.sage.com/",
+        logo: "/logos/sage.svg",
+        maxH: "max-h-[26px]",
+      },
     ],
   },
   {
     category: "Tax",
-    topic: "US Tax",
     items: [
       {
         name: "CCH Axcess Tax",
+        href: "https://www.wolterskluwer.com/en/solutions/cch-axcess/tax",
         logo: "/logos/wolters-kluwer.svg",
         parentSuite: true,
         maxH: "max-h-[16px]",
       },
       {
         name: "UltraTax CS",
+        href: "https://tax.thomsonreuters.com/en/products/ultratax-cs",
         logo: "/logos/thomson-reuters.svg",
         parentSuite: true,
         maxH: "max-h-[16px]",
       },
       {
         name: "ProConnect Tax",
+        href: "https://proconnect.intuit.com/",
         logo: "/logos/intuit.svg",
         parentSuite: true,
         maxH: "max-h-[13px]",
       },
       {
         name: "Lacerte Tax",
+        href: "https://accountants.intuit.com/tax-software/lacerte/",
         logo: "/logos/intuit.svg",
         parentSuite: true,
         maxH: "max-h-[13px]",
       },
-      { name: "Drake Tax", logo: "/logos/drake.png", maxH: "max-h-[17px]" },
+      {
+        name: "Drake Tax",
+        href: "https://www.drakesoftware.com/",
+        logo: "/logos/drake.png",
+        maxH: "max-h-[17px]",
+      },
       {
         name: "ProSeries Tax",
+        href: "https://accountants.intuit.com/tax-software/proseries/",
         logo: "/logos/intuit.svg",
         parentSuite: true,
         maxH: "max-h-[13px]",
       },
-      { name: "MyTAXPrepOffice", logo: "/logos/mytaxprepoffice.png", maxH: "max-h-[34px]" },
+      {
+        name: "MyTAXPrepOffice",
+        href: "https://www.mytaxprepoffice.com/",
+        logo: "/logos/mytaxprepoffice.png",
+        maxH: "max-h-[34px]",
+      },
       {
         name: "TaxWise",
+        href: "https://www.wolterskluwer.com/en/solutions/taxwise",
         logo: "/logos/wolters-kluwer.svg",
         parentSuite: true,
         maxH: "max-h-[16px]",
       },
       {
         name: "TaxAct Professional",
+        href: "https://www.taxact.com/professional",
         logo: "/logos/taxact-white.png",
         darken: true,
         suffix: "Professional",
@@ -126,8 +166,7 @@ export default function SoftwareStack() {
             className="reveal max-w-md text-[0.92rem] leading-relaxed text-muted sm:text-[0.95rem] lg:col-span-5 lg:justify-self-end"
             style={d(0.2)}
           >
-            We work inside your firm&rsquo;s approved platforms &mdash;{" "}
-            <span className="text-ivory/85">select any logo to pre-fill your inquiry.</span>
+            We work inside your firm&rsquo;s approved platforms and match software familiarity directly to your engagement.
           </p>
         </div>
 
@@ -145,11 +184,18 @@ export default function SoftwareStack() {
                 {group.items.map((item) => (
                   <li key={item.name}>
                     <a
-                      href="#contact"
-                      onClick={() => announcePlatformInterest(group.topic, item.name)}
-                      aria-label={`Inquire about support inside ${item.name}`}
-                      className="group flex min-h-[76px] w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-[2px] border border-champagne/25 bg-[#f6f3ec] px-3 py-2.5 text-center shadow-[0_6px_24px_-16px_rgba(0,0,0,0.8)] transition-all duration-300 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold active:scale-[0.99] sm:min-h-[82px] sm:px-3.5 lg:hover:-translate-y-0.5 lg:hover:border-gold lg:hover:bg-white lg:hover:shadow-[0_12px_28px_-14px_rgba(217,185,122,0.45)]"
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${item.name} official website (opens in a new tab)`}
+                      className="group relative flex min-h-[76px] w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-[2px] border border-champagne/25 bg-[#f6f3ec] px-3 py-2.5 text-center shadow-[0_6px_24px_-16px_rgba(0,0,0,0.8)] transition-all duration-300 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold active:scale-[0.99] sm:min-h-[82px] sm:px-3.5 lg:hover:-translate-y-0.5 lg:hover:border-gold lg:hover:bg-white lg:hover:shadow-[0_12px_28px_-14px_rgba(217,185,122,0.45)]"
                     >
+                      <span
+                        aria-hidden
+                        className="pointer-events-none absolute right-1.5 top-1 text-[10px] leading-none text-[#7a756c] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                      >
+                        &#8599;
+                      </span>
                       {item.parentSuite ? (
                         <>
                           <img
