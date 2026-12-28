@@ -2,12 +2,13 @@
 
 @theme {
   --color-ink: #000000;
-  --color-charcoal: #111111;
-  --color-coal: #181716;
+  --color-charcoal: #121514;
+  --color-coal: #181a19;
   --color-champagne: #e8d6bd;
+  --color-gold: #d9b97a;
   --color-warm: #c8ae8a;
-  --color-ivory: #f5f0e8;
-  --color-muted: #a5a19b;
+  --color-ivory: #f6f3ec;
+  --color-muted: #a9a49c;
   --color-line: rgba(232, 214, 189, 0.16);
 
   --font-serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;

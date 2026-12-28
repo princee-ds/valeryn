@@ -108,7 +108,7 @@ export default function Hero() {
           <div className="min-w-0 lg:col-span-7">
             <p className={cn("eyebrow reveal mb-5 flex items-center gap-3 sm:mb-8 sm:gap-4", r)} style={{ "--d": "0.1s" } as React.CSSProperties}>
               <span className="h-px w-8 shrink-0 bg-warm sm:w-10" />
-              A Delivery Partner Built for CPA Firms
+              Offshore Delivery Partner for U.S. CPA Firms
             </p>
 
             <h1
@@ -132,8 +132,8 @@ export default function Hero() {
               className={cn("reveal mt-6 max-w-xl text-[0.95rem] leading-[1.75] text-muted sm:mt-9 sm:text-lg sm:leading-[1.85]", r)}
               style={{ "--d": "0.9s" } as React.CSSProperties}
             >
-              Experienced execution support for U.S. CPA firms across audit, review, compilation, and US tax
-              engagements — delivered within your methodology, systems, and review standards.
+              Audit, accounting, review, and U.S. tax execution support within your firm&rsquo;s existing systems
+              and review process &mdash; aligned to your workflow, not a one-size-fits-all staffing model.
             </p>
 
             <div
@@ -147,8 +147,8 @@ export default function Hero() {
               >
                 Discuss Your Capacity Needs <Arrow />
               </a>
-              <a href="#services" className="btn-ghost">
-                Explore Our Services
+              <a href="#approach" className="btn-ghost">
+                Explore Our Approach
               </a>
             </div>
           </div>
@@ -187,7 +187,7 @@ export default function Hero() {
           className={cn("reveal flex flex-col gap-3 border-t border-line/60 pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:border-t-0 sm:pt-6", r)}
           style={{ "--d": "1.3s" } as React.CSSProperties}
         >
-          <p className="whitespace-nowrap text-[0.56rem] font-medium uppercase tracking-[0.16em] text-champagne sm:text-[0.66rem] sm:tracking-[0.22em] lg:text-[0.72rem] lg:tracking-[0.34em] xl:tracking-[0.42em]">
+          <p className="text-[0.6rem] font-medium uppercase tracking-[0.14em] text-champagne min-[375px]:whitespace-nowrap sm:text-[0.66rem] sm:tracking-[0.22em] lg:text-[0.72rem] lg:tracking-[0.34em] xl:tracking-[0.42em]">
             Precision <span className="mx-1 text-warm sm:mx-1.5 lg:mx-2">&bull;</span> Partnership <span className="mx-1 text-warm sm:mx-1.5 lg:mx-2">&bull;</span> Progress
           </p>
           <div className="flex items-center gap-3 whitespace-nowrap text-[0.58rem] uppercase tracking-[0.2em] text-muted sm:gap-5 sm:text-[0.65rem] sm:tracking-[0.28em] lg:gap-6 lg:tracking-[0.3em]">

@@ -34,6 +34,30 @@ const PILLARS = [
   },
 ];
 
+const BUILT_FOR = [
+  { metric: "2–10", label: "Small CPA firms", note: "Lean teams seeking dependable support." },
+  { metric: "11–50", label: "Mid-sized CPA firms", note: "Flexible capacity across multiple engagements." },
+  { metric: "Solo", label: "Founder-led practices", note: "Sole practitioners and partner-led teams." },
+];
+
+const PARTNER_NEEDS = [
+  {
+    no: "01",
+    title: "Workload pressure",
+    text: "Handle peak-season execution without adding unnecessary permanent overhead.",
+  },
+  {
+    no: "02",
+    title: "Review bottlenecks",
+    text: "Receive organized workpapers, clear open-item logs, and consistent handoffs.",
+  },
+  {
+    no: "03",
+    title: "Staffing flexibility",
+    text: "Adjust hours or project scope to match deadlines and engagement complexity.",
+  },
+];
+
 const INTEGRATION_PILLARS = [
   { label: "Methodology", detail: "Performed to your technical approach and audit or tax programs." },
   { label: "Software & Systems", detail: "Executed directly inside your firm’s existing technology stack." },
@@ -73,6 +97,29 @@ export default function Intro() {
       </div>
 
       <div className="mx-auto max-w-[1500px] px-5 sm:px-10 xl:px-14">
+        {/* PDF Page 1: subtle hairline band introducing firm profiles VALERYN serves */}
+        <div className="io mb-12 border-y border-line/80 py-6 sm:mb-16 sm:py-7 lg:mb-20">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+            <span className="eyebrow shrink-0 text-gold">Who We Are Built For</span>
+            <div className="grid flex-1 gap-5 sm:grid-cols-3 sm:gap-6 lg:gap-8">
+              {BUILT_FOR.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-baseline gap-4 border-l border-champagne/25 pl-4"
+                >
+                  <span className="font-display shrink-0 text-2xl tabular-nums text-gold sm:text-[1.75rem]">
+                    {item.metric}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-ivory">{item.label}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-muted">{item.note}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
         <div className="io">
           <SectionLabel no="01" className="reveal">
             About VALERYN
@@ -237,8 +284,13 @@ export default function Intro() {
               <p className="font-display text-[1.45rem] leading-[1.35] text-ivory sm:text-2xl lg:text-[1.75rem] xl:text-[2rem]">
                 VALERYN operates as an{" "}
                 <em className="text-champagne">extended delivery partner</em> for U.S. CPA firms — executing
-                defined audit and tax work so partners and managers can focus on review, judgment, and
-                client relationships.
+                defined audit, accounting, and tax work so partners and managers can focus on review, judgment,
+                and client relationships.
+              </p>
+              <p className="mt-4 border-l-2 border-gold/55 pl-4 text-sm leading-relaxed text-ivory/80">
+                <strong className="font-medium text-ivory">Our core role: Execution support.</strong> We prepare
+                assigned work; your firm directs the approach, reviews the file, and owns all final decisions.{" "}
+                <span className="italic text-champagne">Your clients remain your clients.</span>
               </p>
             </div>
             <div className="reveal mt-7 border-t border-line pt-6 sm:mt-10 sm:pt-8" style={d(0.2)}>
@@ -263,6 +315,31 @@ export default function Intro() {
               </a>
             </div>
           </div>
+        </div>
+
+        {/* PDF Page 2: Partner Needs + Primary Focus summary */}
+        <div className="io mt-12 border-t border-line pt-8 sm:mt-16 sm:pt-10 lg:mt-20">
+          <div className="grid gap-5 sm:grid-cols-3 sm:gap-6 lg:gap-8">
+            {PARTNER_NEEDS.map((need, idx) => (
+              <div
+                key={need.no}
+                className="reveal border border-line/80 bg-charcoal/55 p-5 transition-colors duration-500 sm:p-6 lg:hover:border-champagne/40"
+                style={d(0.08 * idx)}
+              >
+                <span className="font-serif text-sm italic text-gold tabular-nums">{need.no}</span>
+                <h3 className="font-display mt-2 text-xl text-ivory sm:text-2xl">{need.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{need.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="reveal mt-5 border border-line/70 bg-charcoal/40 px-4 py-3.5 text-sm leading-relaxed text-muted sm:px-6" style={d(0.24)}>
+            <span className="font-semibold text-gold">Our focus:</span> Audit, review &amp; compilation, U.S. tax
+            preparation, and accounting support.{" "}
+            <span className="text-ivory/80">
+              Not-for-profit expertise is a priority; EBP, real estate, and privately held engagements are
+              additional scope areas.
+            </span>
+          </p>
         </div>
       </div>
     </section>
