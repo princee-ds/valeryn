@@ -19,6 +19,7 @@ const SECTION_IDS = [
   "leadership",
   "software",
   "approach",
+  "partnership",
   "contact",
 ];
 
@@ -31,6 +32,7 @@ const SECTION_TO_NAV: Record<string, string> = {
   leadership: "insights",
   software: "insights",
   approach: "approach",
+  partnership: "approach",
   contact: "contact",
 };
 

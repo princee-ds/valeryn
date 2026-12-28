@@ -7,6 +7,7 @@ import SupportTiers from "./components/SupportTiers";
 import Why from "./components/Why";
 import SoftwareStack from "./components/SoftwareStack";
 import Approach from "./components/Approach";
+import Partnership from "./components/Partnership";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import { useLenis, useRevealObserver } from "./hooks";
@@ -31,6 +32,7 @@ export default function App() {
         <Why />
         <SoftwareStack />
         <Approach />
+        <Partnership />
         <Contact />
       </main>
       <Footer />
